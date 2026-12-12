@@ -173,11 +173,24 @@ ${styles}
 
 const outFile = path.join(here, 'index.html');
 fs.writeFileSync(outFile, document);
-const assetDir = path.join(root, 'app', 'assets', 'study');
-fs.mkdirSync(assetDir, { recursive: true });
-fs.writeFileSync(path.join(assetDir, 'study_site.html'), document);
+
+// The Flutter asset is only written when this checkout sits next to the app
+// repo, or when INFINIT_APP_ASSETS points at app/assets/study explicitly.
+// A standalone clone of this repo must build without touching the filesystem
+// outside itself.
+const assetDir = process.env.INFINIT_APP_ASSETS
+  ? path.resolve(process.env.INFINIT_APP_ASSETS)
+  : path.join(root, 'app', 'assets', 'study');
+const assetFile = path.join(assetDir, 'study_site.html');
+const copyAsset =
+  Boolean(process.env.INFINIT_APP_ASSETS) ||
+  fs.existsSync(path.join(root, 'app', 'pubspec.yaml'));
+if (copyAsset) {
+  fs.mkdirSync(assetDir, { recursive: true });
+  fs.writeFileSync(assetFile, document);
+}
 
 const bytes = Buffer.byteLength(document);
 console.log(`study site: ${(bytes / 1024).toFixed(1)} KiB, ${articles.length} articles`);
 console.log(`wrote ${path.relative(root, outFile)}`);
-console.log(`wrote ${path.relative(root, path.join(assetDir, 'study_site.html'))}`);
+if (copyAsset) console.log(`wrote ${path.relative(root, assetFile)}`);
