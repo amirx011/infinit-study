@@ -1,13 +1,20 @@
 // Builds the standalone study library: one offline HTML file with React,
-// the article data and pre-rendered MathML inlined. No runtime request leaves
-// the page. The result is also copied into the Flutter assets.
+// the article data, pre-rendered MathML and the three.js demo bundle inlined.
+// No runtime request leaves the page.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build as esbuild } from 'esbuild';
 import katex from 'katex';
+import { SCENES, buildScene } from './src/scenes/registry.js';
+import { renderSvg } from './src/scenes/svg.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
+
+const MAX_HTML_BYTES = 2.2 * 1024 * 1024;
+const MAX_SCENE_BUNDLE_BYTES = 700 * 1024;
+const EXPECTED_ARTICLES = 25;
 
 const read = (relative) => fs.readFileSync(path.join(here, relative), 'utf8');
 const moduleFile = (relative) => fs.readFileSync(path.join(here, 'node_modules', relative), 'utf8');
@@ -72,6 +79,49 @@ const groupTitle = (sectionId, groupId) => {
   return group ? group.title : '';
 };
 
+const PLACEMENTS = /^(after-theory|after-example:\d+)$/;
+
+function demoFor(article) {
+  const spec = article.demo;
+  if (!spec) return null;
+  if (!spec.scene) {
+    failures.push(`${article.id}: demo without a scene id`);
+    return null;
+  }
+  const scene = SCENES[spec.scene];
+  if (!scene) {
+    failures.push(`${article.id}: unknown demo scene "${spec.scene}"`);
+    return null;
+  }
+  const placement = spec.placement || 'after-theory';
+  if (!PLACEMENTS.test(placement)) {
+    failures.push(`${article.id}: unsupported placement "${placement}"`);
+  }
+  const params = spec.params || {};
+  for (const [key, value] of Object.entries(params)) {
+    if (!['string', 'number', 'boolean', 'object'].includes(typeof value)) {
+      failures.push(`${article.id}: demo param "${key}" is not serialisable`);
+    }
+  }
+  let poster;
+  try {
+    poster = renderSvg(buildScene(spec.scene, params, 'poster'));
+  } catch (error) {
+    failures.push(`${article.id}: demo scene "${spec.scene}" failed to build\n  ${error.message}`);
+    return null;
+  }
+  return {
+    scene: spec.scene,
+    placement,
+    params,
+    title: spec.title || scene.title,
+    caption: spec.caption || scene.caption,
+    alt: spec.alt || scene.alt,
+    legend: scene.legend,
+    poster,
+  };
+}
+
 const articles = data.articles.map((article) => {
   const searchParts = [
     article.title,
@@ -89,6 +139,7 @@ const articles = data.articles.map((article) => {
     ]),
     ...article.links.map((link) => link.label),
   ];
+  const demo = demoFor(article);
   return {
     id: article.id,
     section: article.section,
@@ -111,17 +162,18 @@ const articles = data.articles.map((article) => {
         math: step.math ? math(step.math, false) : null,
       })),
     })),
+    demo,
     links: article.links,
     search: plainText(searchParts.join(' ')).toLowerCase(),
   };
 });
 
 if (failures.length) {
-  console.error(`KaTeX failed on ${failures.length} formula(s):\n` + failures.join('\n\n'));
+  console.error(`Study build failed:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-if (articles.length !== 25) {
-  console.error(`Expected 25 articles, found ${articles.length}`);
+if (articles.length !== EXPECTED_ARTICLES) {
+  console.error(`Expected ${EXPECTED_ARTICLES} articles, found ${articles.length}`);
   process.exit(1);
 }
 
@@ -134,6 +186,35 @@ const siteData = {
   })),
   articles,
 };
+
+const demoCount = articles.filter((article) => article.demo).length;
+const scenesUsed = new Set(articles.filter((article) => article.demo).map((article) => article.demo.scene));
+const unusedScenes = Object.keys(SCENES).filter((id) => !scenesUsed.has(id));
+if (unusedScenes.length) {
+  console.warn(`Scenes registered but not attached to an article: ${unusedScenes.join(', ')}`);
+}
+
+const bundle = await esbuild({
+  entryPoints: [path.join(here, 'src', 'scenes', 'index.js')],
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: ['chrome80', 'safari15'],
+  write: false,
+  legalComments: 'none',
+  logLevel: 'warning',
+  banner: {
+    js: '/*! three.js r187 | MIT */',
+  },
+});
+const sceneBundle = bundle.outputFiles[0].text;
+const sceneBytes = Buffer.byteLength(sceneBundle);
+if (sceneBytes > MAX_SCENE_BUNDLE_BYTES) {
+  console.error(
+    `Scene bundle is ${(sceneBytes / 1024).toFixed(1)} KiB, over the ${MAX_SCENE_BUNDLE_BYTES / 1024} KiB cap`,
+  );
+  process.exit(1);
+}
 
 const escapedData = JSON.stringify(siteData).replace(/</g, '\\u003c');
 const styles = read('src/styles.css').replaceAll('__BRAND_MARK__', `data:image/png;base64,${brandMark}`);
@@ -166,31 +247,36 @@ ${styles}
 <script>${reactDom}</script>
 <script>${htm}</script>
 <script>window.STUDY_DATA=${escapedData};</script>
+<script>${sceneBundle}</script>
 <script>${app}</script>
 </body>
 </html>
 `;
 
-const outFile = path.join(here, 'index.html');
-fs.writeFileSync(outFile, document);
-
-// The Flutter asset is only written when this checkout sits next to the app
-// repo, or when INFINIT_APP_ASSETS points at app/assets/study explicitly.
-// A standalone clone of this repo must build without touching the filesystem
-// outside itself.
-const assetDir = process.env.INFINIT_APP_ASSETS
-  ? path.resolve(process.env.INFINIT_APP_ASSETS)
-  : path.join(root, 'app', 'assets', 'study');
-const assetFile = path.join(assetDir, 'study_site.html');
-const copyAsset =
-  Boolean(process.env.INFINIT_APP_ASSETS) ||
-  fs.existsSync(path.join(root, 'app', 'pubspec.yaml'));
-if (copyAsset) {
-  fs.mkdirSync(assetDir, { recursive: true });
-  fs.writeFileSync(assetFile, document);
+const bytes = Buffer.byteLength(document);
+if (bytes > MAX_HTML_BYTES) {
+  console.error(
+    `Study HTML is ${(bytes / 1024 / 1024).toFixed(2)} MiB, over the ${MAX_HTML_BYTES / 1024 / 1024} MiB cap`,
+  );
+  process.exit(1);
 }
 
-const bytes = Buffer.byteLength(document);
-console.log(`study site: ${(bytes / 1024).toFixed(1)} KiB, ${articles.length} articles`);
+const outFile = path.join(here, 'index.html');
+fs.writeFileSync(outFile, document);
+console.log(`study site: ${(bytes / 1024).toFixed(1)} KiB, ${articles.length} articles, ${demoCount} demos`);
+console.log(`scene bundle: ${(sceneBytes / 1024).toFixed(1)} KiB (cap ${MAX_SCENE_BUNDLE_BYTES / 1024} KiB)`);
 console.log(`wrote ${path.relative(root, outFile)}`);
-if (copyAsset) console.log(`wrote ${path.relative(root, assetFile)}`);
+
+const assetEnv = process.env.INFINIT_APP_ASSETS;
+const assetDir = assetEnv
+  ? path.resolve(assetEnv)
+  : fs.existsSync(path.join(root, 'app', 'assets', 'study'))
+    ? path.join(root, 'app', 'assets', 'study')
+    : null;
+if (assetDir) {
+  fs.mkdirSync(assetDir, { recursive: true });
+  fs.writeFileSync(path.join(assetDir, 'study_site.html'), document);
+  console.log(`wrote ${path.join(assetDir, 'study_site.html')}`);
+} else {
+  console.log('no app asset directory next to the site; skipped copying study_site.html');
+}

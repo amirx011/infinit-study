@@ -434,6 +434,118 @@
     </div>`;
   }
 
+  function DemoFigure(props) {
+    var demo = props.demo;
+    var stageRef = useRef(null);
+    var controllerRef = useRef(null);
+    var modeState = useState('poster');
+    var mode = modeState[0];
+    var setMode = modeState[1];
+    var spinState = useState(false);
+    var spin = spinState[0];
+    var setSpin = spinState[1];
+
+    useEffect(function () {
+      var host = stageRef.current;
+      var api = window.__INFINIT_SCENES__;
+      if (!host || !api || !api.ids || api.ids.indexOf(demo.scene) === -1) return undefined;
+      var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var controller = null;
+      var observer = null;
+      var cancelled = false;
+
+      function start() {
+        if (cancelled || controller) return;
+        try {
+          controller = api.mount(host, demo.scene, {
+            params: demo.params || {},
+            reducedMotion: reduce,
+            onContextLost: function () {
+              if (controller) controller.dispose();
+              controller = null;
+              controllerRef.current = null;
+              setMode('poster');
+            },
+          });
+          controllerRef.current = controller;
+          host.setAttribute('data-ready', '1');
+          setMode('live');
+        } catch (error) {
+          setMode('poster');
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(
+          function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) {
+              start();
+              observer.disconnect();
+              observer = null;
+            }
+          },
+          { rootMargin: '240px 0px' },
+        );
+        observer.observe(host);
+      } else {
+        start();
+      }
+
+      return function () {
+        cancelled = true;
+        if (observer) observer.disconnect();
+        if (controller) controller.dispose();
+        controllerRef.current = null;
+        host.removeAttribute('data-ready');
+        host.removeAttribute('data-live');
+      };
+    }, [demo.scene]);
+
+    var live = mode === 'live';
+
+    return html`<figure className=${'demo' + (live ? ' demo-live' : '')} data-demo=${demo.scene}>
+      <div className="demo-stage">
+        <div className="demo-frame" ref=${stageRef} role="img" aria-label=${demo.alt}>
+          <div className="demo-poster" dangerouslySetInnerHTML=${{ __html: demo.poster }} />
+        </div>
+        ${live
+          ? html`<div className="demo-tools">
+              <button
+                type="button"
+                className="demo-button"
+                onClick=${function () {
+                  if (!controllerRef.current) return;
+                  var next = !spin;
+                  setSpin(next);
+                  controllerRef.current.setSpin(next);
+                }}
+                aria-pressed=${spin}
+              >${spin ? 'Stop rotation' : 'Rotate'}</button>
+              <button
+                type="button"
+                className="demo-button"
+                onClick=${function () {
+                  if (controllerRef.current) controllerRef.current.reset();
+                }}
+              >Reset view</button>
+            </div>`
+          : null}
+      </div>
+      <figcaption className="demo-caption">
+        <span className="demo-kicker">${demo.title}</span>
+        <span className="demo-text">${demo.caption}</span>
+        ${live ? html`<span className="demo-hint">Drag to orbit, scroll to zoom</span>` : null}
+        <span className="demo-legend">
+          ${demo.legend.map(function (item) {
+            return html`<span className="demo-key" key=${item.label}>
+              <span className=${'demo-swatch tone-' + item.tone} aria-hidden="true"></span>${item.label}
+            </span>`;
+          })}
+        </span>
+      </figcaption>
+    </figure>`;
+  }
+
   function ArticlePage(props) {
     var article = props.article;
     var section = sectionOf(article);
@@ -477,6 +589,10 @@
 
       <${Formula} math=${article.shortMath} tone="lead" />
 
+      ${article.demo && article.demo.placement === 'after-theory'
+        ? html`<${DemoFigure} demo=${article.demo} />`
+        : null}
+
       <section className="prose-block" id="big-picture">
         <${SectionHead} index="02" title="The big picture" />
         <div className="prose">
@@ -505,34 +621,38 @@
       <section className="examples" id="examples">
         <${SectionHead} index="05" title="Worked examples" />
         ${article.examples.map(function (example, index) {
-          return html`<div className="example" key=${index}>
-            <div className="example-head">
-              <span className="example-number">${String(index + 1).padStart(2, '0')}</span>
-              <h3>Example ${index + 1}</h3>
+          var after = article.demo && article.demo.placement === 'after-example:' + index;
+          return html`<${React.Fragment} key=${index}>
+            <div className="example">
+              <div className="example-head">
+                <span className="example-number">${String(index + 1).padStart(2, '0')}</span>
+                <h3>Example ${index + 1}</h3>
+              </div>
+              <div className="example-part">
+                <span className="part-label">Problem</span>
+                <p className="example-problem"><${Rich} value=${example.problem} /></p>
+              </div>
+              <div className="example-answer">
+                <span className="label">Answer</span>
+                <p><${Rich} value=${example.answer} /></p>
+                <${Formula} math=${example.answerMath} />
+                ${example.tryExpr ? html`<${TryInInfinit} expr=${example.tryExpr} />` : null}
+              </div>
+              <div className="example-solution">
+                <span className="part-label">Solution</span>
+                <ol className="steps">
+                  ${example.steps.map(function (step, stepIndex) {
+                    return html`<li key=${stepIndex}>
+                      <div className="step-title"><${Rich} value=${step.title} /></div>
+                      <div className="step-detail"><${Rich} value=${step.detail} /></div>
+                      ${step.math ? html`<${Formula} math=${step.math} tone="step" />` : null}
+                    </li>`;
+                  })}
+                </ol>
+              </div>
             </div>
-            <div className="example-part">
-              <span className="part-label">Problem</span>
-              <p className="example-problem"><${Rich} value=${example.problem} /></p>
-            </div>
-            <div className="example-answer">
-              <span className="label">Answer</span>
-              <p><${Rich} value=${example.answer} /></p>
-              <${Formula} math=${example.answerMath} />
-              ${example.tryExpr ? html`<${TryInInfinit} expr=${example.tryExpr} />` : null}
-            </div>
-            <div className="example-solution">
-              <span className="part-label">Solution</span>
-              <ol className="steps">
-                ${example.steps.map(function (step, stepIndex) {
-                  return html`<li key=${stepIndex}>
-                    <div className="step-title"><${Rich} value=${step.title} /></div>
-                    <div className="step-detail"><${Rich} value=${step.detail} /></div>
-                    ${step.math ? html`<${Formula} math=${step.math} tone="step" />` : null}
-                  </li>`;
-                })}
-              </ol>
-            </div>
-          </div>`;
+            ${after ? html`<${DemoFigure} demo=${article.demo} />` : null}
+          <//>`;
         })}
       </section>
 

@@ -394,7 +394,11 @@
           "label": "Techniques of integration",
           "page": 97
         }
-      ]
+      ],
+      "demo": {
+        "scene": "solid-revolution",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "ode_types",
@@ -881,7 +885,11 @@
           "label": "Techniques of integration",
           "page": 97
         }
-      ]
+      ],
+      "demo": {
+        "scene": "slope-field-3d",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "second_order",
@@ -1040,7 +1048,14 @@
           "label": "Spring–mass systems",
           "page": 50
         }
-      ]
+      ],
+      "demo": {
+        "scene": "damped-orbit",
+        "placement": "after-theory",
+        "params": {
+          "damping": 0.18
+        }
+      }
     },
     {
       "id": "laplace",
@@ -1478,7 +1493,11 @@
           "label": "Fundamental matrices",
           "page": 77
         }
-      ]
+      ],
+      "demo": {
+        "scene": "phase-portrait",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "numerical",
@@ -2245,7 +2264,11 @@
           "label": "Subspace test",
           "page": 136
         }
-      ]
+      ],
+      "demo": {
+        "scene": "span-plane",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "la_transformations",
@@ -2362,7 +2385,11 @@
           "label": "Similar matrices",
           "page": 146
         }
-      ]
+      ],
+      "demo": {
+        "scene": "matrix-grid",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "la_determinants",
@@ -2478,7 +2505,11 @@
           "label": "Diagonalization",
           "page": 141
         }
-      ]
+      ],
+      "demo": {
+        "scene": "det-volume",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "la_canonical",
@@ -2709,7 +2740,11 @@
           "label": "Spectral theorem",
           "page": 156
         }
-      ]
+      ],
+      "demo": {
+        "scene": "projection",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "geom_euclidean",
@@ -2961,7 +2996,14 @@
           "label": "Transformations in the plane",
           "page": 188
         }
-      ]
+      ],
+      "demo": {
+        "scene": "conic-slice",
+        "placement": "after-theory",
+        "params": {
+          "kind": "ellipse"
+        }
+      }
     },
     {
       "id": "geom_curves",
@@ -3090,7 +3132,11 @@
           "label": "Space curve",
           "page": 213
         }
-      ]
+      ],
+      "demo": {
+        "scene": "frenet-frame",
+        "placement": "after-theory"
+      }
     },
     {
       "id": "geom_surfaces",
@@ -3222,7 +3268,14 @@
           "label": "Parametric surface",
           "page": 214
         }
-      ]
+      ],
+      "demo": {
+        "scene": "surface-tangent",
+        "placement": "after-theory",
+        "params": {
+          "surface": "saddle"
+        }
+      }
     },
     {
       "id": "geom_geodesics",
@@ -3346,7 +3399,17 @@
           "label": "Parametric surface",
           "page": 214
         }
-      ]
+      ],
+      "demo": {
+        "scene": "geodesic",
+        "placement": "after-theory",
+        "params": {
+          "winding": [
+            2,
+            3
+          ]
+        }
+      }
     },
     {
       "id": "geom_projective",

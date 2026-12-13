@@ -27,6 +27,12 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --brand-mark: url("__BRAND_MARK__");
+  --demo-a: #2f57c8;
+  --demo-b: #a94e28;
+  --demo-c: #3f7d57;
+  --demo-d: #6b4f9e;
+  --demo-grid: #cfc7b6;
+  --demo-muted: #8d887c;
 }
 
 html[data-theme="dark"] {
@@ -45,6 +51,12 @@ html[data-theme="dark"] {
   --warm: #e79b72;
   --warm-soft: #2b211b;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -28px rgba(0, 0, 0, 0.8);
+  --demo-a: #8aa8ff;
+  --demo-b: #e79b72;
+  --demo-c: #86c79a;
+  --demo-d: #b9a3e6;
+  --demo-grid: #333a46;
+  --demo-muted: #767c88;
 }
 
 html {
@@ -1540,6 +1552,22 @@ math {
   .prose {
     font-size: 17.5px;
   }
+
+  .demo-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .demo-tools {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .demo-hint {
+    display: none;
+  }
 }
 
 .continue-reading {
@@ -1622,6 +1650,148 @@ math {
   opacity: 0.55;
 }
 
+/* Study demos
+ *
+ * The stage holds a build-time SVG poster at all times. When WebGL2 is
+ * available the runtime appends a canvas and sets data-live, so the poster is
+ * hidden but never removed: a lost context, a print job or a disabled script
+ * all fall back to the same drawing. */
+
+.demo {
+  margin: 32px 0 36px;
+}
+
+.demo-stage {
+  position: relative;
+  aspect-ratio: 720 / 440;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.demo-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.demo-poster,
+.demo-poster svg,
+.demo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.demo-poster {
+  display: block;
+}
+
+.demo-frame[data-live="1"] .demo-poster {
+  visibility: hidden;
+}
+
+.demo-canvas {
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.demo-canvas:active {
+  cursor: grabbing;
+}
+
+.demo-tools {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.demo-button {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.demo-button:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.demo-button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--line-strong);
+}
+
+.demo-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.demo-caption {
+  display: block;
+  padding-top: 12px;
+}
+
+.demo-kicker {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.demo-text {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.demo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.demo-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-swatch {
+  width: 14px;
+  height: 2px;
+  background: var(--demo-a);
+}
+
+.demo-swatch.tone-a { background: var(--demo-a); }
+.demo-swatch.tone-b { background: var(--demo-b); }
+.demo-swatch.tone-c { background: var(--demo-c); }
+.demo-swatch.tone-d { background: var(--demo-d); }
+.demo-swatch.tone-grid { background: var(--demo-grid); }
+.demo-swatch.tone-muted { background: var(--demo-muted); }
+.demo-swatch.tone-ink { background: var(--ink); }
+
 /* Print and reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1657,6 +1827,23 @@ math {
   .shelf,
   .example {
     box-shadow: none;
+  }
+
+  .demo {
+    break-inside: avoid;
+  }
+
+  .demo-stage {
+    aspect-ratio: 720 / 440;
+  }
+
+  .demo-frame[data-live="1"] .demo-poster {
+    visibility: visible;
+  }
+
+  .demo-canvas,
+  .demo-tools {
+    display: none !important;
   }
 
   a {

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: node build.mjs
+
+      - name: Check the artifact
+        run: |
+          set -euo pipefail
+          bytes="$(stat -c%s index.html)"
+          echo "index.html: $bytes bytes"
+          test "$bytes" -gt 900000
+          test "$bytes" -lt 2306867
+          grep -q 'id="root"' index.html
+          grep -q 'Twenty-five self-contained' index.html
+          test "$(grep -o '"demo":{"scene"' index.html | wc -l)" -eq 12

@@ -1,0 +1,49 @@
+name: Publish the study library
+
+on:
+  push:
+    tags:
+      - "site-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install and test
+        run: |
+          npm ci
+          npm run check
+          node build.mjs
+
+      - name: Guard the artifact
+        run: |
+          set -euo pipefail
+          bytes="$(stat -c%s index.html)"
+          echo "index.html: $bytes bytes"
+          test "$bytes" -gt 900000
+          test "$bytes" -lt 2306867
+          grep -q 'id="root"' index.html
+          grep -q 'Twenty-five self-contained' index.html
+          test "$(grep -o '"demo":{"scene"' index.html | wc -l)" -eq 12
+          cp index.html study_site.html
+          sha256sum study_site.html > study_site.html.sha256
+          cat study_site.html.sha256
+
+      - name: Publish the release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            study_site.html
+            study_site.html.sha256
+          fail_on_unmatched_files: true
