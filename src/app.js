@@ -349,6 +349,27 @@
 
     if (results) {
       return html`<div className="page home">
+        <div className="search-wrap search-inline">
+          <span className="search-icon" aria-hidden="true"><${IconSearch} /></span>
+          <label className="sr-only" for="study-search-results">Search the articles</label>
+          <input
+            id="study-search-results"
+            type="search"
+            value=${props.query}
+            placeholder="Search articles"
+            autoComplete="off"
+            spellCheck="false"
+            onInput=${function (event) { props.onQuery(event.target.value); }}
+          />
+          <button
+            type="button"
+            className="search-clear"
+            onClick=${function () { props.onQuery(''); }}
+            aria-label="Clear the search"
+          >
+            <${IconClose} />
+          </button>
+        </div>
         <${PageHead}
           eyebrow="Search"
           title=${results.length + (results.length === 1 ? ' article' : ' articles')}
@@ -942,7 +963,7 @@
     } else if (route.kind === 'section' && SECTION_BY_ID[route.id]) {
       content = html`<${SectionPage} section=${SECTION_BY_ID[route.id]} />`;
     } else if (route.kind === 'home') {
-      content = html`<${Home} query=${query} matches=${matches} />`;
+      content = html`<${Home} query=${query} matches=${matches} onQuery=${setQuery} />`;
     } else {
       content = html`<${NotFound} />`;
     }
