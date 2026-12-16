@@ -20,6 +20,22 @@
         {
           "id": "modelling",
           "title": "Modelling"
+        },
+        {
+          "id": "higherOrder",
+          "title": "Higher-order equations"
+        },
+        {
+          "id": "boundaryValue",
+          "title": "Boundary value problems"
+        },
+        {
+          "id": "fourierPde",
+          "title": "Fourier series and PDEs"
+        },
+        {
+          "id": "nonlinear",
+          "title": "Nonlinear systems"
         }
       ]
     },
@@ -58,6 +74,14 @@
         {
           "id": "laGeometry",
           "title": "Geometry"
+        },
+        {
+          "id": "laNumerical",
+          "title": "Numerical linear algebra"
+        },
+        {
+          "id": "laApplications",
+          "title": "Applications"
         }
       ]
     },
@@ -81,6 +105,68 @@
         {
           "id": "geomProjective",
           "title": "Projective geometry"
+        },
+        {
+          "id": "geomAnalytic",
+          "title": "Analytic geometry in space"
+        },
+        {
+          "id": "geomComputational",
+          "title": "Computational geometry"
+        },
+        {
+          "id": "geomRiemannian",
+          "title": "Riemannian geometry"
+        }
+      ]
+    },
+    {
+      "id": "discrete",
+      "title": "Discrete mathematics",
+      "subtitle": "Counting, recurrences, number theory, logic, graphs and groups: the finite structures behind algorithms.",
+      "groups": [
+        {
+          "id": "discreteCounting",
+          "title": "Counting and generating functions"
+        },
+        {
+          "id": "discreteNumberTheory",
+          "title": "Number theory"
+        },
+        {
+          "id": "discreteLogic",
+          "title": "Logic and order"
+        },
+        {
+          "id": "discreteGraphs",
+          "title": "Graphs"
+        },
+        {
+          "id": "discreteAlgebra",
+          "title": "Algebra"
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Probability and statistics",
+      "subtitle": "Probability models, distributions, inference and regression, with the assumptions that make each answer valid.",
+      "groups": [
+        {
+          "id": "probFoundations",
+          "title": "Foundations"
+        },
+        {
+          "id": "probDistributions",
+          "title": "Distributions"
+        },
+        {
+          "id": "probInference",
+          "title": "Inference"
+        },
+        {
+          "id": "probModelling",
+          "title": "Modelling"
         }
       ]
     },
@@ -2751,7 +2837,7 @@
       "section": "geometry",
       "group": "geomEuclidean",
       "title": "Euclidean geometry",
-      "subtitle": "Distance, angle, congruence and similarity — the classical toolkit, stated so every step is checkable.",
+      "subtitle": "Distance, angle, congruence and similarity, the classical toolkit, stated so every step is checkable.",
       "shortAnswer": "Euclidean geometry studies lengths and angles preserved by rigid motions. The sine and cosine rules, the power of a point, and similarity ratios turn almost every figure into a short exact computation.",
       "shortMath": {
         "plain": "a/sin A = b/sin B = c/sin C = 2R",
@@ -3532,6 +3618,2886 @@
         {
           "label": "Bézier curves",
           "page": 204
+        }
+      ]
+    },
+    {
+      "id": "discrete_counting",
+      "section": "discrete",
+      "group": "discreteCounting",
+      "title": "Counting without listing",
+      "subtitle": "Permutations, combinations, derangements, Stirling and Bell numbers, Catalan numbers and partitions: each counts a different kind of arrangement.",
+      "shortAnswer": "Counting answers how many objects a description produces without enumerating them. Factorials, binomial coefficients, Stirling and Bell numbers, Catalan numbers and integer partitions each count a different kind of arrangement.",
+      "shortMath": {
+        "plain": "C(n,k) = n! / (k! (n-k)!)",
+        "pretty": "C(n,k) = n! / (k! (n−k)!)",
+        "latex": "\\binom{n}{k}=\\frac{n!}{k!\\,(n-k)!}"
+      },
+      "keyIdeas": [
+        "The multiplication principle: if one choice has $m$ options and the next has $n$, the pair has $mn$.",
+        "Ordered selections are permutations $P(n,k)=n!/(n-k)!$; unordered selections are combinations $\\binom{n}{k}=n!/(k!(n-k)!)$.",
+        "A derangement moves every element: $!n$ is the nearest integer to $n!/e$ for $n\\ge1$.",
+        "Stirling numbers $S(n,k)$ count partitions of $n$ labeled objects into $k$ unlabeled blocks, and the Bell number is $B_n=\\sum_kS(n,k)$.",
+        "Catalan numbers $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ count balanced paths and binary trees; integer partitions $p(n)$ ignore the order of the parts."
+      ],
+      "theory": [
+        "Counting starts with a product. A menu with 3 starters and 4 mains has $12$ meals, because each starter can be paired with each main. Iterating the rule gives $n!$ orders of $n$ distinct objects.",
+        "When only $k$ of $n$ objects are chosen, order matters or it does not. Ordered choices give $P(n,k)=n(n-1)\\cdots(n-k+1)$. Unordered choices divide by the $k!$ orders inside the chosen set, giving $\\binom{n}{k}$. The identity $\\binom{n}{k}=\\binom{n}{n-k}$ says that choosing a subset is the same as choosing its complement.",
+        "Some arrangements forbid fixed points. A derangement of $n$ objects has no object in its original place, and inclusion-exclusion gives $!n=n!\\sum_{j=0}^{n}(-1)^j/j!$, which is the nearest integer to $n!/e$ for $n\\ge1$.",
+        "Partitions refine the picture. Stirling numbers of the second kind $S(n,k)$ split $n$ labeled objects into $k$ nonempty unlabeled blocks; the Bell number $B_n$ adds these over $k$. Integer partitions $p(n)$ split the number $n$ itself and ignore the order of the parts, so $p(5)=7$.",
+        "Catalan numbers appear whenever a process must never fall below its start: Dyck paths, balanced parentheses, binary trees and polygon triangulations all have $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ objects. The recurrence $C_{n+1}=\\sum_{i=0}^{n}C_iC_{n-i}$ is the signature of a recursive split into a left and a right part."
+      ],
+      "pitfalls": "The two standard errors are using permutations when order is irrelevant and forgetting that identical objects divide the count. A password of 5 distinct letters from 26 is $P(26,5)$, not $\\binom{26}{5}$. Also check whether the objects are labeled: Stirling numbers count labeled objects in unlabeled blocks, while integer partitions count neither.",
+      "examples": [
+        {
+          "problem": "How many 5-card hands can be dealt from a standard 52-card deck?",
+          "answer": "$\\binom{52}{5}=2{,}598{,}960$ hands.",
+          "answerMath": {
+            "plain": "C(52,5) = 2598960",
+            "pretty": "C(52,5) = 2,598,960",
+            "latex": "\\binom{52}{5}=2\\,598\\,960"
+          },
+          "steps": [
+            {
+              "title": "Choose without order",
+              "detail": "A hand is a set of 5 cards, so divide the $52!$ orders by the $5!$ orders inside the hand and the $47!$ orders of the rest.",
+              "math": {
+                "plain": "C(52,5) = 52! / (5! * 47!)",
+                "pretty": "C(52,5) = 52! / (5! · 47!)",
+                "latex": "\\binom{52}{5}=\\frac{52!}{5!\\,47!}"
+              }
+            },
+            {
+              "title": "Cancel the factorial",
+              "detail": "$52!/47!=52\\cdot51\\cdot50\\cdot49\\cdot48$."
+            },
+            {
+              "title": "Evaluate",
+              "detail": "$120$ divides the product, leaving $2{,}598{,}960$."
+            }
+          ],
+          "tryExpr": "comb(52,5)"
+        },
+        {
+          "problem": "Four people leave their coats at a desk. In how many ways can the coats be returned so that nobody receives their own coat?",
+          "answer": "$!4=9$ derangements.",
+          "answerMath": {
+            "plain": "!4 = 9",
+            "pretty": "!4 = 9",
+            "latex": "!4=9"
+          },
+          "steps": [
+            {
+              "title": "Count all returns",
+              "detail": "$4!=24$ permutations."
+            },
+            {
+              "title": "Apply inclusion-exclusion",
+              "detail": "$!4=24(1-1+1/2-1/6+1/24)=24-24+12-4+1$."
+            },
+            {
+              "title": "Evaluate",
+              "detail": "$9$."
+            }
+          ],
+          "tryExpr": "derangement(4)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Combinations",
+          "page": 98
+        },
+        {
+          "label": "Permutations",
+          "page": 99
+        },
+        {
+          "label": "Derangements",
+          "page": 100
+        },
+        {
+          "label": "Stirling numbers",
+          "page": 101
+        },
+        {
+          "label": "Bell numbers",
+          "page": 102
+        },
+        {
+          "label": "Catalan numbers",
+          "page": 103
+        },
+        {
+          "label": "Integer partitions",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "id": "discrete_genfunc",
+      "section": "discrete",
+      "group": "discreteCounting",
+      "title": "Recurrences and generating functions",
+      "subtitle": "Turn a sequence into a power series, and a linear recurrence into a closed formula.",
+      "shortAnswer": "A generating function stores a whole sequence as the coefficients of a power series. For a linear recurrence the series is rational, and partial fractions turn it back into a closed formula.",
+      "shortMath": {
+        "plain": "A(x) = sum a_n x^n",
+        "pretty": "A(x) = ∑ aₙxⁿ",
+        "latex": "A(x)=\\sum_{n\\ge0}a_nx^n"
+      },
+      "keyIdeas": [
+        "The ordinary generating function of $a_0,a_1,\\dots$ is $A(x)=\\sum_{n\\ge0}a_nx^n$, and $[x^n]A(x)=a_n$.",
+        "A rational generating function $P(x)/Q(x)$ produces a sequence that satisfies a linear recurrence with constant coefficients.",
+        "Partial fractions split the denominator into powers of $(1-rx)$, and each term contributes $r^n$ times a polynomial in $n$.",
+        "Multiplying generating functions convolves their sequences: $[x^n]A(x)B(x)=\\sum_{k=0}^{n}a_kb_{n-k}$.",
+        "Exponential generating functions $\\sum a_nx^n/n!$ count labeled structures, where order inside a block matters."
+      ],
+      "theory": [
+        "A sequence is easier to manipulate when it is packaged as a series. Adding sequences adds series, and multiplying by $x$ shifts the index. A recurrence then becomes an algebraic equation for $A(x)$.",
+        "For a linear recurrence with constant coefficients, clearing denominators gives $Q(x)A(x)=P(x)$ with polynomials $P$ and $Q$. The roots of $Q$ control the growth: a simple root $r$ contributes $Cr^n$, while a double root contributes $(C+Dn)r^n$.",
+        "Partial fractions make this explicit. If $Q(x)=\\prod_i(1-r_ix)^{m_i}$, then $A(x)$ is a sum of terms $c/(1-rx)^m$, and $[x^n](1-rx)^{-m}=\\binom{n+m-1}{m-1}r^n$. The closed form is the sum of these contributions.",
+        "The Fibonacci recurrence $F_n=F_{n-1}+F_{n-2}$ with $F_0=0$ and $F_1=1$ gives $A(x)=x/(1-x-x^2)$. Factoring $1-x-x^2=(1-\\varphi x)(1-\\psi x)$ with $\\varphi=(1+\\sqrt5)/2$ and $\\psi=(1-\\sqrt5)/2$ yields Binet's formula.",
+        "Exponential generating functions are the labeled counterpart: $\\sum a_nx^n/n!$ turns binomial convolution into ordinary multiplication. They count permutations, set partitions and other structures where the labels matter."
+      ],
+      "pitfalls": "The index shift is the usual trap: $\\sum_{n\\ge1}a_{n-1}x^n=xA(x)$, not $A(x)$. Match the initial conditions before clearing denominators, because a wrong $a_0$ changes $P(x)$ and the whole closed form.",
+      "examples": [
+        {
+          "problem": "Solve $a_n=3a_{n-1}+2$ with $a_0=1$.",
+          "answer": "$a_n=2\\cdot3^n-1$.",
+          "answerMath": {
+            "plain": "a(n) = 2*3^n - 1",
+            "pretty": "aₙ = 2·3ⁿ − 1",
+            "latex": "a_n=2\\cdot3^n-1"
+          },
+          "steps": [
+            {
+              "title": "Write the series",
+              "detail": "$A(x)=\\sum a_nx^n$, and for $n\\ge1$, $a_nx^n=3a_{n-1}x^n+2x^n$.",
+              "math": {
+                "plain": "A(x) = 1 + 3x*A(x) + 2x/(1-x)",
+                "pretty": "A(x) = 1 + 3x·A(x) + 2x/(1−x)",
+                "latex": "A(x)=1+3xA(x)+\\frac{2x}{1-x}"
+              }
+            },
+            {
+              "title": "Solve for A",
+              "detail": "$A(x)(1-3x)=1+2x/(1-x)=(1+x)/(1-x)$."
+            },
+            {
+              "title": "Partial fractions",
+              "detail": "$A(x)=2/(1-3x)-1/(1-x)$, so $a_n=2\\cdot3^n-1$."
+            }
+          ]
+        },
+        {
+          "problem": "Find the generating function of the Fibonacci sequence $F_0=0$, $F_1=1$.",
+          "answer": "$F(x)=x/(1-x-x^2)$, so $F_n=(\\varphi^n-\\psi^n)/\\sqrt5$.",
+          "answerMath": {
+            "plain": "F(x) = x / (1 - x - x^2)",
+            "pretty": "F(x) = x / (1 − x − x²)",
+            "latex": "F(x)=\\frac{x}{1-x-x^2}"
+          },
+          "steps": [
+            {
+              "title": "Shift the recurrence",
+              "detail": "For $n\\ge2$, $F_nx^n=F_{n-1}x^n+F_{n-2}x^n$."
+            },
+            {
+              "title": "Sum over n",
+              "detail": "$F(x)-x=xF(x)+x^2F(x)$."
+            },
+            {
+              "title": "Solve",
+              "detail": "$F(x)=x/(1-x-x^2)$; the roots of the denominator give Binet's formula."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Linear recurrences",
+          "page": 105
+        },
+        {
+          "label": "Generating functions",
+          "page": 106
+        }
+      ]
+    },
+    {
+      "id": "discrete_number_theory",
+      "section": "discrete",
+      "group": "discreteNumberTheory",
+      "title": "Arithmetic with remainders",
+      "subtitle": "Greatest common divisors, modular inverses, the Chinese remainder theorem, primality, factorisation and Euler's totient.",
+      "shortAnswer": "The Euclidean algorithm computes greatest common divisors and Bézout coefficients; modular arithmetic then solves inverses and systems, while primality and factorisation answer the multiplicative questions.",
+      "shortMath": {
+        "plain": "gcd(a,b) = gcd(b, a mod b)",
+        "pretty": "gcd(a,b) = gcd(b, a mod b)",
+        "latex": "\\gcd(a,b)=\\gcd(b,a\\bmod b)"
+      },
+      "keyIdeas": [
+        "The Euclidean algorithm terminates because remainders strictly decrease; the last nonzero remainder is $\\gcd(a,b)$.",
+        "Bézout's identity $ax+by=\\gcd(a,b)$ gives the modular inverse when $\\gcd(a,m)=1$.",
+        "The Chinese remainder theorem solves $x\\equiv a_i\\pmod{m_i}$ when the moduli are pairwise coprime.",
+        "Fermat's little theorem and Euler's theorem reduce large powers modulo $m$.",
+        "Euler's totient $\\varphi(n)=n\\prod_{p\\mid n}(1-1/p)$ counts the units modulo $n$."
+      ],
+      "theory": [
+        "Division with remainder is the foundation. For $a=bq+r$ with $0\\le r<b$, every common divisor of $a$ and $b$ also divides $r$, so $\\gcd(a,b)=\\gcd(b,r)$. Repeating the step ends at zero, and the last nonzero remainder is the gcd.",
+        "Running the steps backwards gives Bézout's identity $ax+by=\\gcd(a,b)$. When $\\gcd(a,m)=1$, reducing this identity modulo $m$ gives $ax\\equiv1\\pmod m$, so $x$ is the inverse of $a$. If the gcd is larger than one, no inverse exists.",
+        "The Chinese remainder theorem combines congruences with coprime moduli. A solution modulo $M=\\prod m_i$ exists and is unique; the constructive proof uses the extended Euclidean algorithm on the moduli. Non-coprime moduli need the compatibility check $a_i\\equiv a_j\\pmod{\\gcd(m_i,m_j)}$.",
+        "Primality testing and factorisation answer different questions. Deterministic Miller-Rabin is fast for 64-bit integers, while Pollard rho finds factors. Neither certifies arbitrary-size primality by itself, so the engine states the range it can certify.",
+        "Euler's totient counts the integers in $1,\\dots,n$ that are coprime to $n$. For a prime power $\\varphi(p^k)=p^k-p^{k-1}$, and the function is multiplicative, which gives the product formula. Euler's theorem $a^{\\varphi(n)}\\equiv1\\pmod n$ holds whenever $\\gcd(a,n)=1$."
+      ],
+      "pitfalls": "Modular division is not ordinary division: $a/b\\pmod m$ means $a\\cdot b^{-1}\\pmod m$, and the inverse exists only when $\\gcd(b,m)=1$. Fermat's little theorem also needs a prime modulus; for composite $m$ use Euler's theorem or the Carmichael exponent.",
+      "examples": [
+        {
+          "problem": "Compute $\\gcd(1071,462)$ and find integers $x,y$ with $1071x+462y=21$.",
+          "answer": "$\\gcd=21$, and $1071\\cdot(-3)+462\\cdot7=21$.",
+          "answerMath": {
+            "plain": "gcd(1071,462) = 21, 1071*(-3) + 462*7 = 21",
+            "pretty": "gcd(1071,462) = 21, 1071·(−3) + 462·7 = 21",
+            "latex": "\\gcd(1071,462)=21,\\quad 1071(-3)+462(7)=21"
+          },
+          "steps": [
+            {
+              "title": "First division",
+              "detail": "$1071=2\\cdot462+147$."
+            },
+            {
+              "title": "Second division",
+              "detail": "$462=3\\cdot147+21$."
+            },
+            {
+              "title": "Back-substitute",
+              "detail": "$21=462-3(1071-2\\cdot462)=7\\cdot462-3\\cdot1071$."
+            }
+          ],
+          "tryExpr": "gcd(1071,462)"
+        },
+        {
+          "problem": "Solve $x\\equiv2\\pmod3$, $x\\equiv3\\pmod5$ and $x\\equiv2\\pmod7$.",
+          "answer": "$x\\equiv23\\pmod{105}$.",
+          "answerMath": {
+            "plain": "x = 23 mod 105",
+            "pretty": "x = 23 mod 105",
+            "latex": "x\\equiv23\\pmod{105}"
+          },
+          "steps": [
+            {
+              "title": "Combine the first two",
+              "detail": "$x=2+3k$ and $2+3k\\equiv3\\pmod5$ give $3k\\equiv1$, so $k\\equiv2\\pmod5$ and $x\\equiv8\\pmod{15}$."
+            },
+            {
+              "title": "Combine with the third",
+              "detail": "$x=8+15m$ and $8+15m\\equiv2\\pmod7$ give $1+m\\equiv2$, so $m\\equiv1\\pmod7$."
+            },
+            {
+              "title": "Check",
+              "detail": "$23\\bmod3=2$, $23\\bmod5=3$ and $23\\bmod7=2$."
+            }
+          ],
+          "tryExpr": "modinv(17,43)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Greatest common divisor",
+          "page": 107
+        },
+        {
+          "label": "Modular inverse",
+          "page": 108
+        },
+        {
+          "label": "Chinese remainder",
+          "page": 109
+        },
+        {
+          "label": "Primality test",
+          "page": 110
+        },
+        {
+          "label": "Prime factorization",
+          "page": 111
+        },
+        {
+          "label": "Euler's totient",
+          "page": 112
+        }
+      ]
+    },
+    {
+      "id": "discrete_logic",
+      "section": "discrete",
+      "group": "discreteLogic",
+      "title": "Truth tables, relations and order",
+      "subtitle": "Boolean formulas, equivalence classes and partial orders, checked rather than asserted.",
+      "shortAnswer": "A truth table settles every Boolean formula; a relation on a set is an equivalence relation or a partial order when its properties hold, and both can be checked exhaustively.",
+      "shortMath": {
+        "plain": "(p -> q) & p => q",
+        "pretty": "(p → q) ∧ p ⇒ q",
+        "latex": "(p\\to q)\\land p\\Rightarrow q"
+      },
+      "keyIdeas": [
+        "A formula is a tautology when its column is true in every row, and a contradiction when it is false in every row.",
+        "$p\\to q$ is equivalent to $\\neg p\\lor q$; De Morgan's laws move negations through $\\land$ and $\\lor$.",
+        "A relation is an equivalence relation when it is reflexive, symmetric and transitive, and then it partitions the set into classes.",
+        "A partial order is reflexive, antisymmetric and transitive; its Hasse diagram draws only the cover relations.",
+        "In a finite poset, minimal and maximal elements need not be least and greatest; a lattice adds joins and meets."
+      ],
+      "theory": [
+        "A truth table lists every assignment of truth values to the variables and evaluates the formula row by row. With $n$ variables there are $2^n$ rows, so the method is exhaustive but finite. A tautology has a true column everywhere; a contradiction has a false column everywhere.",
+        "The connectives obey algebraic laws. Implication is $p\\to q\\equiv\\neg p\\lor q$, and De Morgan's laws are $\\neg(p\\land q)\\equiv\\neg p\\lor\\neg q$ and $\\neg(p\\lor q)\\equiv\\neg p\\land\\neg q$. These identities simplify a formula before it is evaluated.",
+        "A relation $R$ on a set $A$ is a subset of $A\\times A$. Reflexivity asks $(a,a)\\in R$ for every $a$; symmetry asks $(a,b)\\in R\\Rightarrow(b,a)\\in R$; transitivity asks $(a,b),(b,c)\\in R\\Rightarrow(a,c)\\in R$. An equivalence relation has all three, and its classes are the sets $[a]=\\{b:aRb\\}$.",
+        "A partial order replaces symmetry with antisymmetry: $(a,b)$ and $(b,a)$ together force $a=b$. The Hasse diagram removes reflexive and transitive edges, so only cover relations remain. Minimal elements have nothing below them; a least element is below everything.",
+        "A lattice is a poset where every pair has a least upper bound and a greatest lower bound. The power set ordered by inclusion is a lattice, with union as join and intersection as meet; divisibility on the positive integers is a lattice only when the set is closed under lcm and gcd."
+      ],
+      "pitfalls": "Antisymmetry is not the negation of symmetry. A relation can be neither, and equality is both symmetric and antisymmetric. In a Hasse diagram an edge means covers, not is related to, so transitive shortcuts are omitted.",
+      "examples": [
+        {
+          "problem": "Show that $(p\\to q)\\land p\\Rightarrow q$ is a tautology.",
+          "answer": "The final column is true in all four rows.",
+          "answerMath": {
+            "plain": "the formula is true for every assignment",
+            "pretty": "the formula is true for every assignment",
+            "latex": "\\text{true for all }(p,q)"
+          },
+          "steps": [
+            {
+              "title": "List the assignments",
+              "detail": "$(p,q)=(T,T),(T,F),(F,T),(F,F)$."
+            },
+            {
+              "title": "Evaluate the implication",
+              "detail": "$p\\to q$ is false only for $(T,F)$."
+            },
+            {
+              "title": "Conjoin with p",
+              "detail": "The conjunction is true only in the $(T,T)$ row, where $q$ is true."
+            }
+          ]
+        },
+        {
+          "problem": "On $A=\\{1,2,3,4\\}$, let $aRb$ mean $a\\mid b$. Show that $R$ is a partial order and list its minimal and maximal elements.",
+          "answer": "Reflexive, antisymmetric and transitive; the minimal element is $1$, and the maximal elements are $3$ and $4$.",
+          "answerMath": {
+            "plain": "partial order; minimal 1; maximal 3, 4",
+            "pretty": "partial order; minimal 1; maximal 3, 4",
+            "latex": "\\text{partial order};\\ \\min=1;\\ \\max=3,4"
+          },
+          "steps": [
+            {
+              "title": "Check the axioms",
+              "detail": "Every number divides itself; $a\\mid b$ and $b\\mid a$ force $a=b$; divisibility is transitive."
+            },
+            {
+              "title": "List the cover relations",
+              "detail": "$1<2<4$ and $1<3$."
+            },
+            {
+              "title": "Read the extremes",
+              "detail": "$1$ is below every element; $3$ and $4$ have nothing above them."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Truth tables",
+          "page": 113
+        },
+        {
+          "label": "Relations and partial orders",
+          "page": 114
+        }
+      ]
+    },
+    {
+      "id": "discrete_graphs",
+      "section": "discrete",
+      "group": "discreteGraphs",
+      "title": "Graphs: structure and shortest routes",
+      "subtitle": "Degrees, components, bipartiteness, spanning trees, shortest paths and flow.",
+      "shortAnswer": "A graph is a set of vertices and edges. Degrees, components and bipartiteness describe its shape; spanning trees, shortest paths and flows answer the optimisation questions.",
+      "shortMath": {
+        "plain": "sum deg(v) = 2|E|",
+        "pretty": "∑ deg(v) = 2|E|",
+        "latex": "\\sum_{v\\in V}\\deg(v)=2|E|"
+      },
+      "keyIdeas": [
+        "The handshake lemma $\\sum_v\\deg(v)=2|E|$ forces an even number of odd-degree vertices.",
+        "A graph is connected when every pair of vertices has a path; its connected components are the maximal connected pieces.",
+        "A graph is bipartite exactly when it has no odd cycle, and a BFS two-colouring proves it.",
+        "A tree on $n$ vertices has $n-1$ edges; a spanning tree connects all vertices with no cycle.",
+        "Dijkstra needs nonnegative weights, Bellman-Ford detects negative cycles, and maximum flow equals minimum cut."
+      ],
+      "theory": [
+        "A graph $G=(V,E)$ records pairwise connections. The degree of a vertex is the number of incident edges, and summing degrees counts every edge twice, which gives the handshake lemma. A walk may repeat vertices, a path does not, and a cycle returns to its start.",
+        "Connectivity is the first structural question. Breadth-first search from a vertex reaches exactly its connected component, and repeating from unvisited vertices lists all components. The same traversal records distances in an unweighted graph.",
+        "Bipartiteness is a two-colouring problem. A BFS colours each new vertex with the opposite colour of its parent; an edge joining equal colours closes an odd cycle and proves the graph is not bipartite. If the colouring completes, the two colour classes are the bipartition.",
+        "A spanning tree keeps the graph connected with the fewest edges. Kruskal adds edges in increasing weight unless they close a cycle; Prim grows one tree from a start vertex. Both rely on the cut and cycle properties, which guarantee that a minimum spanning tree is built greedily.",
+        "Shortest paths and flows are the optimisation layer. Dijkstra settles the closest unsettled vertex when weights are nonnegative; Bellman-Ford relaxes every edge repeatedly and reports a negative cycle. A maximum flow is bounded by every cut, and the max-flow min-cut theorem says the best flow equals the smallest cut."
+      ],
+      "pitfalls": "Dijkstra is invalid with negative edge weights, even when there is no negative cycle; use Bellman-Ford there. A minimum spanning tree also minimises total edge weight, not the distance between two chosen vertices, which is a shortest-path question.",
+      "examples": [
+        {
+          "problem": "In the graph with edges $AB=1$, $AC=4$, $BC=2$, $BD=5$ and $CD=1$, find the shortest path from $A$ to $D$.",
+          "answer": "$A\\to B\\to C\\to D$ with length $4$.",
+          "answerMath": {
+            "plain": "A-B-C-D, length 4",
+            "pretty": "A → B → C → D, length 4",
+            "latex": "A\\to B\\to C\\to D,\\quad 4"
+          },
+          "steps": [
+            {
+              "title": "Start at A",
+              "detail": "Distances are $A=0$ and infinite elsewhere."
+            },
+            {
+              "title": "Settle B and C",
+              "detail": "$B=1$; then $C=\\min(4,1+2)=3$."
+            },
+            {
+              "title": "Reach D",
+              "detail": "$D=\\min(1+5,3+1)=4$, through $C$."
+            }
+          ]
+        },
+        {
+          "problem": "Show that a 5-cycle is not bipartite.",
+          "answer": "Every two-colouring of $C_5$ forces an edge between equal colours.",
+          "answerMath": {
+            "plain": "C5 is not bipartite",
+            "pretty": "C₅ is not bipartite",
+            "latex": "C_5\\text{ is not bipartite}"
+          },
+          "steps": [
+            {
+              "title": "Colour around the cycle",
+              "detail": "Start with $v_1$ red; then $v_2$ blue, $v_3$ red, $v_4$ blue and $v_5$ red."
+            },
+            {
+              "title": "Close the cycle",
+              "detail": "The edge $v_5v_1$ joins two red vertices."
+            },
+            {
+              "title": "Conclude",
+              "detail": "An odd cycle cannot be bipartite."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Graph structure",
+          "page": 115
+        },
+        {
+          "label": "Shortest path, MST and flow",
+          "page": 116
+        }
+      ]
+    },
+    {
+      "id": "discrete_groups",
+      "section": "discrete",
+      "group": "discreteAlgebra",
+      "title": "Groups and permutations",
+      "subtitle": "Closure, identity and inverses; cycle notation and the groups behind symmetry.",
+      "shortAnswer": "A group is a set with an associative operation, an identity and inverses. Permutations form the basic finite example, and cycle notation makes their order and subgroup structure visible.",
+      "shortMath": {
+        "plain": "(ab)c = a(bc), ae = a, aa^-1 = e",
+        "pretty": "(ab)c = a(bc), ae = a, aa⁻¹ = e",
+        "latex": "(ab)c=a(bc),\\quad ae=a,\\quad aa^{-1}=e"
+      },
+      "keyIdeas": [
+        "The group axioms are closure, associativity, an identity and inverses; commutativity is optional.",
+        "The order of an element is the smallest $k>0$ with $a^k=e$.",
+        "A subgroup is a subset closed under the operation and inverses; Lagrange's theorem says its size divides the group order.",
+        "Every permutation decomposes into disjoint cycles, and its order is the lcm of the cycle lengths.",
+        "The symmetric group $S_n$ has $n!$ elements; the dihedral group $D_n$ has $2n$ symmetries of a regular $n$-gon."
+      ],
+      "theory": [
+        "A group captures reversible composition. The operation must be associative, there is an identity $e$, and every element has an inverse. If $ab=ba$ for all pairs the group is abelian; matrix groups and permutation groups are usually not.",
+        "The order of $g$ is the least positive $k$ with $g^k=e$. In a finite group every element has finite order, because the powers $g,g^2,\\dots$ eventually repeat. A subgroup $H\\le G$ is a subset that is itself a group under the same operation.",
+        "Lagrange's theorem states that $|H|$ divides $|G|$ for a finite group. The cosets $gH$ partition $G$ into equal-sized blocks, which proves the divisibility. The converse is false: a divisor of $|G|$ need not be the order of a subgroup.",
+        "A permutation of $n$ objects is a bijection on $\\{1,\\dots,n\\}$, and the set of all of them is $S_n$ under composition. Cycle notation writes $(1\\,2\\,3)$ for $1\\mapsto2\\mapsto3\\mapsto1$; disjoint cycles commute, and the order is the least common multiple of their lengths.",
+        "Symmetry groups are the bridge to geometry. The dihedral group $D_n$ contains $n$ rotations and $n$ reflections of a regular $n$-gon, so $|D_n|=2n$. The Cayley table records the full multiplication, and a subgroup appears as a closed block of the table."
+      ],
+      "pitfalls": "Composition is read right to left: $(1\\,2)(2\\,3)$ applies $(2\\,3)$ first. A subgroup must also contain the identity and be closed under inverses, not only under the operation; the natural numbers under addition fail both tests.",
+      "examples": [
+        {
+          "problem": "List the subgroup generated by $2$ in $\\mathbb{Z}_6$ and check Lagrange's theorem.",
+          "answer": "$\\{0,2,4\\}$ has order $3$, which divides $6$.",
+          "answerMath": {
+            "plain": "{0,2,4}, order 3 divides 6",
+            "pretty": "{0,2,4}, order 3 divides 6",
+            "latex": "\\{0,2,4\\},\\quad 3\\mid6"
+          },
+          "steps": [
+            {
+              "title": "Compute multiples",
+              "detail": "$2,4,6\\equiv0$."
+            },
+            {
+              "title": "Collect the set",
+              "detail": "$\\{0,2,4\\}$ is closed, and $2+4=0$."
+            },
+            {
+              "title": "Divide",
+              "detail": "$3\\mid6$."
+            }
+          ]
+        },
+        {
+          "problem": "Find the order of the permutation $(1\\,2\\,3)(4\\,5)$.",
+          "answer": "$\\operatorname{lcm}(3,2)=6$.",
+          "answerMath": {
+            "plain": "lcm(3,2) = 6",
+            "pretty": "lcm(3,2) = 6",
+            "latex": "\\operatorname{lcm}(3,2)=6"
+          },
+          "steps": [
+            {
+              "title": "Read the cycle lengths",
+              "detail": "A 3-cycle and a 2-cycle."
+            },
+            {
+              "title": "Apply the rule",
+              "detail": "Disjoint cycles commute, so the order is the lcm of the lengths."
+            },
+            {
+              "title": "Compute",
+              "detail": "$\\operatorname{lcm}(3,2)=6$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Groups and permutations",
+          "page": 117
+        }
+      ]
+    },
+    {
+      "id": "prob_foundations",
+      "section": "probability",
+      "group": "probFoundations",
+      "title": "Probability, conditioning and expectation",
+      "subtitle": "Total probability, Bayes' theorem, joint distributions, expectation and generating functions.",
+      "shortAnswer": "Probability assigns numbers to events, conditioning updates them, and expectation summarises a random variable. Bayes' theorem and the law of total probability turn a model into a posterior.",
+      "shortMath": {
+        "plain": "P(A|B) = P(B|A) P(A) / P(B)",
+        "pretty": "P(A|B) = P(B|A) P(A) / P(B)",
+        "latex": "P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}"
+      },
+      "keyIdeas": [
+        "Kolmogorov's axioms: $P(\\Omega)=1$, $P(A)\\ge0$, and disjoint events add.",
+        "Conditioning restricts the sample space: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$.",
+        "The law of total probability writes $P(B)=\\sum_iP(B\\mid A_i)P(A_i)$ over a partition.",
+        "Bayes' theorem reverses the conditioning and turns a prior into a posterior.",
+        "Expectation is linear, $E[X+Y]=E[X]+E[Y]$, and variances add for independent variables."
+      ],
+      "theory": [
+        "A probability space has a sample space $\\Omega$, a collection of events, and a measure $P$ with $P(\\Omega)=1$. Disjoint events add, and the complement has probability $1-P(A)$. Independence is the product rule $P(A\\cap B)=P(A)P(B)$; it is a modelling assumption, not a consequence of the axioms.",
+        "Conditioning changes the reference set. Given $B$, the new sample space is $B$, and $P(A\\mid B)=P(A\\cap B)/P(B)$. The multiplication rule $P(A\\cap B)=P(A\\mid B)P(B)$ follows immediately and extends to a chain of events.",
+        "The law of total probability decomposes an event over a partition $A_1,\\dots,A_n$: $P(B)=\\sum_iP(B\\mid A_i)P(A_i)$. Bayes' theorem combines this with the definition of conditional probability to compute $P(A_i\\mid B)$, the posterior of hypothesis $A_i$ after observing $B$.",
+        "A random variable maps outcomes to numbers. Its distribution is the collection of probabilities $P(X\\in B)$, described by a pmf in the discrete case or a density in the continuous case. Expectation is the weighted average $E[X]=\\sum_xxP(X=x)$ or $\\int xf(x)\\,dx$.",
+        "The moment generating function $M_X(t)=E[e^{tX}]$ packages all moments: the $k$-th derivative at zero is $E[X^k]$. Joint distributions add marginals and conditionals, and independence makes the joint density factor. Covariance measures the remaining linear dependence."
+      ],
+      "pitfalls": "Independence and disjointness are different: disjoint events with positive probability are never independent. Also, $P(A\\mid B)$ and $P(B\\mid A)$ are not equal in general; Bayes' theorem is the correct bridge, and the base rate matters.",
+      "examples": [
+        {
+          "problem": "A disease has prevalence $1\\%$. A test is positive in $99\\%$ of cases and negative in $95\\%$ of healthy people. Find the probability of disease given a positive test.",
+          "answer": "$P(D\\mid+)=\\frac{0.01\\cdot0.99}{0.01\\cdot0.99+0.99\\cdot0.05}=\\frac16\\approx0.167$.",
+          "answerMath": {
+            "plain": "P(D|+) = 0.0099 / 0.0594 = 1/6",
+            "pretty": "P(D|+) = 0.0099 / 0.0594 = 1/6",
+            "latex": "P(D\\mid+)=\\frac{0.0099}{0.0594}=\\frac16"
+          },
+          "steps": [
+            {
+              "title": "Name the events",
+              "detail": "$D$ is disease and $+$ is a positive test."
+            },
+            {
+              "title": "Total probability",
+              "detail": "$P(+)=0.01\\cdot0.99+0.99\\cdot0.05=0.0594$."
+            },
+            {
+              "title": "Bayes",
+              "detail": "$P(D\\mid+)=0.0099/0.0594=1/6$."
+            }
+          ]
+        },
+        {
+          "problem": "Two fair dice are rolled. Find the distribution of the sum $S$ and $E[S]$.",
+          "answer": "$P(S=7)=1/6$ and $E[S]=7$.",
+          "answerMath": {
+            "plain": "P(S=7) = 1/6, E[S] = 7",
+            "pretty": "P(S=7) = 1/6, E[S] = 7",
+            "latex": "P(S=7)=\\tfrac16,\\quad E[S]=7"
+          },
+          "steps": [
+            {
+              "title": "Count outcomes",
+              "detail": "There are $36$ ordered pairs."
+            },
+            {
+              "title": "Count each sum",
+              "detail": "$S=2$ has $1$ pair, $S=7$ has $6$, and the counts are symmetric."
+            },
+            {
+              "title": "Average",
+              "detail": "$E[S]=(2+12)/2=7$ by symmetry."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Total probability",
+          "page": 118
+        },
+        {
+          "label": "Bayes' theorem",
+          "page": 119
+        },
+        {
+          "label": "Joint distributions",
+          "page": 120
+        },
+        {
+          "label": "Expectation and generating functions",
+          "page": 121
+        },
+        {
+          "label": "Moment generating function",
+          "page": 122
+        }
+      ]
+    },
+    {
+      "id": "prob_discrete",
+      "section": "probability",
+      "group": "probDistributions",
+      "title": "Discrete distributions",
+      "subtitle": "Binomial, geometric, negative binomial, hypergeometric and Poisson, with their pmfs and moments.",
+      "shortAnswer": "Discrete distributions count successes, trials or arrivals. The binomial, geometric, negative binomial, hypergeometric and Poisson families cover most counting models, each with its own pmf and moments.",
+      "shortMath": {
+        "plain": "P(X=k) = C(n,k) p^k (1-p)^(n-k)",
+        "pretty": "P(X=k) = C(n,k) pᵏ (1−p)ⁿ⁻ᵏ",
+        "latex": "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}"
+      },
+      "keyIdeas": [
+        "A binomial $X\\sim\\mathrm{Bin}(n,p)$ counts successes in $n$ independent trials with the same probability.",
+        "A geometric variable counts trials until the first success and is memoryless.",
+        "A negative binomial counts trials until $r$ successes; the geometric case is $r=1$.",
+        "A hypergeometric variable samples without replacement, so the trials are dependent.",
+        "A Poisson variable counts rare events in a fixed interval, with mean and variance both $\\lambda$."
+      ],
+      "theory": [
+        "The binomial model is the default for a fixed number of independent yes/no trials. If $X$ is the number of successes, $P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$, $E[X]=np$ and $\\operatorname{Var}(X)=np(1-p)$. The binomial coefficient counts which $k$ trials succeed.",
+        "The geometric distribution counts the trial on which the first success occurs: $P(X=k)=(1-p)^{k-1}p$. Its tail is $P(X>k)=(1-p)^k$, which gives the memoryless property $P(X>m+n\\mid X>m)=P(X>n)$.",
+        "The negative binomial generalises the geometric to $r$ successes: $P(X=k)=\\binom{k-1}{r-1}p^r(1-p)^{k-r}$ for $k\\ge r$. It is the distribution of the waiting time in a sequence of Bernoulli trials, and its mean is $r/p$.",
+        "The hypergeometric model samples without replacement from a finite population. If $K$ of $N$ items are successes and $n$ are drawn, $P(X=k)=\\binom{K}{k}\\binom{N-K}{n-k}/\\binom{N}{n}$. The variance is smaller than the binomial because the draws are negatively dependent.",
+        "The Poisson distribution is the limit of many rare trials. For $X\\sim\\mathrm{Poisson}(\\lambda)$, $P(X=k)=e^{-\\lambda}\\lambda^k/k!$, and $E[X]=\\operatorname{Var}(X)=\\lambda$. It models counts in a fixed time or space window when events are independent and the rate is constant."
+      ],
+      "pitfalls": "Use the hypergeometric model when sampling without replacement; the binomial formula overstates the variance. For the geometric and negative binomial, check whether the variable counts trials or failures, because the two conventions differ by a shift.",
+      "examples": [
+        {
+          "problem": "A fair coin is flipped 10 times. Find $P(X=5)$ for the number of heads.",
+          "answer": "$\\binom{10}{5}/2^{10}=63/256\\approx0.246$.",
+          "answerMath": {
+            "plain": "C(10,5)/2^10 = 63/256",
+            "pretty": "C(10,5)/2¹⁰ = 63/256",
+            "latex": "\\binom{10}{5}/2^{10}=63/256"
+          },
+          "steps": [
+            {
+              "title": "Choose the successes",
+              "detail": "$\\binom{10}{5}=252$ sequences."
+            },
+            {
+              "title": "Count all sequences",
+              "detail": "$2^{10}=1024$."
+            },
+            {
+              "title": "Divide",
+              "detail": "$252/1024=63/256$."
+            }
+          ],
+          "tryExpr": "binom_pmf(10,5,1/2)"
+        },
+        {
+          "problem": "Calls arrive at rate $\\lambda=2$ per minute. Find $P(X=3)$ in one minute.",
+          "answer": "$e^{-2}2^3/3!=4e^{-2}/3\\approx0.180$.",
+          "answerMath": {
+            "plain": "P(X=3) = 4*e^-2/3",
+            "pretty": "P(X=3) = 4e⁻²/3",
+            "latex": "P(X=3)=\\frac{4e^{-2}}{3}"
+          },
+          "steps": [
+            {
+              "title": "Write the pmf",
+              "detail": "$P(X=k)=e^{-2}2^k/k!$."
+            },
+            {
+              "title": "Substitute k=3",
+              "detail": "$e^{-2}\\cdot8/6$."
+            },
+            {
+              "title": "Evaluate",
+              "detail": "$4e^{-2}/3\\approx0.180$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Binomial distribution",
+          "page": 123
+        },
+        {
+          "label": "Geometric distribution",
+          "page": 124
+        },
+        {
+          "label": "Negative binomial",
+          "page": 125
+        },
+        {
+          "label": "Hypergeometric distribution",
+          "page": 126
+        },
+        {
+          "label": "Poisson distribution",
+          "page": 127
+        }
+      ]
+    },
+    {
+      "id": "prob_continuous",
+      "section": "probability",
+      "group": "probDistributions",
+      "title": "Continuous distributions",
+      "subtitle": "Normal, gamma, beta, chi-square, t and F: shapes, parameters and tail probabilities.",
+      "shortAnswer": "Continuous distributions assign probability through a density. The normal, gamma, beta, chi-square, t and F families are the standard shapes, and their parameters explain the tails.",
+      "shortMath": {
+        "plain": "P(a<X<b) = integral f(x) dx from a to b",
+        "pretty": "P(a<X<b) = ∫ₐᵇ f(x) dx",
+        "latex": "P(a<X<b)=\\int_a^bf(x)\\,dx"
+      },
+      "keyIdeas": [
+        "A density $f\\ge0$ integrates to one; a single point has probability zero.",
+        "Standardising a normal, $Z=(X-\\mu)/\\sigma$, turns every normal into the standard one.",
+        "The gamma family contains the exponential and chi-square distributions as special cases.",
+        "The beta distribution lives on $[0,1]$ and is the natural prior for a proportion.",
+        "The $t$ and $F$ distributions are ratios built from normal and chi-square variables, so they have heavier tails."
+      ],
+      "theory": [
+        "A continuous random variable has a density $f$ with $P(a<X<b)=\\int_a^bf(x)\\,dx$. The cumulative distribution $F(x)=P(X\\le x)$ accumulates the density, and the quantile $q_p$ solves $F(q_p)=p$. Unlike the discrete case, $P(X=x)=0$ for every point.",
+        "The normal distribution $N(\\mu,\\sigma^2)$ is the central shape. Standardising $Z=(X-\\mu)/\\sigma$ gives the standard normal, so every normal probability reduces to a table or a numerical CDF. The 68-95-99.7 rule is the special case of one, two and three standard deviations.",
+        "The gamma distribution with shape $\\alpha$ and rate $\\beta$ has density $\\beta^\\alpha x^{\\alpha-1}e^{-\\beta x}/\\Gamma(\\alpha)$. It includes the exponential ($\\alpha=1$) and the chi-square with $k$ degrees of freedom ($\\alpha=k/2$, $\\beta=1/2$). The beta distribution is the conjugate prior for a binomial proportion.",
+        "The $t$ distribution is $T=Z/\\sqrt{V/k}$ for independent standard normal $Z$ and chi-square $V$ with $k$ degrees of freedom. It is symmetric and heavier-tailed than the normal; as $k\\to\\infty$ it approaches the normal. The $F$ distribution is a ratio of two scaled chi-squares and is the reference for ANOVA.",
+        "These families are connected. A chi-square is a gamma, an $F$ is a ratio of chi-squares, and a $t$ is a normal divided by a scaled chi-square. Recognising the family often avoids a numerical integral: a probability can be rewritten as a standard CDF or quantile."
+      ],
+      "pitfalls": "A density can exceed one; only its integral is a probability. The $t$ and normal quantiles also differ for small samples, so do not use $1.96$ when the degrees of freedom are small.",
+      "examples": [
+        {
+          "problem": "For $Z\\sim N(0,1)$, find $P(-1.96<Z<1.96)$.",
+          "answer": "$0.9500$.",
+          "answerMath": {
+            "plain": "P = 0.9500",
+            "pretty": "P = 0.9500",
+            "latex": "0.9500"
+          },
+          "steps": [
+            {
+              "title": "Use symmetry",
+              "detail": "$P(-1.96<Z<1.96)=2\\Phi(1.96)-1$."
+            },
+            {
+              "title": "Read the CDF",
+              "detail": "$\\Phi(1.96)=0.9750$."
+            },
+            {
+              "title": "Compute",
+              "detail": "$2(0.9750)-1=0.9500$."
+            }
+          ],
+          "tryExpr": "norm_cdf(1.96)"
+        },
+        {
+          "problem": "Find the $0.975$ quantile of $t_{10}$ and compare it with the normal value.",
+          "answer": "$t_{10,0.975}=2.228$, larger than $1.96$.",
+          "answerMath": {
+            "plain": "t(0.975, 10) = 2.228",
+            "pretty": "t(0.975, 10) = 2.228",
+            "latex": "t_{10,0.975}=2.228"
+          },
+          "steps": [
+            {
+              "title": "Identify the distribution",
+              "detail": "A symmetric $t$ with $10$ degrees of freedom."
+            },
+            {
+              "title": "Read the quantile",
+              "detail": "$P(T\\le2.228)=0.975$."
+            },
+            {
+              "title": "Compare",
+              "detail": "The heavier tail pushes the quantile above $1.96$."
+            }
+          ],
+          "tryExpr": "t_quantile(0.975,10)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Normal distribution",
+          "page": 128
+        },
+        {
+          "label": "Gamma distribution",
+          "page": 129
+        },
+        {
+          "label": "Beta distribution",
+          "page": 130
+        },
+        {
+          "label": "Chi-square distribution",
+          "page": 131
+        },
+        {
+          "label": "Student's t",
+          "page": 132
+        },
+        {
+          "label": "Snedecor's F",
+          "page": 133
+        },
+        {
+          "label": "More distributions",
+          "page": 134
+        }
+      ]
+    },
+    {
+      "id": "prob_descriptive",
+      "section": "probability",
+      "group": "probFoundations",
+      "title": "Describing data",
+      "subtitle": "Centre, spread, shape, correlation and the line that summarises a scatter plot.",
+      "shortAnswer": "Descriptive statistics reduce a data set to a few numbers: centre, spread and shape. Correlation measures linear association, and least squares draws the line that minimises squared vertical residuals.",
+      "shortMath": {
+        "plain": "r = sum (x-xbar)(y-ybar) / sqrt(sum (x-xbar)^2 sum (y-ybar)^2)",
+        "pretty": "r = ∑(x−x̄)(y−ȳ) / √(∑(x−x̄)² ∑(y−ȳ)²)",
+        "latex": "r=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum_i(x_i-\\bar x)^2\\sum_i(y_i-\\bar y)^2}}"
+      },
+      "keyIdeas": [
+        "The mean uses every value, while the median is resistant to outliers and is the better centre for skewed data.",
+        "Variance averages squared deviations; the sample version divides by $n-1$ to correct the bias.",
+        "The interquartile range spans the middle half of the data, and the $1.5\\,\\mathrm{IQR}$ fences flag likely outliers.",
+        "Skewness measures asymmetry and kurtosis measures tail weight; both depend on the moment convention.",
+        "Pearson's $r$ lies in $[-1,1]$, and $r^2$ is the fraction of variance explained by the least-squares line."
+      ],
+      "theory": [
+        "A data set is summarised by its centre and spread. The mean $\\bar x=\\frac1n\\sum x_i$ uses every observation, and the median splits the ordered values in half. The mean reacts to every value, so a single outlier can move it far; the median changes only when the outlier crosses the middle.",
+        "Variance is the average squared deviation. The population version divides by $n$, while the sample version divides by $n-1$ so that the estimator is unbiased. The standard deviation is its square root and has the same units as the data.",
+        "Quartiles divide the ordered data into four parts. The interquartile range $Q_3-Q_1$ contains the middle half, and points beyond $Q_1-1.5\\,\\mathrm{IQR}$ or $Q_3+1.5\\,\\mathrm{IQR}$ are candidates for outliers. Skewness and kurtosis describe the shape that the centre and spread cannot see.",
+        "Correlation measures linear association. Pearson's $r$ standardises the covariance by both standard deviations, so it is unit-free and lies between $-1$ and $1$. A value near zero means no linear trend, not necessarily independence, because a curved relationship can have $r=0$.",
+        "The least-squares line $\\hat y=b_0+b_1x$ chooses the slope $b_1=\\sum(x_i-\\bar x)(y_i-\\bar y)/\\sum(x_i-\\bar x)^2$ and intercept $b_0=\\bar y-b_1\\bar x$. It minimises the sum of squared vertical residuals, and $r^2$ is the proportion of the total variation that the line explains."
+      ],
+      "pitfalls": "Correlation is not causation, and $r=0$ does not prove independence. Also, the sample and population formulas differ by the denominator, so state which one a reported variance uses. Quartile definitions vary between software packages, which changes the fences.",
+      "examples": [
+        {
+          "problem": "For the data $2,4,4,4,5,5,7,9$, find the mean, median and population standard deviation.",
+          "answer": "Mean $5$, median $4.5$, population standard deviation $2$.",
+          "answerMath": {
+            "plain": "mean 5, median 4.5, sd 2",
+            "pretty": "mean 5, median 4.5, sd 2",
+            "latex": "\\bar x=5,\\quad \\mathrm{median}=4.5,\\quad \\sigma=2"
+          },
+          "steps": [
+            {
+              "title": "Add the values",
+              "detail": "$2+4+4+4+5+5+7+9=40$, so the mean is $40/8=5$."
+            },
+            {
+              "title": "Find the middle",
+              "detail": "The ordered values have $4$ and $5$ in the middle, so the median is $4.5$."
+            },
+            {
+              "title": "Average squared deviations",
+              "detail": "$9+1+1+1+0+0+4+16=32$, and $32/8=4$, so $\\sigma=2$."
+            }
+          ]
+        },
+        {
+          "problem": "Two data sets are $x=1,2,3$ with $y=1,2,3$ and with $y=3,2,1$. Find Pearson's $r$ for each.",
+          "answer": "$r=1$ for the increasing set and $r=-1$ for the decreasing set.",
+          "answerMath": {
+            "plain": "r = 1 and r = -1",
+            "pretty": "r = 1 and r = −1",
+            "latex": "r=1,\\quad r=-1"
+          },
+          "steps": [
+            {
+              "title": "Centre the data",
+              "detail": "Both variables have mean $2$."
+            },
+            {
+              "title": "Multiply deviations",
+              "detail": "$(1-2)(1-2)+(0)(0)+(1)(1)=2$ for the first set; the second changes the sign."
+            },
+            {
+              "title": "Divide",
+              "detail": "The standard deviations are equal, so $r=\\pm1$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Descriptive statistics",
+          "page": 135
+        },
+        {
+          "label": "Correlation",
+          "page": 136
+        }
+      ]
+    },
+    {
+      "id": "prob_estimation",
+      "section": "probability",
+      "group": "probInference",
+      "title": "Estimating a parameter",
+      "subtitle": "Point estimates, confidence intervals and the logic of a proportion test.",
+      "shortAnswer": "An estimator is a statistic used to guess a parameter. Bias and variance measure its error, the standard error measures its spread, and a confidence interval adds a coverage statement.",
+      "shortMath": {
+        "plain": "theta_hat +/- z * SE(theta_hat)",
+        "pretty": "θ̂ ± z · SE(θ̂)",
+        "latex": "\\hat\\theta\\pm z_{\\alpha/2}\\,\\mathrm{SE}(\\hat\\theta)"
+      },
+      "keyIdeas": [
+        "An estimator is a rule, and an estimate is the number it produces on one sample.",
+        "Bias is the average error, variance is the spread, and the mean squared error combines both.",
+        "The maximum likelihood estimator maximises the probability of the observed sample.",
+        "The standard error is the standard deviation of the estimator, often estimated from the sample.",
+        "A $95\\%$ confidence interval is a procedure that covers the true parameter in $95\\%$ of repeated samples."
+      ],
+      "theory": [
+        "Estimation starts with a model and a parameter $\\theta$. A statistic such as $\\bar X$ or $\\hat p$ is an estimator, and its observed value is an estimate. The sampling distribution describes how the estimator varies across repeated samples.",
+        "Bias measures the average distance from the truth: $\\mathrm{Bias}(\\hat\\theta)=E[\\hat\\theta]-\\theta$. Variance measures the spread around that average, and the mean squared error is $\\mathrm{Bias}^2+\\mathrm{Var}$. An unbiased estimator can still be poor if its variance is large.",
+        "The maximum likelihood estimator chooses the parameter that makes the observed sample most probable. For a normal mean the MLE is $\\bar x$; for a binomial proportion it is $\\hat p=x/n$. The log-likelihood turns products into sums and makes the optimisation tractable.",
+        "The standard error is the standard deviation of the estimator under the model. For a mean it is $\\sigma/\\sqrt n$, estimated by $s/\\sqrt n$; for a proportion it is $\\sqrt{p(1-p)/n}$. The central limit theorem makes the normal approximation reliable for large samples.",
+        "A confidence interval combines an estimate with a margin of error. The $z$ version is used when $\\sigma$ is known or $n$ is large; the $t$ version replaces $z$ with a heavier-tailed quantile when $\\sigma$ is estimated from a small sample. The interval does not give a $95\\%$ probability to the fixed parameter; it gives a procedure with $95\\%$ coverage."
+      ],
+      "pitfalls": "A confidence interval is not a probability statement about a fixed parameter. Also, the Wald interval for a proportion can misbehave near $0$ or $1$; Wilson or Clopper-Pearson intervals are safer there.",
+      "examples": [
+        {
+          "problem": "A sample of $25$ observations has $\\bar x=10$ and $s=2$. Find a $95\\%$ confidence interval for the mean.",
+          "answer": "$10\\pm2.064\\cdot(2/5)=(9.174,\\ 10.826)$.",
+          "answerMath": {
+            "plain": "10 +/- 0.826 = (9.174, 10.826)",
+            "pretty": "10 ± 0.826 = (9.174, 10.826)",
+            "latex": "10\\pm0.826=(9.174,\\ 10.826)"
+          },
+          "steps": [
+            {
+              "title": "Choose the quantile",
+              "detail": "With $24$ degrees of freedom, $t_{24,0.975}=2.064$."
+            },
+            {
+              "title": "Compute the standard error",
+              "detail": "$s/\\sqrt n=2/5=0.4$."
+            },
+            {
+              "title": "Form the interval",
+              "detail": "$10\\pm2.064(0.4)=10\\pm0.826$."
+            }
+          ]
+        },
+        {
+          "problem": "In $100$ trials there are $60$ successes. Find the $95\\%$ Wald interval for the proportion.",
+          "answer": "$\\hat p=0.6$ and the interval is $(0.504,\\ 0.696)$.",
+          "answerMath": {
+            "plain": "0.6 +/- 0.096 = (0.504, 0.696)",
+            "pretty": "0.6 ± 0.096 = (0.504, 0.696)",
+            "latex": "0.6\\pm0.096=(0.504,\\ 0.696)"
+          },
+          "steps": [
+            {
+              "title": "Estimate the proportion",
+              "detail": "$\\hat p=60/100=0.6$."
+            },
+            {
+              "title": "Standard error",
+              "detail": "$\\sqrt{0.6\\cdot0.4/100}=0.049$."
+            },
+            {
+              "title": "Margin",
+              "detail": "$1.96\\cdot0.049=0.096$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Point estimation",
+          "page": 137
+        },
+        {
+          "label": "Confidence interval",
+          "page": 138
+        },
+        {
+          "label": "Proportion tests",
+          "page": 139
+        }
+      ]
+    },
+    {
+      "id": "prob_hypothesis",
+      "section": "probability",
+      "group": "probInference",
+      "title": "Testing a claim",
+      "subtitle": "z and t tests, chi-square tables and the ANOVA decomposition, with p-values and assumptions.",
+      "shortAnswer": "A hypothesis test compares a statistic with the distribution it would have under the null hypothesis. The p-value is the tail probability, and the significance level is chosen before the data.",
+      "shortMath": {
+        "plain": "t = (xbar - mu0) / (s / sqrt(n))",
+        "pretty": "t = (x̄ − μ₀) / (s / √n)",
+        "latex": "t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}"
+      },
+      "keyIdeas": [
+        "The null hypothesis fixes a parameter value; the alternative states the direction or difference of interest.",
+        "The test statistic measures how far the data sit from the null value in standard-error units.",
+        "The p-value is the probability, under the null, of a statistic at least as extreme as the observed one.",
+        "Type I error rejects a true null, type II error fails to reject a false null, and power is $1-$ type II error.",
+        "A one-way ANOVA compares several means through the ratio of between-group to within-group variance."
+      ],
+      "theory": [
+        "A hypothesis test starts with a null hypothesis $H_0$ and an alternative $H_1$. The null usually fixes a parameter, such as $\\mu=\\mu_0$ or $p=p_0$. The alternative can be two-sided or one-sided, and the choice must be made before seeing the data.",
+        "The test statistic standardises the estimate under $H_0$. For a mean with unknown variance, $t=(\\bar x-\\mu_0)/(s/\\sqrt n)$ follows a $t$ distribution with $n-1$ degrees of freedom when the data are normal. For a proportion, $z=(\\hat p-p_0)/\\sqrt{p_0(1-p_0)/n}$ is the large-sample version.",
+        "The p-value is the probability of a result at least as extreme as the observed one, assuming $H_0$. A small p-value is evidence against $H_0$, but it is not the probability that $H_0$ is true. The significance level $\\alpha$ is the pre-chosen threshold for rejection.",
+        "Two-sample tests compare two means. The pooled $t$ test assumes equal variances; Welch's test does not and adjusts the degrees of freedom. A paired test reduces the problem to one sample of differences when the observations are matched.",
+        "Counts and several means use chi-square and $F$ distributions. The chi-square goodness-of-fit test compares observed counts with expected counts; the independence test does the same for a contingency table. A one-way ANOVA decomposes total variation into between-group and within-group parts and compares their mean squares with an $F$ ratio."
+      ],
+      "pitfalls": "A p-value is not the probability that the null is true, and statistical significance is not practical importance. Check the assumptions behind each test: normality for small-sample $t$, expected counts of at least $5$ for chi-square, and independence of observations.",
+      "examples": [
+        {
+          "problem": "A sample of $16$ observations has $\\bar x=10$, $s=2$ and the null mean is $9$. Test at the $5\\%$ level.",
+          "answer": "$t=2$ with $15$ degrees of freedom, two-sided $p\\approx0.064$, so fail to reject at $5\\%$.",
+          "answerMath": {
+            "plain": "t = 2, df = 15, p = 0.064",
+            "pretty": "t = 2, df = 15, p = 0.064",
+            "latex": "t=2,\\quad df=15,\\quad p\\approx0.064"
+          },
+          "steps": [
+            {
+              "title": "Compute the standard error",
+              "detail": "$s/\\sqrt n=2/4=0.5$."
+            },
+            {
+              "title": "Form the statistic",
+              "detail": "$t=(10-9)/0.5=2$."
+            },
+            {
+              "title": "Compare with the tail",
+              "detail": "$P(|T_{15}|\\ge2)\\approx0.064>0.05$."
+            }
+          ],
+          "tryExpr": "ttest1(10,11,9,10;9)"
+        },
+        {
+          "problem": "For the contingency table $[[10,20],[30,40]]$, test independence.",
+          "answer": "$\\chi^2=0.794$ with $1$ degree of freedom and $p=0.373$, so there is no evidence of association.",
+          "answerMath": {
+            "plain": "chi2 = 0.794, df = 1, p = 0.373",
+            "pretty": "χ² = 0.794, df = 1, p = 0.373",
+            "latex": "\\chi^2=0.794,\\quad df=1,\\quad p=0.373"
+          },
+          "steps": [
+            {
+              "title": "Compute expected counts",
+              "detail": "Row and column totals give $[[12,18],[28,42]]$."
+            },
+            {
+              "title": "Sum the contributions",
+              "detail": "$\\sum(O-E)^2/E=0.794$."
+            },
+            {
+              "title": "Read the p-value",
+              "detail": "$P(\\chi^2_1\\ge0.794)=0.373$."
+            }
+          ],
+          "tryExpr": "chisq_ind(10,20;30,40)"
+        }
+      ],
+      "links": [
+        {
+          "label": "z-test",
+          "page": 140
+        },
+        {
+          "label": "One-sample t-test",
+          "page": 141
+        },
+        {
+          "label": "Two-sample t-test",
+          "page": 142
+        },
+        {
+          "label": "Chi-square fit",
+          "page": 143
+        },
+        {
+          "label": "Independence test",
+          "page": 144
+        },
+        {
+          "label": "One-way ANOVA",
+          "page": 145
+        }
+      ]
+    },
+    {
+      "id": "prob_regression",
+      "section": "probability",
+      "group": "probInference",
+      "title": "Regression: one predictor and many",
+      "subtitle": "Least squares, inference on coefficients, R-squared and the multiple-regression model.",
+      "shortAnswer": "Linear regression estimates the conditional mean of $y$ given the predictors. Least squares chooses coefficients that minimise squared residuals, and standard errors say how much to trust the fit.",
+      "shortMath": {
+        "plain": "beta_hat = (X^T X)^-1 X^T y",
+        "pretty": "β̂ = (XᵀX)⁻¹Xᵀy",
+        "latex": "\\hat\\beta=(X^TX)^{-1}X^Ty"
+      },
+      "keyIdeas": [
+        "The simple linear model is $y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$ with independent errors of mean zero.",
+        "Least squares minimises $\\sum_i(y_i-\\hat y_i)^2$, which leads to the normal equations.",
+        "Residuals are the vertical gaps between observations and the fitted line; their pattern diagnoses the fit.",
+        "$R^2$ is the fraction of total variation explained, and the adjusted $R^2$ penalises extra predictors.",
+        "In multiple regression the design matrix $X$ has one column per coefficient, and collinearity makes the estimates unstable."
+      ],
+      "theory": [
+        "The simple linear model writes each response as a line plus noise: $y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$. The errors are assumed independent, with mean zero and constant variance. The fitted line estimates the conditional mean $E[y\\mid x]$.",
+        "Least squares chooses $\\beta_0,\\beta_1$ to minimise the residual sum of squares. Differentiating gives the normal equations, whose solution is $b_1=S_{xy}/S_{xx}$ and $b_0=\\bar y-b_1\\bar x$. The residuals $e_i=y_i-\\hat y_i$ have mean zero and are orthogonal to the fitted values.",
+        "Inference on the coefficients uses the residual standard error. Each coefficient has a standard error, a $t$ statistic and a confidence interval. $R^2=1-\\mathrm{SS}_{\\mathrm{res}}/\\mathrm{SS}_{\\mathrm{tot}}$ measures the proportion of variation explained, and the adjusted version subtracts a penalty for the number of predictors.",
+        "Multiple regression stacks the observations into a response vector $y$ and a design matrix $X$. The least-squares estimate is $\\hat\\beta=(X^TX)^{-1}X^Ty$ when the columns are independent. Each coefficient is the change in the predicted response for a one-unit change in that predictor, holding the others fixed.",
+        "Diagnostics decide whether the model is credible. Plot residuals against fitted values to look for curvature and unequal variance, check influential points, and inspect variance inflation factors for collinearity. A prediction interval is wider than a confidence interval for the mean because it adds the noise variance."
+      ],
+      "pitfalls": "A high $R^2$ does not prove causation or a correct model. Extrapolating beyond the observed range is unsafe, and collinear predictors can produce large coefficient standard errors with surprising signs.",
+      "examples": [
+        {
+          "problem": "Fit a line to $(1,5)$, $(2,8)$ and $(3,11)$.",
+          "answer": "$\\hat y=2+3x$ with $R^2=1$.",
+          "answerMath": {
+            "plain": "y = 2 + 3x",
+            "pretty": "y = 2 + 3x",
+            "latex": "\\hat y=2+3x"
+          },
+          "steps": [
+            {
+              "title": "Compute the means",
+              "detail": "$\\bar x=2$ and $\\bar y=8$."
+            },
+            {
+              "title": "Slope",
+              "detail": "$S_{xy}=6$ and $S_{xx}=2$, so $b_1=3$."
+            },
+            {
+              "title": "Intercept",
+              "detail": "$b_0=8-3(2)=2$."
+            }
+          ],
+          "tryExpr": "linreg(1,2,3;5,8,11)"
+        },
+        {
+          "problem": "A multiple regression gives $\\hat y=1+2x_1-x_2$. Interpret the coefficient of $x_1$.",
+          "answer": "Holding $x_2$ fixed, a one-unit increase in $x_1$ raises the predicted response by $2$.",
+          "answerMath": {
+            "plain": "coefficient of x1 is 2",
+            "pretty": "coefficient of x₁ is 2",
+            "latex": "\\partial\\hat y/\\partial x_1=2"
+          },
+          "steps": [
+            {
+              "title": "Read the model",
+              "detail": "The coefficient of $x_1$ is $2$."
+            },
+            {
+              "title": "Hold the other predictor fixed",
+              "detail": "Differentiate with respect to $x_1$: $\\partial\\hat y/\\partial x_1=2$."
+            },
+            {
+              "title": "Interpret",
+              "detail": "A one-unit increase in $x_1$ changes the prediction by $2$, with $x_2$ unchanged."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Linear regression",
+          "page": 146
+        },
+        {
+          "label": "Multiple regression",
+          "page": 147
+        }
+      ]
+    },
+    {
+      "id": "prob_markov",
+      "section": "probability",
+      "group": "probModelling",
+      "title": "Markov chains",
+      "subtitle": "Transition matrices, stationary distributions, absorption and mixing.",
+      "shortAnswer": "A Markov chain moves between states with probabilities that depend only on the current state. The transition matrix powers the chain, and its stationary distribution describes the long run.",
+      "shortMath": {
+        "plain": "pi P = pi, sum pi_i = 1",
+        "pretty": "πP = π, ∑πᵢ = 1",
+        "latex": "\\pi P=\\pi,\\quad \\sum_i\\pi_i=1"
+      },
+      "keyIdeas": [
+        "The Markov property says the future depends on the present state, not on the path that reached it.",
+        "A transition matrix has nonnegative entries and rows that sum to one.",
+        "The $n$-step transition matrix is $P^n$, and its entries are the probabilities of moving between states in $n$ steps.",
+        "A stationary distribution satisfies $\\pi P=\\pi$; it is the long-run fraction of time spent in each state.",
+        "Absorbing chains are analysed with the fundamental matrix $(I-Q)^{-1}$, which gives expected absorption times."
+      ],
+      "theory": [
+        "A Markov chain is a sequence of random states where the next state depends only on the current one. The transition probabilities form a matrix $P$ with $P_{ij}=P(X_{t+1}=j\\mid X_t=i)$. Every row is a probability distribution, so the entries are nonnegative and each row sums to one.",
+        "The Markov property makes matrix powers meaningful. The probability of moving from $i$ to $j$ in $n$ steps is $(P^n)_{ij}$, and the distribution after $n$ steps is the initial row vector multiplied by $P^n$. This is why the chain is often called a random walk on a graph.",
+        "A stationary distribution $\\pi$ satisfies $\\pi P=\\pi$ and $\\sum_i\\pi_i=1$. It is a left eigenvector of $P$ with eigenvalue $1$. For an irreducible and aperiodic finite chain, the distribution converges to $\\pi$ from any starting state, and $\\pi_i$ is the long-run fraction of time spent in state $i$.",
+        "States are classified by communication and return. A communicating class is a set of states reachable from each other; a class is recurrent if the chain returns with probability one, and transient otherwise. The period is the gcd of the return times, and aperiodicity is needed for convergence.",
+        "Absorbing chains have states that never leave. Write the transient block as $Q$; the fundamental matrix $N=(I-Q)^{-1}$ gives the expected number of visits to each transient state before absorption. The absorption probabilities solve $B=NR$ for the transition matrix $R$ into absorbing states."
+      ],
+      "pitfalls": "A stationary distribution need not be unique when the chain has several recurrent classes, and convergence requires aperiodicity. Also, rows sum to one for a row-vector convention; mixing row and column conventions transposes every formula.",
+      "examples": [
+        {
+          "problem": "For $P=\\begin{pmatrix}0.9&0.1\\\\0.2&0.8\\end{pmatrix}$, find the stationary distribution.",
+          "answer": "$\\pi=(2/3,\\ 1/3)$.",
+          "answerMath": {
+            "plain": "pi = (2/3, 1/3)",
+            "pretty": "π = (2/3, 1/3)",
+            "latex": "\\pi=(2/3,\\ 1/3)"
+          },
+          "steps": [
+            {
+              "title": "Write the equations",
+              "detail": "$\\pi_1=0.9\\pi_1+0.2\\pi_2$ and $\\pi_1+\\pi_2=1$."
+            },
+            {
+              "title": "Simplify",
+              "detail": "$0.1\\pi_1=0.2\\pi_2$, so $\\pi_1=2\\pi_2$."
+            },
+            {
+              "title": "Normalise",
+              "detail": "$3\\pi_2=1$, hence $\\pi=(2/3,1/3)$."
+            }
+          ]
+        },
+        {
+          "problem": "For the absorbing chain with transient block $Q=(0.5)$ and absorption row $R=(0.5)$, find the expected number of transient steps.",
+          "answer": "$(1-0.5)^{-1}=2$ steps.",
+          "answerMath": {
+            "plain": "expected steps = 2",
+            "pretty": "expected steps = 2",
+            "latex": "(1-0.5)^{-1}=2"
+          },
+          "steps": [
+            {
+              "title": "Form the fundamental matrix",
+              "detail": "$N=(I-Q)^{-1}$."
+            },
+            {
+              "title": "Substitute",
+              "detail": "$I-Q=(0.5)$."
+            },
+            {
+              "title": "Invert",
+              "detail": "$N=(2)$, so the expected time is $2$ steps."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Markov chains",
+          "page": 148
+        }
+      ]
+    },
+    {
+      "id": "geom_solid",
+      "section": "geometry",
+      "group": "geomAnalytic",
+      "title": "Vectors and figures in space",
+      "subtitle": "Coordinates, lines, planes, spheres and the Platonic solids, all from dot and cross products.",
+      "shortAnswer": "Vectors, lines, planes and spheres in space are built from dot and cross products. The same algebra computes distances, intersections and the five Platonic solids.",
+      "shortMath": {
+        "plain": "n . (r - r0) = 0",
+        "pretty": "n · (r − r₀) = 0",
+        "latex": "\\mathbf n\\cdot(\\mathbf r-\\mathbf r_0)=0"
+      },
+      "keyIdeas": [
+        "The dot product measures projection and angle; the cross product gives a perpendicular vector whose length is the parallelogram area.",
+        "A line is $\\mathbf r=\\mathbf r_0+t\\mathbf d$, and a plane is $\\mathbf n\\cdot(\\mathbf r-\\mathbf r_0)=0$.",
+        "The distance from a point to a plane is $|\\mathbf n\\cdot(\\mathbf p-\\mathbf r_0)|/|\\mathbf n|$.",
+        "A sphere is determined by its centre and radius; four non-coplanar points determine one sphere through a $4\\times4$ determinant.",
+        "Euler's formula $V-E+F=2$ holds for the Platonic solids, and polar, cylindrical and spherical coordinates carry Jacobians."
+      ],
+      "theory": [
+        "Vectors in $\\mathbb R^3$ add componentwise and scale by real numbers. The dot product $\\mathbf a\\cdot\\mathbf b=|\\mathbf a||\\mathbf b|\\cos\\theta$ measures projection, and the cross product $\\mathbf a\\times\\mathbf b$ is perpendicular to both, with length equal to the parallelogram area. The scalar triple product gives the signed volume of a parallelepiped.",
+        "A line is fixed by a point and a direction: $\\mathbf r=\\mathbf r_0+t\\mathbf d$. A plane is fixed by a point and a normal: $\\mathbf n\\cdot(\\mathbf r-\\mathbf r_0)=0$. Two planes meet in a line unless their normals are parallel, and a line meets a plane in one point unless it is parallel to the plane.",
+        "Distances follow from projections. The distance from a point $\\mathbf p$ to a plane is the length of the normal component, $|\\mathbf n\\cdot(\\mathbf p-\\mathbf r_0)|/|\\mathbf n|$. The distance between skew lines uses the triple product of the direction vectors and the segment joining them.",
+        "A sphere with centre $\\mathbf c$ and radius $R$ is $|\\mathbf r-\\mathbf c|^2=R^2$. Expanding gives a linear equation in the coordinates plus a constant, so four points determine the four unknowns. The determinant form of the sphere through four points is the cleanest exact certificate.",
+        "Solids add combinatorial structure. A convex polyhedron satisfies Euler's formula $V-E+F=2$, and the five Platonic solids are the regular cases. Coordinate conversions connect the pictures: polar in the plane, cylindrical and spherical in space, each with a Jacobian for volume integrals."
+      ],
+      "pitfalls": "The cross product is not associative and changes sign when two arguments swap. Also, three points determine a plane only when they are not collinear, and four points determine a sphere only when they are not coplanar.",
+      "examples": [
+        {
+          "problem": "Find the plane through $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$.",
+          "answer": "$x+y+z=1$.",
+          "answerMath": {
+            "plain": "x + y + z = 1",
+            "pretty": "x + y + z = 1",
+            "latex": "x+y+z=1"
+          },
+          "steps": [
+            {
+              "title": "Form two direction vectors",
+              "detail": "$\\mathbf u=(-1,1,0)$ and $\\mathbf v=(-1,0,1)$."
+            },
+            {
+              "title": "Take the cross product",
+              "detail": "$\\mathbf u\\times\\mathbf v=(1,1,1)$."
+            },
+            {
+              "title": "Use a point",
+              "detail": "$(1,0,0)$ gives $1(x-1)+1(y-0)+1(z-0)=0$."
+            }
+          ]
+        },
+        {
+          "problem": "Find the sphere through $(1,0,0)$, $(-1,0,0)$, $(0,1,0)$ and $(0,0,1)$.",
+          "answer": "$x^2+y^2+z^2=1$.",
+          "answerMath": {
+            "plain": "x^2 + y^2 + z^2 = 1",
+            "pretty": "x² + y² + z² = 1",
+            "latex": "x^2+y^2+z^2=1"
+          },
+          "steps": [
+            {
+              "title": "Guess the centre",
+              "detail": "Symmetry suggests the origin."
+            },
+            {
+              "title": "Check the radii",
+              "detail": "Every point is at distance $1$ from the origin."
+            },
+            {
+              "title": "Write the equation",
+              "detail": "$x^2+y^2+z^2=1$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Solids in 3D",
+          "page": 177
+        },
+        {
+          "label": "Vectors in 3D",
+          "page": 178
+        },
+        {
+          "label": "Lines and planes in 3D",
+          "page": 179
+        },
+        {
+          "label": "Spheres in 3D",
+          "page": 180
+        },
+        {
+          "label": "Coordinate conversions",
+          "page": 181
+        }
+      ]
+    },
+    {
+      "id": "geom_transforms",
+      "section": "geometry",
+      "group": "geomConics",
+      "title": "Linear maps and quadratic classification",
+      "subtitle": "Rotations, reflections, conics, quadrics and quadratic forms in one spectral picture.",
+      "shortAnswer": "A linear map is a matrix; rotations, reflections and scalings are its basic examples. A quadratic form is classified by the eigenvalues of its symmetric matrix, which also classifies conics and quadrics.",
+      "shortMath": {
+        "plain": "Q(x) = x^T A x",
+        "pretty": "Q(x) = xᵀAx",
+        "latex": "Q(\\mathbf x)=\\mathbf x^TA\\mathbf x"
+      },
+      "keyIdeas": [
+        "A $2\\times2$ or $3\\times3$ matrix maps vectors linearly, and its determinant scales area or volume.",
+        "Rotations preserve length, reflections reverse orientation, and homogeneous coordinates turn translations into matrix products.",
+        "A quadratic form has a symmetric matrix $A$, and its eigenvalues give the principal axes.",
+        "The signs of the eigenvalues classify a conic or quadric as an ellipse, parabola, hyperbola or their higher-dimensional analogues.",
+        "Definiteness describes the sign of $Q$: positive definite is an upward bowl, indefinite is a saddle."
+      ],
+      "theory": [
+        "A linear map sends $\\mathbf x$ to $A\\mathbf x$. In the plane, a rotation by $\\theta$ is $\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$, a reflection fixes a line and reverses orientation, and a scaling stretches each axis. The determinant is the signed area scale, and the inverse exists exactly when the determinant is nonzero.",
+        "Translations are not linear, but homogeneous coordinates make them matrix products. A point $(x,y)$ becomes $(x,y,1)$, and a translation by $(h,k)$ is a $3\\times3$ matrix. Composing transformations then becomes matrix multiplication, which is the basis of every graphics pipeline.",
+        "A quadratic form $Q(\\mathbf x)=\\mathbf x^TA\\mathbf x$ uses a symmetric matrix, because only the symmetric part contributes. An orthogonal change of coordinates diagonalises $A$, so $Q$ becomes $\\sum_i\\lambda_i y_i^2$ in the eigenbasis. The eigenvalues are the principal curvatures of the level sets.",
+        "Conics and quadrics are level sets of quadratic forms plus linear terms. Completing the square removes the linear part, and the signs of the eigenvalues classify the shape: all positive is an ellipse, mixed signs a hyperbola, and a zero eigenvalue gives a parabola or a degenerate case. The full matrix, not only the quadratic part, decides degeneracy.",
+        "Definiteness is the sign pattern of $Q$. Positive definite means $Q>0$ for every nonzero vector, which is equivalent to all eigenvalues positive and to every leading principal minor positive by Sylvester's criterion. Least-squares polynomial fitting is a quadratic minimisation of the same kind, solved by the normal equations."
+      ],
+      "pitfalls": "A quadratic form uses only the symmetric part of its matrix; an antisymmetric part contributes zero. Also, the discriminant of a conic classifies only the quadratic part, so degenerate cases need the full $3\\times3$ determinant.",
+      "examples": [
+        {
+          "problem": "Rotate the vector $(1,0)$ by $90^\\circ$.",
+          "answer": "$(0,1)$.",
+          "answerMath": {
+            "plain": "(1,0) -> (0,1)",
+            "pretty": "(1,0) → (0,1)",
+            "latex": "(1,0)\\mapsto(0,1)"
+          },
+          "steps": [
+            {
+              "title": "Write the rotation",
+              "detail": "$R(90^\\circ)=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$."
+            },
+            {
+              "title": "Multiply",
+              "detail": "$R(1,0)^T=(0,1)^T$."
+            },
+            {
+              "title": "Check the length",
+              "detail": "$|(1,0)|=|(0,1)|=1$."
+            }
+          ],
+          "tryExpr": "multiply([[0,-1],[1,0]], [[1],[0]])"
+        },
+        {
+          "problem": "Classify the quadratic form $Q(x,y)=x^2+4xy+y^2$.",
+          "answer": "The matrix has eigenvalues $3$ and $-1$, so $Q=3u^2-v^2$ and the level sets are hyperbolas.",
+          "answerMath": {
+            "plain": "eigenvalues 3 and -1; hyperbola",
+            "pretty": "eigenvalues 3 and −1; hyperbola",
+            "latex": "\\lambda=3,-1;\\ \\text{hyperbola}"
+          },
+          "steps": [
+            {
+              "title": "Read the matrix",
+              "detail": "$A=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$."
+            },
+            {
+              "title": "Find the eigenvalues",
+              "detail": "$(1-\\lambda)^2-4=0$ gives $\\lambda=3,-1$."
+            },
+            {
+              "title": "Classify",
+              "detail": "One positive and one negative eigenvalue give a hyperbola."
+            }
+          ],
+          "tryExpr": "eigenvalues([[1,2],[2,1]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Transformations in the plane",
+          "page": 188
+        },
+        {
+          "label": "Transformations in space",
+          "page": 189
+        },
+        {
+          "label": "Conic classification",
+          "page": 190
+        },
+        {
+          "label": "Quadric classification",
+          "page": 191
+        },
+        {
+          "label": "Quadratic forms and definiteness",
+          "page": 192
+        },
+        {
+          "label": "Least-squares polynomial fit",
+          "page": 193
+        }
+      ]
+    },
+    {
+      "id": "geom_computational",
+      "section": "geometry",
+      "group": "geomComputational",
+      "title": "Computational geometry",
+      "subtitle": "Hulls, Delaunay triangulations, Voronoi cells, clipping and mesh simplification.",
+      "shortAnswer": "Computational geometry turns geometric predicates into exact algorithms. Convex hulls, Delaunay triangulations, Voronoi diagrams, clipping and mesh simplification all rest on orientation and in-circle tests.",
+      "shortMath": {
+        "plain": "orient(a,b,c) = (b-a) x (c-a)",
+        "pretty": "orient(a,b,c) = (b−a) × (c−a)",
+        "latex": "\\operatorname{orient}(a,b,c)=(b-a)\\times(c-a)"
+      },
+      "keyIdeas": [
+        "The orientation predicate decides whether three points turn left, right or not at all.",
+        "The convex hull is the smallest convex set containing the points; monotone chain computes it in $O(n\\log n)$.",
+        "A Delaunay triangulation maximises the minimum angle and has an empty circumcircle for every triangle.",
+        "The Voronoi diagram is the dual of the Delaunay triangulation: each cell is the set of points closest to one site.",
+        "Robust implementations use exact or adaptive predicates, because a wrong sign changes the topology."
+      ],
+      "theory": [
+        "Geometric algorithms are built from predicates. The orientation of three points is the sign of the cross product $(b-a)\\times(c-a)$; it says whether $c$ is left of, right of or on the line through $a$ and $b$. Floating-point rounding can flip the sign near collinearity, so exact or adaptive arithmetic is part of the algorithm, not an optimisation.",
+        "The convex hull is the smallest convex polygon containing a point set. Andrew's monotone chain sorts the points lexicographically, builds the lower and upper chains, and discards points that make a non-left turn. The result is computed in $O(n\\log n)$ time, dominated by the sort.",
+        "A triangulation of a point set is Delaunay when every triangle's circumcircle contains no other point. This empty-circle property maximises the minimum angle and avoids skinny triangles. The flip algorithm starts from any triangulation and replaces illegal edges until no violation remains.",
+        "The Voronoi diagram is the set of points closer to one site than to any other. Each cell is an intersection of half-planes and is convex. The diagram is the dual of the Delaunay triangulation: a Delaunay edge corresponds to a Voronoi edge, and a Delaunay triangle corresponds to a Voronoi vertex at its circumcentre.",
+        "Polygon clipping and mesh simplification use the same primitives. Sutherland-Hodgman clips a polygon against one half-plane at a time, inserting intersection points on crossing edges. Quadric error simplification collapses edges that change the surface least, measured by the sum of squared distances to the original planes."
+      ],
+      "pitfalls": "Degenerate input is the main source of bugs: duplicate points, collinear triples and cocircular quadruples. The Delaunay triangulation is not unique when four points are cocircular, and a clipping algorithm must handle vertices exactly on the clip boundary.",
+      "examples": [
+        {
+          "problem": "Find the convex hull of $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$ and $(0.5,0.5)$.",
+          "answer": "The square with vertices $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$; the centre point is inside.",
+          "answerMath": {
+            "plain": "square (0,0), (1,0), (1,1), (0,1)",
+            "pretty": "square (0,0), (1,0), (1,1), (0,1)",
+            "latex": "\\text{square }(0,0),(1,0),(1,1),(0,1)"
+          },
+          "steps": [
+            {
+              "title": "Sort the points",
+              "detail": "Lexicographic order starts at $(0,0)$ and ends at $(1,1)$."
+            },
+            {
+              "title": "Build the lower chain",
+              "detail": "$(0,0),(1,0),(1,1)$ turns left; $(0.5,0.5)$ is discarded."
+            },
+            {
+              "title": "Build the upper chain",
+              "detail": "The remaining points close the square."
+            }
+          ]
+        },
+        {
+          "problem": "Find the circumcentre and Voronoi vertex for the triangle $(0,0)$, $(2,0)$, $(1,1)$.",
+          "answer": "The circumcentre is $(1,0)$ with radius $1$.",
+          "answerMath": {
+            "plain": "centre (1,0), radius 1",
+            "pretty": "centre (1,0), radius 1",
+            "latex": "(1,0),\\ r=1"
+          },
+          "steps": [
+            {
+              "title": "Bisect the base",
+              "detail": "The perpendicular bisector of $(0,0)(2,0)$ is $x=1$."
+            },
+            {
+              "title": "Bisect a side",
+              "detail": "The bisector of $(0,0)(1,1)$ is $x+y=1$."
+            },
+            {
+              "title": "Intersect",
+              "detail": "$x=1$ and $x+y=1$ give $(1,0)$; the radius is $1$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Delaunay and Voronoi",
+          "page": 205
+        },
+        {
+          "label": "Polygon clipping",
+          "page": 206
+        },
+        {
+          "label": "Convex hull",
+          "page": 207
+        },
+        {
+          "label": "Mesh simplification",
+          "page": 208
+        }
+      ]
+    },
+    {
+      "id": "geom_riemann",
+      "section": "geometry",
+      "group": "geomRiemannian",
+      "title": "Curvature and the global surface",
+      "subtitle": "Riemannian metrics, Gauss-Bonnet, parallel transport and minimal surfaces.",
+      "shortAnswer": "A Riemannian metric gives each tangent space an inner product. It determines geodesics, curvature and the global shape; Gauss-Bonnet ties total curvature to the Euler characteristic.",
+      "shortMath": {
+        "plain": "ds^2 = sum g_ij dx^i dx^j",
+        "pretty": "ds² = ∑ gᵢⱼ dxⁱ dxʲ",
+        "latex": "ds^2=\\sum_{i,j}g_{ij}\\,dx^i dx^j"
+      },
+      "keyIdeas": [
+        "The metric tensor $g_{ij}$ measures length, angle and area on a surface or manifold.",
+        "Christoffel symbols encode how the coordinate frame turns, and the geodesic equation makes the speed constant.",
+        "The Riemann curvature tensor measures the failure of parallel transport to commute; Ricci and scalar curvature contract it.",
+        "Gauss-Bonnet says $\\int_MK\\,dA=2\\pi\\chi(M)$ for a closed surface, so total curvature is a topological invariant.",
+        "A minimal surface has zero mean curvature and locally minimises area."
+      ],
+      "theory": [
+        "A Riemannian metric assigns an inner product to each tangent space. In coordinates it is a positive definite matrix $g_{ij}$, and the length of a curve is $\\int\\sqrt{g_{ij}\\dot x^i\\dot x^j}\\,dt$. The metric is the entire local geometry: it determines angles, areas and the geodesic equations.",
+        "Christoffel symbols $\\Gamma^k_{ij}=\\frac12g^{kl}(\\partial_ig_{jl}+\\partial_jg_{il}-\\partial_lg_{ij})$ record how the coordinate basis changes. A geodesic satisfies $\\ddot x^k+\\Gamma^k_{ij}\\dot x^i\\dot x^j=0$, which is the Euler-Lagrange equation of the length functional. On a sphere the geodesics are the great circles.",
+        "Curvature measures the failure of second derivatives to commute. The Riemann tensor is built from the Christoffel symbols and their derivatives; Ricci curvature contracts one pair of indices, and scalar curvature contracts the Ricci tensor. A flat metric has zero curvature, while a sphere of radius $R$ has $K=1/R^2$.",
+        "Gauss-Bonnet connects the local invariant to the global topology. For a closed orientable surface, $\\int_MK\\,dA=2\\pi\\chi(M)$, where $\\chi$ is the Euler characteristic. A sphere has $\\chi=2$, a torus has $\\chi=0$, and a genus-$g$ surface has $\\chi=2-2g$. The total curvature is therefore fixed by the shape's topology.",
+        "Parallel transport moves a vector along a curve while keeping it constant in the metric. Around a closed loop the vector may return rotated; that holonomy is another face of curvature. A minimal surface has zero mean curvature and is a critical point of area, which is why soap films model them."
+      ],
+      "pitfalls": "Gaussian curvature is intrinsic, but mean curvature depends on the embedding. Also, a surface can have zero Gaussian curvature without being flat in every direction: a cylinder is developable but not a plane. Check the orientation before applying Gauss-Bonnet.",
+      "examples": [
+        {
+          "problem": "Write the metric of a sphere of radius $R$ in spherical coordinates and give its Gaussian curvature.",
+          "answer": "$ds^2=R^2(d\\theta^2+\\sin^2\\theta\\,d\\varphi^2)$ and $K=1/R^2$.",
+          "answerMath": {
+            "plain": "ds^2 = R^2(dtheta^2 + sin^2 theta dphi^2), K = 1/R^2",
+            "pretty": "ds² = R²(dθ² + sin²θ dφ²), K = 1/R²",
+            "latex": "ds^2=R^2(d\\theta^2+\\sin^2\\theta\\,d\\varphi^2),\\quad K=1/R^2"
+          },
+          "steps": [
+            {
+              "title": "Parametrise the sphere",
+              "detail": "$r(\\theta,\\varphi)=R(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$."
+            },
+            {
+              "title": "Read the metric",
+              "detail": "The tangent vectors give $g_{\\theta\\theta}=R^2$ and $g_{\\varphi\\varphi}=R^2\\sin^2\\theta$."
+            },
+            {
+              "title": "Compute K",
+              "detail": "The standard sphere calculation gives $K=1/R^2$."
+            }
+          ]
+        },
+        {
+          "problem": "Use Gauss-Bonnet to find the total Gaussian curvature of a torus.",
+          "answer": "$\\chi=0$, so $\\int K\\,dA=0$.",
+          "answerMath": {
+            "plain": "integral K dA = 0",
+            "pretty": "∫K dA = 0",
+            "latex": "\\int K\\,dA=0"
+          },
+          "steps": [
+            {
+              "title": "Find the Euler characteristic",
+              "detail": "A torus has $\\chi=2-2g=0$ for $g=1$."
+            },
+            {
+              "title": "Apply Gauss-Bonnet",
+              "detail": "$\\int K\\,dA=2\\pi\\chi$."
+            },
+            {
+              "title": "Conclude",
+              "detail": "$2\\pi\\cdot0=0$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Riemannian metrics",
+          "page": 210
+        },
+        {
+          "label": "Global surface theory",
+          "page": 209
+        }
+      ]
+    },
+    {
+      "id": "la_systems",
+      "section": "linearAlgebra",
+      "group": "laStructure",
+      "title": "Solving linear systems exactly",
+      "subtitle": "Gaussian elimination, rank, inverses and LU, with the fundamental subspaces in view.",
+      "shortAnswer": "Gaussian elimination turns a linear system into an equivalent triangular one. The rank decides existence and uniqueness, and the same row operations compute the inverse and the LU factors.",
+      "shortMath": {
+        "plain": "Ax = b",
+        "pretty": "Ax = b",
+        "latex": "A\\mathbf x=\\mathbf b"
+      },
+      "keyIdeas": [
+        "Elementary row operations replace a system by an equivalent one with the same solutions.",
+        "Row echelon form exposes pivot variables and free variables; the free variables parametrise the solution set.",
+        "The system is consistent exactly when $\\operatorname{rank}(A)=\\operatorname{rank}([A\\mid b])$.",
+        "A square system has a unique solution exactly when $\\det A\\ne0$, equivalently when the columns are independent.",
+        "LU factorization records elimination as $A=LU$, and partial pivoting keeps the multipliers bounded."
+      ],
+      "theory": [
+        "A linear system is a matrix equation $A\\mathbf x=\\mathbf b$. Gaussian elimination applies elementary row operations, which do not change the solution set, until the matrix is in row echelon form. Back-substitution then reads the solution from the bottom row upward.",
+        "The rank is the number of pivots. If a pivot appears in the augmented column, the system is inconsistent. Otherwise the free variables, one for each non-pivot column, parametrise the solution set. A square system with full rank has exactly one solution; with a rank deficiency it has none or infinitely many.",
+        "The inverse is elimination applied to $[A\\mid I]$. When the left block reaches $I$, the right block is $A^{-1}$. This succeeds exactly when $A$ has full rank, and the determinant is nonzero exactly in that case. Cramer's rule is a closed formula, but elimination is the practical algorithm.",
+        "LU factorization writes $A=LU$ with a unit lower-triangular $L$ and an upper-triangular $U$. The entries of $L$ are the multipliers used during elimination. Partial pivoting inserts a permutation matrix, giving $PA=LU$ and keeping the computation stable.",
+        "The four fundamental subspaces organise the answer. The column space is the image, the nullspace is the kernel, and the row space is the orthogonal complement of the nullspace. Rank-nullity says $\\dim\\operatorname{col}(A)+\\dim\\ker(A)=n$ for an $n$-column matrix."
+      ],
+      "pitfalls": "Do not divide by a pivot before checking that it is nonzero; swap rows instead. Also, a consistent system can still have infinitely many solutions, so do not stop at consistency without counting the free variables.",
+      "examples": [
+        {
+          "problem": "Solve $2x+y=5$ and $x-y=1$.",
+          "answer": "$x=2$, $y=1$.",
+          "answerMath": {
+            "plain": "x = 2, y = 1",
+            "pretty": "x = 2, y = 1",
+            "latex": "x=2,\\ y=1"
+          },
+          "steps": [
+            {
+              "title": "Write the augmented matrix",
+              "detail": "$\\left[\\begin{array}{cc|c}2&1&5\\\\1&-1&1\\end{array}\\right]$."
+            },
+            {
+              "title": "Eliminate",
+              "detail": "$R_2-\\frac12R_1$ gives $-\\frac32y=-\\frac32$."
+            },
+            {
+              "title": "Back-substitute",
+              "detail": "$y=1$ and $2x+1=5$, so $x=2$."
+            }
+          ],
+          "tryExpr": "rref([[2,1,5],[1,-1,1]])"
+        },
+        {
+          "problem": "Find the rank of $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ and a basis of its nullspace.",
+          "answer": "$\\operatorname{rank}(A)=1$ and the nullspace is spanned by $(-2,1)$.",
+          "answerMath": {
+            "plain": "rank 1, nullspace span(-2,1)",
+            "pretty": "rank 1, nullspace span(−2,1)",
+            "latex": "\\operatorname{rank}=1,\\quad \\ker A=\\operatorname{span}\\{(-2,1)\\}"
+          },
+          "steps": [
+            {
+              "title": "Row reduce",
+              "detail": "$R_2-2R_1$ gives a zero row, so there is one pivot."
+            },
+            {
+              "title": "Read the rank",
+              "detail": "One nonzero row means $\\operatorname{rank}(A)=1$."
+            },
+            {
+              "title": "Solve $A x=0$",
+              "detail": "$x_1+2x_2=0$, so $x=(-2t,t)$."
+            }
+          ],
+          "tryExpr": "rank([[1,2],[2,4]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Linear systems (Gauss / Cramer)",
+          "page": 126
+        },
+        {
+          "label": "Rank & fundamental subspaces",
+          "page": 127
+        },
+        {
+          "label": "Matrix inverse",
+          "page": 211
+        },
+        {
+          "label": "Gaussian elimination",
+          "page": 212
+        }
+      ]
+    },
+    {
+      "id": "la_basis",
+      "section": "linearAlgebra",
+      "group": "laFoundations",
+      "title": "Span, independence and dimension",
+      "subtitle": "What a subspace is, how to test it, and how coordinates change with the basis.",
+      "shortAnswer": "A subspace is a set closed under addition and scaling. A basis is a minimal spanning set, its size is the dimension, and coordinates record a vector in that basis.",
+      "shortMath": {
+        "plain": "v = sum c_i b_i",
+        "pretty": "v = ∑ cᵢbᵢ",
+        "latex": "\\mathbf v=\\sum_i c_i\\mathbf b_i"
+      },
+      "keyIdeas": [
+        "The span of a set is all linear combinations of its vectors.",
+        "A set is independent when the only combination equal to zero has all coefficients zero.",
+        "A basis is an independent spanning set, and every vector has a unique coordinate vector in that basis.",
+        "A subspace is nonempty and closed under addition and scalar multiplication; the zero vector is automatic.",
+        "Rank-nullity connects the dimensions of the image and the kernel."
+      ],
+      "theory": [
+        "The span of vectors $\\mathbf v_1,\\dots,\\mathbf v_k$ is the set of all linear combinations. It is always a subspace: sums and scalar multiples stay inside. A spanning set can be redundant, which is why a minimal one is useful.",
+        "Independence rules out redundancy. The vectors are independent when $c_1\\mathbf v_1+\\cdots+c_k\\mathbf v_k=0$ forces every $c_i=0$. Equivalently, no vector is a combination of the others. In matrix form, independence means the homogeneous system has only the trivial solution.",
+        "A basis is an independent spanning set. Every vector in the space has exactly one coordinate representation, because two representations would subtract to a nontrivial dependence. The number of vectors in a basis is the dimension, and it does not depend on the choice of basis.",
+        "A subspace test checks three things: the zero vector is present, the sum of two elements is present, and a scalar multiple of an element is present. The first is implied by the other two when the subspace is nonempty, but listing it prevents the empty set from passing.",
+        "Coordinates turn abstract vectors into column vectors. If $\\mathcal B=(\\mathbf b_1,\\dots,\\mathbf b_n)$ is a basis, then $[\\mathbf v]_{\\mathcal B}=(c_1,\\dots,c_n)^T$. A change of basis is a matrix $P_{\\mathcal C\\leftarrow\\mathcal B}$ whose columns are the old basis vectors written in the new basis."
+      ],
+      "pitfalls": "A spanning set need not be independent, and an independent set need not span. Also, the dimension is not the number of vectors in an arbitrary spanning set; remove redundant vectors first.",
+      "examples": [
+        {
+          "problem": "Are $(1,2)$ and $(2,4)$ independent?",
+          "answer": "No: $(2,4)=2(1,2)$.",
+          "answerMath": {
+            "plain": "dependent",
+            "pretty": "dependent",
+            "latex": "\\text{dependent}"
+          },
+          "steps": [
+            {
+              "title": "Look for a multiple",
+              "detail": "$(2,4)=2(1,2)$."
+            },
+            {
+              "title": "Write the dependence",
+              "detail": "$2(1,2)-(2,4)=(0,0)$ with a nonzero coefficient."
+            },
+            {
+              "title": "Conclude",
+              "detail": "The set is dependent and spans only a line."
+            }
+          ],
+          "tryExpr": "rank([[1,2],[2,4]])"
+        },
+        {
+          "problem": "Find the coordinates of $(5,7)$ in the basis $(1,1),(1,2)$.",
+          "answer": "$(3,2)$.",
+          "answerMath": {
+            "plain": "(3,2)",
+            "pretty": "(3,2)",
+            "latex": "(3,2)"
+          },
+          "steps": [
+            {
+              "title": "Write the combination",
+              "detail": "$a(1,1)+b(1,2)=(5,7)$."
+            },
+            {
+              "title": "Solve the system",
+              "detail": "$a+b=5$ and $a+2b=7$."
+            },
+            {
+              "title": "Read the coordinates",
+              "detail": "$b=2$ and $a=3$, so the coordinate vector is $(3,2)$."
+            }
+          ],
+          "tryExpr": "rref([[1,1,5],[1,2,7]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Span & membership",
+          "page": 130
+        },
+        {
+          "label": "Linear independence",
+          "page": 131
+        },
+        {
+          "label": "Basis & dimension",
+          "page": 133
+        },
+        {
+          "label": "Coordinates in a basis",
+          "page": 134
+        },
+        {
+          "label": "Change of basis",
+          "page": 135
+        },
+        {
+          "label": "Subspace test",
+          "page": 136
+        }
+      ]
+    },
+    {
+      "id": "la_orthogonality",
+      "section": "linearAlgebra",
+      "group": "laGeometry",
+      "title": "Orthogonality and least squares",
+      "subtitle": "Projections, Gram-Schmidt, QR and the best-fit line as geometry.",
+      "shortAnswer": "An inner product gives length and angle. Orthogonal projection splits a vector into a part inside a subspace and a part perpendicular to it, which is the geometry behind least squares and QR.",
+      "shortMath": {
+        "plain": "proj_W b = A (A^T A)^-1 A^T b",
+        "pretty": "proj_W b = A(AᵀA)⁻¹Aᵀb",
+        "latex": "\\operatorname{proj}_W\\mathbf b=A(A^TA)^{-1}A^T\\mathbf b"
+      },
+      "keyIdeas": [
+        "The inner product $\\langle\\mathbf u,\\mathbf v\\rangle=\\mathbf u^T\\mathbf v$ gives length $\\|\\mathbf u\\|$ and angle.",
+        "The orthogonal complement $W^\\perp$ contains every vector perpendicular to $W$.",
+        "The projection of $\\mathbf b$ onto $W$ is the closest point of $W$ to $\\mathbf b$.",
+        "Gram-Schmidt turns a basis into an orthonormal one, and QR records the result.",
+        "Least squares solves $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$, the normal equations."
+      ],
+      "theory": [
+        "An inner product measures length and angle. In $\\mathbb R^n$ the standard product is $\\mathbf u^T\\mathbf v$, with $\\|\\mathbf u\\|=\\sqrt{\\mathbf u^T\\mathbf u}$. Two vectors are orthogonal when their product is zero, and a set is orthonormal when its vectors are unit length and mutually orthogonal.",
+        "The orthogonal complement $W^\\perp$ is the set of vectors orthogonal to every vector in $W$. Every vector splits uniquely as $\\mathbf b=\\mathbf b_W+\\mathbf b_{W^\\perp}$, and the projection $\\mathbf b_W$ is the closest point of $W$ to $\\mathbf b$. This is the geometric content of least squares.",
+        "If the columns of $A$ span $W$, the projection is $A(A^TA)^{-1}A^T\\mathbf b$. The formula requires independent columns so that $A^TA$ is invertible. The residual $\\mathbf b-A\\hat{\\mathbf x}$ is orthogonal to every column, which is exactly the normal equation $A^T(\\mathbf b-A\\hat{\\mathbf x})=0$.",
+        "Gram-Schmidt processes a basis one vector at a time. Subtract from each new vector its projection onto the previous orthonormal vectors, then normalise. The resulting matrix $Q$ has orthonormal columns, and $A=QR$ with $R$ upper triangular records the coefficients.",
+        "An orthogonal matrix satisfies $Q^TQ=I$, so it preserves lengths and angles. Least squares with QR solves $R\\hat{\\mathbf x}=Q^T\\mathbf b$ by back-substitution, which is more stable than forming $A^TA$ explicitly because it avoids squaring the condition number."
+      ],
+      "pitfalls": "$A^TA$ is invertible only when the columns of $A$ are independent. Also, the projection formula is not $A^{-1}\\mathbf b$ unless $A$ is square and invertible; for a tall matrix the inverse does not exist and least squares is the right question.",
+      "examples": [
+        {
+          "problem": "Project $(3,4)$ onto the span of $(1,0)$.",
+          "answer": "$(3,0)$.",
+          "answerMath": {
+            "plain": "(3,0)",
+            "pretty": "(3,0)",
+            "latex": "(3,0)"
+          },
+          "steps": [
+            {
+              "title": "Use the formula",
+              "detail": "$\\operatorname{proj}=\\frac{\\mathbf b\\cdot\\mathbf a}{\\mathbf a\\cdot\\mathbf a}\\mathbf a$."
+            },
+            {
+              "title": "Substitute",
+              "detail": "$\\frac{(3,4)\\cdot(1,0)}{1}(1,0)=3(1,0)$."
+            },
+            {
+              "title": "Write the result",
+              "detail": "$(3,0)$, with residual $(0,4)$ perpendicular to the line."
+            }
+          ]
+        },
+        {
+          "problem": "Fit the least-squares line to $(1,1)$, $(2,2)$ and $(3,4)$.",
+          "answer": "$\\hat y=1.5x-\\frac23$.",
+          "answerMath": {
+            "plain": "y = 1.5x - 2/3",
+            "pretty": "y = 1.5x − 2/3",
+            "latex": "\\hat y=\\tfrac32x-\\tfrac23"
+          },
+          "steps": [
+            {
+              "title": "Compute the means",
+              "detail": "$\\bar x=2$ and $\\bar y=7/3$."
+            },
+            {
+              "title": "Slope",
+              "detail": "$S_{xy}=3$ and $S_{xx}=2$, so $b_1=3/2$."
+            },
+            {
+              "title": "Intercept",
+              "detail": "$b_0=7/3-(3/2)(2)=-2/3$."
+            }
+          ],
+          "tryExpr": "linreg(1,2,3;1,2,4)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Orthogonal projection",
+          "page": 137
+        },
+        {
+          "label": "Gram-Schmidt",
+          "page": 138
+        },
+        {
+          "label": "QR decomposition",
+          "page": 139
+        },
+        {
+          "label": "Least squares",
+          "page": 140
+        },
+        {
+          "label": "Orthogonal complement",
+          "page": 141
+        }
+      ]
+    },
+    {
+      "id": "la_spectral",
+      "section": "linearAlgebra",
+      "group": "laStructure",
+      "title": "Eigenvalues, SVD and matrix functions",
+      "subtitle": "Diagonalisation, the spectral theorem, singular values and the matrix exponential.",
+      "shortAnswer": "Eigenvalues reveal the directions a matrix only stretches. Symmetric matrices have an orthonormal eigenbasis, the SVD extends the idea to every matrix, and the matrix exponential solves linear differential equations.",
+      "shortMath": {
+        "plain": "A = U S V^T",
+        "pretty": "A = UΣVᵀ",
+        "latex": "A=U\\Sigma V^T"
+      },
+      "keyIdeas": [
+        "An eigenvector satisfies $A\\mathbf v=\\lambda\\mathbf v$, and the eigenvalue is the stretch factor.",
+        "A matrix is diagonalisable exactly when it has enough independent eigenvectors.",
+        "The spectral theorem gives every real symmetric matrix an orthonormal eigenbasis.",
+        "A symmetric matrix is positive definite exactly when all its eigenvalues are positive.",
+        "The SVD writes every matrix as rotation, scaling and rotation; the matrix exponential solves $\\dot{\\mathbf x}=A\\mathbf x$."
+      ],
+      "theory": [
+        "An eigenvector is a direction that the matrix does not rotate. The eigenvalue is the factor by which it stretches or flips. The characteristic polynomial $\\det(A-\\lambda I)=0$ supplies the eigenvalues, and each eigenvalue has at least one eigenvector.",
+        "Diagonalisation writes $A=PDP^{-1}$ with the eigenvectors in $P$ and the eigenvalues on the diagonal of $D$. It exists exactly when there is a basis of eigenvectors. Repeated eigenvalues may fail to supply enough independent vectors, which is the defective case and leads to Jordan form.",
+        "The spectral theorem is the symmetric case. A real symmetric matrix has real eigenvalues and an orthonormal eigenbasis, so $A=Q\\Lambda Q^T$ with $Q$ orthogonal. This is the cleanest diagonalisation and the reason symmetric matrices are central in geometry and statistics.",
+        "The singular value decomposition extends the picture to every matrix. $A=U\\Sigma V^T$ with orthogonal $U,V$ and a diagonal $\\Sigma$ of nonnegative singular values. The columns of $V$ are the right singular vectors, the columns of $U$ are the left ones, and the singular values are the square roots of the eigenvalues of $A^TA$.",
+        "Matrix functions are defined through the eigen-decomposition. For a diagonalisable $A=PDP^{-1}$, $e^{At}=Pe^{Dt}P^{-1}$, and $e^{Dt}$ is diagonal with entries $e^{\\lambda_i t}$. For a linear system $\\dot{\\mathbf x}=A\\mathbf x$, the solution is $\\mathbf x(t)=e^{At}\\mathbf x(0)$."
+      ],
+      "pitfalls": "A repeated eigenvalue does not guarantee diagonalisability; check the dimension of each eigenspace. Also, the SVD singular values are not eigenvalues unless the matrix is symmetric positive semidefinite.",
+      "examples": [
+        {
+          "problem": "Diagonalise $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$.",
+          "answer": "$A=Q\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}Q^T$ with $Q=\\frac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "eigenvalues 3 and 1; orthonormal eigenvectors (1,1) and (1,-1)",
+            "pretty": "eigenvalues 3 and 1; orthonormal eigenvectors (1,1) and (1,−1)",
+            "latex": "\\lambda=3,1;\\quad \\mathbf v_1=\\tfrac1{\\sqrt2}(1,1),\\ \\mathbf v_2=\\tfrac1{\\sqrt2}(1,-1)"
+          },
+          "steps": [
+            {
+              "title": "Characteristic polynomial",
+              "detail": "$(2-\\lambda)^2-1=0$ gives $\\lambda=3,1$."
+            },
+            {
+              "title": "Find the eigenvectors",
+              "detail": "$\\lambda=3$ gives $(1,1)$; $\\lambda=1$ gives $(1,-1)$."
+            },
+            {
+              "title": "Normalise and assemble",
+              "detail": "The two vectors are orthogonal, so $Q$ is orthogonal."
+            }
+          ],
+          "tryExpr": "eigenvalues([[2,1],[1,2]])"
+        },
+        {
+          "problem": "Find the singular values of $A=\\begin{pmatrix}3&0\\\\0&2\\end{pmatrix}$.",
+          "answer": "$\\sigma_1=3$ and $\\sigma_2=2$.",
+          "answerMath": {
+            "plain": "sigma = 3, 2",
+            "pretty": "σ = 3, 2",
+            "latex": "\\sigma_1=3,\\ \\sigma_2=2"
+          },
+          "steps": [
+            {
+              "title": "Form $A^TA$",
+              "detail": "$A^TA=\\begin{pmatrix}9&0\\\\0&4\\end{pmatrix}$."
+            },
+            {
+              "title": "Take the eigenvalues",
+              "detail": "$9$ and $4$."
+            },
+            {
+              "title": "Take square roots",
+              "detail": "$\\sigma_1=3$ and $\\sigma_2=2$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Diagonalization",
+          "page": 141
+        },
+        {
+          "label": "Positive definite matrices",
+          "page": 142
+        },
+        {
+          "label": "Singular value decomposition",
+          "page": 143
+        },
+        {
+          "label": "Matrix exponential",
+          "page": 144
+        },
+        {
+          "label": "Spectral theorem",
+          "page": 156
+        }
+      ]
+    },
+    {
+      "id": "la_numerical",
+      "section": "linearAlgebra",
+      "group": "laNumerical",
+      "title": "Numerical linear algebra",
+      "subtitle": "Norms, conditioning, iterative eigenvalues and the algorithms behind the exact results.",
+      "shortAnswer": "Numerical linear algebra replaces exact elimination with stable factorisations. Norms and condition numbers measure error, while iterative methods exploit structure and sparsity.",
+      "shortMath": {
+        "plain": "kappa(A) = ||A|| ||A^-1||",
+        "pretty": "κ(A) = ‖A‖ ‖A⁻¹‖",
+        "latex": "\\kappa(A)=\\|A\\|\\,\\|A^{-1}\\|"
+      },
+      "keyIdeas": [
+        "A norm measures the size of a vector or matrix; the condition number measures how much a relative error can grow.",
+        "Floating-point arithmetic is not exact, so backward stability is the realistic goal.",
+        "LU with partial pivoting solves dense systems, QR solves least squares, and Cholesky handles positive definite matrices.",
+        "Power iteration finds the dominant eigenpair; the QR algorithm finds all eigenvalues.",
+        "Iterative solvers such as Jacobi, Gauss-Seidel and conjugate gradients exploit sparsity."
+      ],
+      "theory": [
+        "A vector norm measures length, and the induced matrix norm measures the largest stretch. The condition number $\\kappa(A)=\\|A\\|\\|A^{-1}\\|$ bounds the relative error in the solution by $\\kappa(A)$ times the relative error in the data. A large condition number means the problem is sensitive, not that the algorithm is wrong.",
+        "Floating-point arithmetic rounds every operation. A backward-stable algorithm produces the exact answer to a nearby problem, and the forward error is then bounded by the condition number times the backward error. This is why pivoting and orthogonal transformations matter.",
+        "Dense factorisations are the workhorses. LU with partial pivoting solves a general square system; QR solves least squares without squaring the condition number; Cholesky halves the work for a symmetric positive definite matrix. Each factorisation is reused for many right-hand sides.",
+        "Eigenvalue algorithms are iterative. Power iteration multiplies by $A$ and normalises, converging to the eigenvector of the largest magnitude eigenvalue when that eigenvalue is simple. The QR algorithm repeatedly factors $A=QR$ and forms $RQ$, which converges to a triangular matrix under suitable conditions.",
+        "Sparse systems avoid filling zeros. Jacobi and Gauss-Seidel split the matrix and iterate; conjugate gradients solves symmetric positive definite systems using only matrix-vector products. The choice depends on size, structure and the spectrum, not only on the dimension."
+      ],
+      "pitfalls": "A small residual does not guarantee a small error when the matrix is ill-conditioned. Also, power iteration can fail or converge slowly when the two largest eigenvalues have nearly equal magnitude, and it finds only one eigenpair.",
+      "examples": [
+        {
+          "problem": "Find the $2$-norm condition number of $\\operatorname{diag}(1,1000)$.",
+          "answer": "$1000$.",
+          "answerMath": {
+            "plain": "cond = 1000",
+            "pretty": "cond = 1000",
+            "latex": "\\kappa_2=1000"
+          },
+          "steps": [
+            {
+              "title": "Read the singular values",
+              "detail": "They are $1$ and $1000$."
+            },
+            {
+              "title": "Use the ratio",
+              "detail": "$\\kappa_2=\\sigma_{\\max}/\\sigma_{\\min}$."
+            },
+            {
+              "title": "Compute",
+              "detail": "$1000/1=1000$."
+            }
+          ]
+        },
+        {
+          "problem": "Run one power iteration on $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ from $x_0=(1,0)$.",
+          "answer": "$x_1=(2,1)/\\sqrt5$, moving toward the dominant eigenvector $(1,1)$.",
+          "answerMath": {
+            "plain": "x1 = (2,1)/sqrt(5)",
+            "pretty": "x₁ = (2,1)/√5",
+            "latex": "\\mathbf x_1=\\frac1{\\sqrt5}(2,1)"
+          },
+          "steps": [
+            {
+              "title": "Multiply",
+              "detail": "$A(1,0)^T=(2,1)^T$."
+            },
+            {
+              "title": "Normalise",
+              "detail": "$\\|(2,1)\\|=\\sqrt5$."
+            },
+            {
+              "title": "Compare",
+              "detail": "The vector is closer to $(1,1)$ than the start."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Norms and conditioning",
+          "page": 145
+        },
+        {
+          "label": "Power iteration",
+          "page": 146
+        },
+        {
+          "label": "QR eigenvalue algorithm",
+          "page": 147
+        },
+        {
+          "label": "Iterative linear solvers",
+          "page": 148
+        },
+        {
+          "label": "Dense linear solve",
+          "page": 149
+        },
+        {
+          "label": "Sparse iterative solve",
+          "page": 150
+        }
+      ]
+    },
+    {
+      "id": "la_applications",
+      "section": "linearAlgebra",
+      "group": "laApplications",
+      "title": "Linear algebra in applications",
+      "subtitle": "Incidence matrices, the DFT, linear programming and matrix games.",
+      "shortAnswer": "Linear algebra is the language of networks, signals, optimisation and games. Incidence matrices expose graph structure, the DFT diagonalises shifts, and linear programming optimises under linear constraints.",
+      "shortMath": {
+        "plain": "max c^T x subject to A x <= b",
+        "pretty": "max cᵀx subject to Ax ≤ b",
+        "latex": "\\max\\{\\mathbf c^T\\mathbf x:A\\mathbf x\\le\\mathbf b\\}"
+      },
+      "keyIdeas": [
+        "An incidence matrix records which vertices meet which edges; its Laplacian describes connectivity.",
+        "The discrete Fourier transform diagonalises cyclic shifts, turning convolution into pointwise multiplication.",
+        "A linear program optimises a linear objective over linear constraints; the feasible set is a polytope.",
+        "Duality pairs every linear program with a bound from the other side, and the optimum values agree under strong duality.",
+        "A matrix game is a zero-sum game whose value is a linear program in mixed strategies."
+      ],
+      "theory": [
+        "An incidence matrix $B$ has one row per vertex and one column per edge, with $+1$ and $-1$ at the endpoints. The Laplacian $L=BB^T$ has degrees on the diagonal and $-1$ for adjacent vertices. Its nullspace dimension is the number of connected components, which is a linear-algebraic connectivity test.",
+        "The discrete Fourier transform maps a signal to its frequency coefficients. It is a unitary matrix $F$ with entries $\\omega^{jk}/\\sqrt n$, where $\\omega=e^{-2\\pi i/n}$. A cyclic shift becomes a diagonal matrix in the Fourier basis, and convolution becomes pointwise multiplication.",
+        "A linear program maximises $\\mathbf c^T\\mathbf x$ subject to $A\\mathbf x\\le\\mathbf b$ and $\\mathbf x\\ge0$. The feasible region is a convex polytope, and an optimum occurs at a vertex unless the objective is unbounded. The simplex method walks from vertex to vertex along improving edges.",
+        "Duality associates a second program with the first. The dual variables price the constraints, and weak duality says every dual feasible value bounds the primal optimum. Strong duality says the bounds meet when both programs are feasible, which is the foundation of sensitivity analysis.",
+        "A zero-sum matrix game has a payoff matrix $A$ and mixed strategies $\\mathbf p,\\mathbf q$. The value $v$ satisfies $A\\mathbf q\\le v\\mathbf 1$ and $A^T\\mathbf p\\ge v\\mathbf 1$. Computing the value is a linear program, and the minimax theorem guarantees that the two players' optimal values agree."
+      ],
+      "pitfalls": "The DFT convention for the sign of the exponent varies between books, so check whether the inverse uses $+$ or $-$. In linear programming, an unbounded feasible region can still have a finite optimum, so do not assume boundedness.",
+      "examples": [
+        {
+          "problem": "Write the incidence matrix and Laplacian of the path $1-2-3$.",
+          "answer": "$B=\\begin{pmatrix}-1&1&0\\\\0&-1&1\\end{pmatrix}$ and $L=\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "B = [[-1,1,0],[0,-1,1]], L = [[1,-1,0],[-1,2,-1],[0,-1,1]]",
+            "pretty": "B = [[−1,1,0],[0,−1,1]], L = [[1,−1,0],[−1,2,−1],[0,−1,1]]",
+            "latex": "B=\\begin{pmatrix}-1&1&0\\\\0&-1&1\\end{pmatrix},\\quad L=\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Orient the edges",
+              "detail": "Edge $1\\to2$ gives $(-1,1,0)$; edge $2\\to3$ gives $(0,-1,1)$."
+            },
+            {
+              "title": "Multiply $B^TB$",
+              "detail": "The diagonal counts degrees $1,2,1$."
+            },
+            {
+              "title": "Read the Laplacian",
+              "detail": "Off-diagonal $-1$ entries mark the two edges."
+            }
+          ]
+        },
+        {
+          "problem": "Find the value of the zero-sum game with payoff matrix $\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$.",
+          "answer": "Value $0$, with both players mixing equally.",
+          "answerMath": {
+            "plain": "value 0, p = (1/2,1/2)",
+            "pretty": "value 0, p = (1/2,1/2)",
+            "latex": "v=0,\\quad \\mathbf p=(1/2,1/2)"
+          },
+          "steps": [
+            {
+              "title": "Look for symmetry",
+              "detail": "The matrix is symmetric with zero diagonal."
+            },
+            {
+              "title": "Try equal mixing",
+              "detail": "Against either pure column, the expected payoff is $0$."
+            },
+            {
+              "title": "Conclude",
+              "detail": "The value is $0$ and neither player can improve."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Graphs and incidence matrices",
+          "page": 151
+        },
+        {
+          "label": "Discrete Fourier transform",
+          "page": 152
+        },
+        {
+          "label": "Linear programming",
+          "page": 153
+        },
+        {
+          "label": "Matrix games",
+          "page": 154
+        }
+      ]
+    },
+    {
+      "id": "higher_order",
+      "section": "differentialEquations",
+      "group": "higherOrder",
+      "title": "Higher-order linear equations",
+      "subtitle": "The characteristic polynomial, Wronskians, undetermined coefficients and Euler equations.",
+      "shortAnswer": "An $n$-th order linear equation has an $n$-dimensional solution space. The characteristic polynomial gives the homogeneous solutions, and a particular solution handles the forcing.",
+      "shortMath": {
+        "plain": "y^(n) + a_(n-1) y^(n-1) + ... + a0 y = f(x)",
+        "pretty": "y⁽ⁿ⁾ + aₙ₋₁y⁽ⁿ⁻¹⁾ + … + a₀y = f(x)",
+        "latex": "y^{(n)}+a_{n-1}y^{(n-1)}+\\cdots+a_0y=f(x)"
+      },
+      "keyIdeas": [
+        "The homogeneous solution space of an $n$-th order linear equation has dimension $n$.",
+        "The Wronskian is nonzero exactly when the solutions are independent.",
+        "Constant coefficients give a characteristic polynomial; repeated and complex roots add polynomial and trigonometric factors.",
+        "Undetermined coefficients handles polynomial, exponential and sinusoidal forcing; variation of parameters handles the general case.",
+        "A Cauchy-Euler equation $x^ny^{(n)}+\\cdots$ is solved by $x^r$."
+      ],
+      "theory": [
+        "An $n$-th order linear equation is determined by $n$ initial conditions. The homogeneous solutions form an $n$-dimensional vector space, and the general solution is a particular solution plus that homogeneous space. This is the same affine structure as a linear system.",
+        "The Wronskian $W(y_1,\\dots,y_n)$ is the determinant of the matrix of the functions and their derivatives. It is nonzero at a point exactly when the functions are linearly independent there. For solutions of a linear equation, a nonzero Wronskian anywhere implies independence everywhere.",
+        "Constant coefficients turn differentiation into multiplication by $r$. The characteristic polynomial $r^n+a_{n-1}r^{n-1}+\\cdots+a_0$ gives the homogeneous solutions. A repeated root $r$ contributes $e^{rx},xe^{rx},\\dots$; a complex pair $\\alpha\\pm i\\beta$ contributes $e^{\\alpha x}\\cos\\beta x$ and $e^{\\alpha x}\\sin\\beta x$.",
+        "For special forcing, the method of undetermined coefficients guesses a form and solves for its constants. Polynomial forcing suggests a polynomial, exponential forcing an exponential, and sine or cosine forcing a combination of both. Variation of parameters is the general formula and works for any continuous forcing.",
+        "A Cauchy-Euler equation has powers of $x$ multiplying the derivatives. The substitution $x=e^t$ turns it into a constant-coefficient equation, or one tries $y=x^r$ directly. The indicial equation gives the exponent, and repeated roots add a logarithmic factor."
+      ],
+      "pitfalls": "Resonance occurs when the forcing duplicates a homogeneous solution; then the guessed particular solution must be multiplied by $x$. Also, the Wronskian test is for a fundamental set of solutions, not for arbitrary functions.",
+      "examples": [
+        {
+          "problem": "Solve $y'''-y''-y'+y=0$.",
+          "answer": "$y=(C_1+C_2x)e^x+C_3e^{-x}$.",
+          "answerMath": {
+            "plain": "y = (C1 + C2*x)e^x + C3*e^-x",
+            "pretty": "y = (C₁ + C₂x)eˣ + C₃e⁻ˣ",
+            "latex": "y=(C_1+C_2x)e^x+C_3e^{-x}"
+          },
+          "steps": [
+            {
+              "title": "Write the characteristic polynomial",
+              "detail": "$r^3-r^2-r+1=(r-1)^2(r+1)$."
+            },
+            {
+              "title": "Read the roots",
+              "detail": "$r=1$ is double and $r=-1$ is simple."
+            },
+            {
+              "title": "Assemble",
+              "detail": "A double root contributes $(C_1+C_2x)e^x$; the simple root contributes $C_3e^{-x}$."
+            }
+          ]
+        },
+        {
+          "problem": "Solve $x^2y''-2xy'+2y=0$ for $x>0$.",
+          "answer": "$y=C_1x+C_2x^2$.",
+          "answerMath": {
+            "plain": "y = C1*x + C2*x^2",
+            "pretty": "y = C₁x + C₂x²",
+            "latex": "y=C_1x+C_2x^2"
+          },
+          "steps": [
+            {
+              "title": "Try $y=x^r$",
+              "detail": "Substitution gives $r(r-1)-2r+2=0$."
+            },
+            {
+              "title": "Factor",
+              "detail": "$r^2-3r+2=(r-1)(r-2)$."
+            },
+            {
+              "title": "Write the solution",
+              "detail": "$y=C_1x+C_2x^2$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Wronskian",
+          "page": 3
+        },
+        {
+          "label": "Euler equations",
+          "page": 111
+        },
+        {
+          "label": "Linear ODE, constant coefficients",
+          "page": 155
+        }
+      ]
+    },
+    {
+      "id": "special_functions",
+      "section": "differentialEquations",
+      "group": "seriesSystems",
+      "title": "Legendre and Bessel functions",
+      "subtitle": "Series solutions that become the special functions of mathematical physics.",
+      "shortAnswer": "Legendre and Bessel equations are the standard second-order equations with variable coefficients. Their solutions are the polynomials and Bessel functions of mathematical physics.",
+      "shortMath": {
+        "plain": "(1-x^2)y'' - 2xy' + n(n+1)y = 0",
+        "pretty": "(1−x²)y″ − 2xy′ + n(n+1)y = 0",
+        "latex": "(1-x^2)y''-2xy'+n(n+1)y=0"
+      },
+      "keyIdeas": [
+        "The Legendre equation has polynomial solutions $P_n$ when $n$ is a nonnegative integer.",
+        "Legendre polynomials are orthogonal on $[-1,1]$ and form a basis for square-integrable functions there.",
+        "The Bessel equation $x^2y''+xy'+(x^2-\\nu^2)y=0$ has solutions $J_\\nu$ and $Y_\\nu$.",
+        "$J_\\nu$ is regular at the origin for integer $\\nu$, while $Y_\\nu$ is singular there.",
+        "Bessel functions are orthogonal with respect to a weight $x$ on intervals set by their zeros."
+      ],
+      "theory": [
+        "The Legendre equation arises from Laplace's equation in spherical coordinates. For $n=0,1,2,\\dots$ it has a polynomial solution $P_n(x)$ of degree $n$, normalised by $P_n(1)=1$. The first few are $P_0=1$, $P_1=x$ and $P_2=(3x^2-1)/2$.",
+        "Legendre polynomials are orthogonal on $[-1,1]$: $\\int_{-1}^1P_mP_n\\,dx=0$ for $m\\ne n$. They satisfy the recurrence $(n+1)P_{n+1}=(2n+1)xP_n-nP_{n-1}$ and the generating function $(1-2xt+t^2)^{-1/2}=\\sum P_n(x)t^n$.",
+        "The Bessel equation arises from Laplace's equation in cylindrical coordinates. Its solutions are $J_\\nu$ and $Y_\\nu$, the Bessel functions of the first and second kind. For integer $\\nu=n$, $J_n$ is regular at $x=0$ and $Y_n$ has a logarithmic singularity.",
+        "$J_\\nu$ has the series $J_\\nu(x)=\\sum_{k=0}^\\infty(-1)^k(x/2)^{2k+\\nu}/(k!\\Gamma(k+\\nu+1))$. The zeros of $J_\\nu$ set the eigenvalues of a vibrating circular membrane, and the functions are orthogonal with weight $x$ on an interval between zeros.",
+        "Both families are the model cases of Fuchsian equations. The Frobenius method produces the series, and the indicial equation determines the exponents. Legendre and Bessel functions then appear in heat, wave and potential problems with spherical or cylindrical symmetry."
+      ],
+      "pitfalls": "The Legendre equation is singular at $x=\\pm1$, so the polynomial solution is the one that stays finite there. For Bessel functions, the second solution $Y_\\nu$ must be discarded when the domain includes the origin and the solution is required to be regular.",
+      "examples": [
+        {
+          "problem": "Write $P_2(x)$ and verify $P_2(1)=1$.",
+          "answer": "$P_2(x)=\\frac12(3x^2-1)$, and $P_2(1)=1$.",
+          "answerMath": {
+            "plain": "P2 = (3x^2 - 1)/2",
+            "pretty": "P₂ = (3x² − 1)/2",
+            "latex": "P_2(x)=\\tfrac12(3x^2-1)"
+          },
+          "steps": [
+            {
+              "title": "Use Rodrigues' formula",
+              "detail": "$P_2=\\frac1{2^2 2!}\\frac{d^2}{dx^2}(x^2-1)^2$."
+            },
+            {
+              "title": "Differentiate",
+              "detail": "The second derivative of $(x^2-1)^2$ is $12x^2-4$."
+            },
+            {
+              "title": "Normalise",
+              "detail": "$\\frac1{8}(12x^2-4)=\\frac12(3x^2-1)$, and $P_2(1)=1$."
+            }
+          ]
+        },
+        {
+          "problem": "Give the series for $J_0(x)$ and evaluate $J_0(0)$.",
+          "answer": "$J_0(x)=\\sum_{k\\ge0}(-1)^k(x/2)^{2k}/(k!)^2$, so $J_0(0)=1$.",
+          "answerMath": {
+            "plain": "J0(x) = sum (-1)^k (x/2)^(2k)/(k!)^2, J0(0)=1",
+            "pretty": "J₀(x) = ∑(−1)ᵏ(x/2)²ᵏ/(k!)², J₀(0)=1",
+            "latex": "J_0(x)=\\sum_{k\\ge0}\\frac{(-1)^k(x/2)^{2k}}{(k!)^2},\\quad J_0(0)=1"
+          },
+          "steps": [
+            {
+              "title": "Set $\nu=0$",
+              "detail": "The Bessel series becomes $\\sum(-1)^k(x/2)^{2k}/(k!)^2$."
+            },
+            {
+              "title": "Substitute $x=0$",
+              "detail": "Only the $k=0$ term survives."
+            },
+            {
+              "title": "Read the value",
+              "detail": "$J_0(0)=1$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Legendre equations & polynomials",
+          "page": 35
+        },
+        {
+          "label": "Bessel equations & functions",
+          "page": 36
+        }
+      ]
+    },
+    {
+      "id": "bvp",
+      "section": "differentialEquations",
+      "group": "boundaryValue",
+      "title": "Boundary value problems",
+      "subtitle": "Two-point conditions, Sturm-Liouville eigenvalues and orthogonal expansions.",
+      "shortAnswer": "A boundary value problem fixes conditions at two endpoints instead of at one point. Eigenvalues appear only for special parameter values, and Sturm-Liouville theory explains the orthogonal eigenfunction expansions.",
+      "shortMath": {
+        "plain": "-(p y')' + q y = lambda w y",
+        "pretty": "−(py′)′ + qy = λwy",
+        "latex": "-(p y')'+q y=\\lambda w y"
+      },
+      "keyIdeas": [
+        "A boundary value problem specifies the solution at two points, so it may have no solution, one solution or infinitely many.",
+        "An eigenvalue problem has nonzero solutions only for a discrete set of parameters.",
+        "Sturm-Liouville form $-(py')'+qy=\\lambda wy$ gives orthogonal eigenfunctions with weight $w$.",
+        "Eigenfunction expansions represent a function as a series in the orthogonal eigenfunctions.",
+        "Singular endpoints and Bessel series extend the same theory to intervals that touch a singularity."
+      ],
+      "theory": [
+        "An initial value problem fixes $y$ and $y'$ at one point, so the solution exists and is unique under mild conditions. A boundary value problem fixes conditions at two points, such as $y(0)=0$ and $y(L)=0$. The two-point constraints can overdetermine or underdetermine the solution, which is why existence is not automatic.",
+        "An eigenvalue problem adds a parameter: $y''+\\lambda y=0$ with homogeneous boundary conditions. The trivial solution $y=0$ always exists, but a nonzero solution appears only for special $\\lambda$. For $y(0)=y(\\pi)=0$ the eigenvalues are $\\lambda_n=n^2$ and the eigenfunctions are $\\sin(nx)$.",
+        "Sturm-Liouville theory puts the equation in self-adjoint form $-(py')'+qy=\\lambda wy$ on $[a,b]$, with separated boundary conditions. The eigenvalues are real and ordered, the eigenfunctions are orthogonal with weight $w$, and they form a complete basis for the appropriate function space.",
+        "Orthogonality gives the coefficients of an expansion. If $f=\\sum_nc_n\\phi_n$, then $c_n=\\langle f,\\phi_n\\rangle_w/\\langle\\phi_n,\\phi_n\\rangle_w$. The denominator is the squared norm of the eigenfunction, and the convergence is in the mean-square sense under the usual hypotheses.",
+        "Singular endpoints and Bessel series are the same idea in a different coordinate system. A singular Sturm-Liouville problem may have a continuous spectrum or require a boundedness condition at the singular endpoint. Bessel functions supply the orthogonal basis on a disk, where the radial equation is Bessel's equation."
+      ],
+      "pitfalls": "Homogeneous boundary conditions are needed for the eigenvalue problem; nonzero boundary data changes the problem into a nonhomogeneous one. Also, a boundary value problem can have a unique solution even when the corresponding eigenvalue problem has a zero eigenvalue, so check the compatibility condition.",
+      "examples": [
+        {
+          "problem": "Solve $y''+\\lambda y=0$ with $y(0)=0$ and $y(\\pi)=0$.",
+          "answer": "$\\lambda_n=n^2$ and $y_n=\\sin(nx)$ for $n=1,2,\\dots$.",
+          "answerMath": {
+            "plain": "lambda_n = n^2, y_n = sin(nx)",
+            "pretty": "λₙ = n², yₙ = sin(nx)",
+            "latex": "\\lambda_n=n^2,\\quad y_n=\\sin(nx)"
+          },
+          "steps": [
+            {
+              "title": "Solve for $\\lambda>0$",
+              "detail": "$y=A\\cos(\\sqrt\\lambda x)+B\\sin(\\sqrt\\lambda x)$."
+            },
+            {
+              "title": "Apply $y(0)=0$",
+              "detail": "$A=0$, so $y=B\\sin(\\sqrt\\lambda x)$."
+            },
+            {
+              "title": "Apply $y(\\pi)=0$",
+              "detail": "$\\sin(\\sqrt\\lambda\\pi)=0$ gives $\\sqrt\\lambda=n$."
+            }
+          ]
+        },
+        {
+          "problem": "Expand $f(x)=x$ on $(0,\\pi)$ in a sine series.",
+          "answer": "$x\\sim2\\sum_{n\\ge1}\\frac{(-1)^{n+1}}{n}\\sin(nx)$.",
+          "answerMath": {
+            "plain": "x ~ 2 sum (-1)^(n+1) sin(nx)/n",
+            "pretty": "x ~ 2∑(−1)ⁿ⁺¹sin(nx)/n",
+            "latex": "x\\sim2\\sum_{n\\ge1}\\frac{(-1)^{n+1}}{n}\\sin(nx)"
+          },
+          "steps": [
+            {
+              "title": "Write the sine coefficients",
+              "detail": "$b_n=\\frac2\\pi\\int_0^\\pi x\\sin(nx)\\,dx$."
+            },
+            {
+              "title": "Integrate by parts",
+              "detail": "$\\int_0^\\pi x\\sin(nx)\\,dx=(-1)^{n+1}\\pi/n$."
+            },
+            {
+              "title": "Assemble",
+              "detail": "$b_n=2(-1)^{n+1}/n$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Two-point boundary value problems",
+          "page": 85
+        },
+        {
+          "label": "Occurrence of two-point BVPs",
+          "page": 90
+        },
+        {
+          "label": "Nonhomogeneous BVPs",
+          "page": 92
+        },
+        {
+          "label": "Sturm-Liouville problems",
+          "page": 91
+        },
+        {
+          "label": "Singular Sturm-Liouville problems",
+          "page": 93
+        },
+        {
+          "label": "Bessel series expansion",
+          "page": 94
+        },
+        {
+          "label": "Series of orthogonal functions",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "id": "fourier_pde",
+      "section": "differentialEquations",
+      "group": "fourierPde",
+      "title": "Fourier series and partial differential equations",
+      "subtitle": "Heat, wave and Laplace equations solved by separation and eigenfunction expansions.",
+      "shortAnswer": "Fourier series expand a function in sines and cosines. Separation of variables turns a linear PDE into ordinary equations, and the boundary conditions select the eigenfunctions.",
+      "shortMath": {
+        "plain": "u_t = alpha^2 u_xx",
+        "pretty": "uₜ = α²uₓₓ",
+        "latex": "u_t=\\alpha^2u_{xx}"
+      },
+      "keyIdeas": [
+        "A Fourier series writes a periodic function as a sum of sines and cosines, with coefficients given by integrals.",
+        "Even and odd functions produce cosine and sine series, which match Neumann and Dirichlet boundary conditions.",
+        "Separation of variables assumes a product solution and reduces a PDE to one ODE per variable.",
+        "The heat equation smooths initial data, the wave equation propagates it, and Laplace's equation describes steady states.",
+        "Second-order PDEs are classified as elliptic, parabolic or hyperbolic by their principal part."
+      ],
+      "theory": [
+        "A Fourier series represents a periodic function by $\\frac{a_0}{2}+\\sum_{n\\ge1}(a_n\\cos nx+b_n\\sin nx)$. The coefficients are projections: $a_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\cos(nx)\\,dx$, and similarly for $b_n$. At a jump the series converges to the midpoint of the two one-sided limits.",
+        "Symmetry simplifies the series. An even function has only cosines, and an odd function has only sines. A function on $(0,L)$ can be extended evenly or oddly, which produces a cosine or sine series and matches Neumann or Dirichlet boundary conditions at the endpoints.",
+        "Separation of variables writes $u(x,t)=X(x)T(t)$. Substituting into the heat equation $u_t=\\alpha^2u_{xx}$ gives $T'/(\\alpha^2T)=X''/X=-\\lambda$. The boundary conditions quantise $\\lambda$, and the solution is a sum of the resulting eigenfunctions multiplied by decaying exponentials.",
+        "The three model equations have different behaviour. The heat equation diffuses and smooths, the wave equation preserves two travelling waves, and Laplace's equation has no time variable and describes a steady state. The same separation method applies, but the time factor is oscillatory for the wave equation and exponential for the heat equation.",
+        "Second-order linear PDEs are classified by the discriminant of their principal part. Elliptic equations have no real characteristics, parabolic equations have one family, and hyperbolic equations have two. The method of characteristics solves first-order PDEs and reduces hyperbolic second-order equations to normal form."
+      ],
+      "pitfalls": "The boundary conditions select the eigenfunctions, so do not choose them independently of the problem. Also, a Fourier series converges pointwise only under conditions; at a discontinuity it converges to the average, not to either one-sided value.",
+      "examples": [
+        {
+          "problem": "Solve $u_t=u_{xx}$ on $0<x<\\pi$ with $u(0,t)=u(\\pi,t)=0$ and $u(x,0)=\\sin x$.",
+          "answer": "$u(x,t)=e^{-t}\\sin x$.",
+          "answerMath": {
+            "plain": "u = e^-t sin(x)",
+            "pretty": "u = e⁻ᵗ sin(x)",
+            "latex": "u(x,t)=e^{-t}\\sin x"
+          },
+          "steps": [
+            {
+              "title": "Separate",
+              "detail": "$u=X(x)T(t)$ gives $T'=-T$ and $X''=-X$."
+            },
+            {
+              "title": "Apply the boundary conditions",
+              "detail": "$X(0)=X(\\pi)=0$ gives $X=\\sin x$."
+            },
+            {
+              "title": "Use the initial data",
+              "detail": "$T(0)=1$, so $T=e^{-t}$."
+            }
+          ]
+        },
+        {
+          "problem": "Write d'Alembert's solution of $u_{tt}=u_{xx}$ with $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$.",
+          "answer": "$u(x,t)=\\frac12[f(x-t)+f(x+t)]+\\frac12\\int_{x-t}^{x+t}g(s)\\,ds$.",
+          "answerMath": {
+            "plain": "u = (f(x-t)+f(x+t))/2 + (1/2) integral g(s) ds",
+            "pretty": "u = (f(x−t)+f(x+t))/2 + ½∫g(s)ds",
+            "latex": "u(x,t)=\\tfrac12[f(x-t)+f(x+t)]+\\tfrac12\\int_{x-t}^{x+t}g(s)\\,ds"
+          },
+          "steps": [
+            {
+              "title": "Factor the operator",
+              "detail": "$\\partial_t^2-\\partial_x^2=(\\partial_t-\\partial_x)(\\partial_t+\\partial_x)$."
+            },
+            {
+              "title": "Use travelling waves",
+              "detail": "The general solution is $F(x-t)+G(x+t)$."
+            },
+            {
+              "title": "Match the data",
+              "detail": "The initial displacement and velocity determine $F$ and $G$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Fourier series",
+          "page": 156
+        },
+        {
+          "label": "Heat equation derivation",
+          "page": 88
+        },
+        {
+          "label": "Wave equation derivation",
+          "page": 89
+        },
+        {
+          "label": "Separation of variables",
+          "page": 157
+        },
+        {
+          "label": "Classification of PDEs",
+          "page": 158
+        },
+        {
+          "label": "Method of characteristics",
+          "page": 159
+        },
+        {
+          "label": "Laplace equation",
+          "page": 160
+        }
+      ]
+    },
+    {
+      "id": "nonlinear",
+      "section": "differentialEquations",
+      "group": "nonlinear",
+      "title": "Nonlinear systems and stability",
+      "subtitle": "Phase portraits, linearisation, Lyapunov functions, limit cycles and chaos.",
+      "shortAnswer": "A nonlinear system can have several equilibria, and each has its own local behaviour. The Jacobian classifies stability, Lyapunov functions prove it globally, and limit cycles or chaos can replace simple convergence.",
+      "shortMath": {
+        "plain": "x' = f(x)",
+        "pretty": "x′ = f(x)",
+        "latex": "\\dot{\\mathbf x}=f(\\mathbf x)"
+      },
+      "keyIdeas": [
+        "An autonomous system does not depend explicitly on time, so its solutions trace a phase portrait.",
+        "An equilibrium is a point where $f=0$; the Jacobian at that point gives the linear approximation.",
+        "Real eigenvalues of the same sign give a node, opposite signs a saddle, and complex eigenvalues a spiral or centre.",
+        "A Lyapunov function decreases along trajectories and proves stability without solving the system.",
+        "Limit cycles and chaotic attractors are genuinely nonlinear; linearisation cannot produce them."
+      ],
+      "theory": [
+        "An autonomous system $\\dot{\\mathbf x}=f(\\mathbf x)$ has a phase portrait: each solution is a curve in the state space, and the vector field is tangent to it. Equilibria are the constant solutions, and closed orbits are periodic solutions. The geometry organises the behaviour without an explicit formula.",
+        "Linearisation studies a small neighbourhood of an equilibrium. If $J$ is the Jacobian at the equilibrium, the linear system $\\dot{\\mathbf u}=J\\mathbf u$ approximates the nonlinear one. Hyperbolic equilibria, those with no eigenvalue on the imaginary axis, have the same local phase portrait as their linearisation.",
+        "The eigenvalues of $J$ classify the linear picture. Real eigenvalues with the same sign give a node or focus, opposite signs give a saddle, and purely imaginary eigenvalues give a centre. Repeated eigenvalues can produce a degenerate node, and the nonlinear terms decide whether a centre persists.",
+        "A Lyapunov function $V$ is positive definite with $\\dot V\\le0$ along trajectories. If $\\dot V<0$ except at the equilibrium, the equilibrium is asymptotically stable. LaSalle's invariance principle relaxes the strict inequality and identifies the largest invariant set where $\\dot V=0$.",
+        "Nonlinear phenomena go beyond linear classification. The Poincaré-Bendixson theorem guarantees a limit cycle in a planar region with no equilibria and a trapping region. In three dimensions, sensitive dependence on initial conditions and strange attractors appear, and the Lorenz system is the standard example."
+      ],
+      "pitfalls": "Linearisation is inconclusive at a nonhyperbolic equilibrium, such as a centre or a zero eigenvalue. Also, a linear centre can become a stable or unstable spiral after higher-order terms are included, so the nonlinear terms must be checked.",
+      "examples": [
+        {
+          "problem": "Classify the origin for $x'=x$, $y'=-y$.",
+          "answer": "A saddle with eigenvalues $1$ and $-1$.",
+          "answerMath": {
+            "plain": "saddle, eigenvalues 1 and -1",
+            "pretty": "saddle, eigenvalues 1 and −1",
+            "latex": "\\text{saddle},\\ \\lambda=1,-1"
+          },
+          "steps": [
+            {
+              "title": "Write the Jacobian",
+              "detail": "$J=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$."
+            },
+            {
+              "title": "Read the eigenvalues",
+              "detail": "$\\lambda_1=1$ and $\\lambda_2=-1$."
+            },
+            {
+              "title": "Classify",
+              "detail": "Opposite signs give a saddle; the axes are the stable and unstable directions."
+            }
+          ]
+        },
+        {
+          "problem": "Find the nonzero equilibrium of the Lotka-Volterra system $x'=x(a-by)$, $y'=y(-c+dx)$ and linearise there.",
+          "answer": "$(x,y)=(c/d,a/b)$ and the Jacobian has eigenvalues $\\pm i\\sqrt{ac}$, so the linearisation is a centre.",
+          "answerMath": {
+            "plain": "equilibrium (c/d, a/b), eigenvalues +/- i sqrt(ac)",
+            "pretty": "equilibrium (c/d, a/b), eigenvalues ±i√(ac)",
+            "latex": "(c/d,a/b),\\quad \\lambda=\\pm i\\sqrt{ac}"
+          },
+          "steps": [
+            {
+              "title": "Set the derivatives to zero",
+              "detail": "$x(a-by)=0$ and $y(-c+dx)=0$."
+            },
+            {
+              "title": "Solve",
+              "detail": "The nonzero solution is $x=c/d$ and $y=a/b$."
+            },
+            {
+              "title": "Linearise",
+              "detail": "$J=\\begin{pmatrix}0&-bc/d\\\\da/b&0\\end{pmatrix}$ has trace $0$ and determinant $ac$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Phase portraits",
+          "page": 29
+        },
+        {
+          "label": "Locally linear systems",
+          "page": 112
+        },
+        {
+          "label": "Lyapunov's second method",
+          "page": 82
+        },
+        {
+          "label": "Limit cycles",
+          "page": 83
+        },
+        {
+          "label": "Chaos and strange attractors",
+          "page": 84
+        },
+        {
+          "label": "Competing species",
+          "page": 81
+        }
+      ]
+    },
+    {
+      "id": "laplace_more",
+      "section": "differentialEquations",
+      "group": "secondOrder",
+      "title": "Laplace transforms in practice",
+      "subtitle": "Initial-value problems, derivatives, convolution and discontinuous forcing.",
+      "shortAnswer": "The Laplace transform turns differentiation into multiplication by $s$. Initial conditions enter algebraically, and convolution handles general forcing; step and impulse functions model switches and kicks.",
+      "shortMath": {
+        "plain": "L{f}(s) = integral e^(-st) f(t) dt from 0 to inf",
+        "pretty": "ℒ{f}(s) = ∫₀^∞ e⁻ˢᵗf(t)dt",
+        "latex": "\\mathcal L\\{f\\}(s)=\\int_0^\\infty e^{-st}f(t)\\,dt"
+      },
+      "keyIdeas": [
+        "The Laplace transform is linear and converts differentiation into multiplication by $s$.",
+        "Initial conditions become constants in the transformed equation, so the algebra solves the IVP directly.",
+        "The inverse transform is usually found by partial fractions and a table.",
+        "The convolution theorem turns a product of transforms into a convolution in time.",
+        "Step functions model switches, impulses model kicks, and both are easy in the transform domain."
+      ],
+      "theory": [
+        "The Laplace transform of $f$ is $F(s)=\\int_0^\\infty e^{-st}f(t)\\,dt$. It is defined for $s$ large enough that the integral converges. The transform is linear, and the table entries for exponentials, sines, cosines and polynomials cover most elementary problems.",
+        "Differentiation becomes multiplication. $\\mathcal L\\{f'\\}=sF(s)-f(0)$ and $\\mathcal L\\{f''\\}=s^2F(s)-sf(0)-f'(0)$. The initial conditions appear as constants, so an initial value problem becomes an algebraic equation for $F(s)$.",
+        "The inverse transform is recovered from the table and partial fractions. A rational $F(s)$ is split into terms $c/(s-a)^k$ and $c/((s-a)^2+b^2)$, each of which has a known inverse. Completing the square handles the irreducible quadratic factors.",
+        "The convolution theorem states $\\mathcal L\\{f*g\\}=F(s)G(s)$, where $(f*g)(t)=\\int_0^tf(\\tau)g(t-\\tau)\\,d\\tau$. It solves forced equations without partial fractions when the forcing is general. The Laplace transform of a step function is $e^{-as}/s$, and the transform of an impulse is $e^{-as}$.",
+        "Discontinuous forcing is handled with step functions and the second shifting theorem. If $F(s)$ is the transform of $f(t)$, then $e^{-as}F(s)$ is the transform of $f(t-a)u(t-a)$. The impulse response is the inverse transform of the transfer function, and convolution expresses the response to any input."
+      ],
+      "pitfalls": "The one-sided transform ignores the solution for $t<0$, so initial conditions at $0^-$ and $0^+$ must be distinguished. Also, partial fractions require the degree of the numerator to be lower than the denominator; divide first if it is not.",
+      "examples": [
+        {
+          "problem": "Solve $y'+y=1$ with $y(0)=0$.",
+          "answer": "$y=1-e^{-t}$.",
+          "answerMath": {
+            "plain": "y = 1 - e^-t",
+            "pretty": "y = 1 − e⁻ᵗ",
+            "latex": "y=1-e^{-t}"
+          },
+          "steps": [
+            {
+              "title": "Transform",
+              "detail": "$sY+Y=1/s$."
+            },
+            {
+              "title": "Solve for Y",
+              "detail": "$Y=1/(s(s+1))=1/s-1/(s+1)$."
+            },
+            {
+              "title": "Invert",
+              "detail": "$y=1-e^{-t}$."
+            }
+          ]
+        },
+        {
+          "problem": "Solve $y''+y=\\delta(t-\\pi)$ with $y(0)=y'(0)=0$.",
+          "answer": "$y=-\\sin t\\,u(t-\\pi)$.",
+          "answerMath": {
+            "plain": "y = -sin(t) u(t-pi)",
+            "pretty": "y = −sin(t)u(t−π)",
+            "latex": "y=-\\sin t\\,u(t-\\pi)"
+          },
+          "steps": [
+            {
+              "title": "Transform",
+              "detail": "$(s^2+1)Y=e^{-\\pi s}$."
+            },
+            {
+              "title": "Solve for Y",
+              "detail": "$Y=e^{-\\pi s}/(s^2+1)$."
+            },
+            {
+              "title": "Shift the inverse",
+              "detail": "$\\sin(t-\\pi)u(t-\\pi)=-\\sin t\\,u(t-\\pi)$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Laplace transform",
+          "page": 37
+        },
+        {
+          "label": "Inverse Laplace transform",
+          "page": 38
+        },
+        {
+          "label": "Transform of derivatives",
+          "page": 114
+        },
+        {
+          "label": "Solving IVPs with Laplace",
+          "page": 162
+        },
+        {
+          "label": "Laplace equation",
+          "page": 160
         }
       ]
     }

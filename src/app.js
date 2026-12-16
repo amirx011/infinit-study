@@ -186,7 +186,7 @@
     var matches = props.matches;
     return html`<aside className="sidebar" aria-label="Study library navigation">
       <div className="sidebar-head">
-        <a className="brand" href="#/" onClick=${props.onNavigate} aria-label="Infinit Lab study library home">
+        <a className="brand" href="#/" onClick=${props.onNavigate}>
           <span className="brand-mark" aria-hidden="true"></span>
           <span className="brand-text">
             <span className="brand-name">Infinit Lab</span>
@@ -224,7 +224,7 @@
             ? (BY_ID[props.route.id] && BY_ID[props.route.id].section)
             : (props.route.kind === 'section' ? props.route.id : null);
           var open = searching ? true : props.openSections.has(section.id);
-          return html`<div className="side-section" key=${section.id}>
+          return html`<div className="side-section" data-tone=${toneOf(section)} key=${section.id}>
             <button
               type="button"
               className=${'side-section-toggle' + (activeSection === section.id ? ' active' : '')}
@@ -233,7 +233,8 @@
               onClick=${function () { props.onToggleSection(section.id); }}
             >
               <span className="side-chevron" aria-hidden="true"><${IconChevron} /></span>
-              <span>${section.title}</span>
+              <span className="side-dot" aria-hidden="true"></span>
+              <span className="side-title">${section.title}</span>
               <span className="side-count">${articles.length}</span>
             </button>
             ${open ? html`<ul id=${'side-list-' + section.id}>
@@ -294,6 +295,45 @@
     </header>`;
   }
 
+  function sectionRows(section) {
+    var position = 0;
+    return section.groups.map(function (group) {
+      var list = section.articles.filter(function (article) {
+        return article.group === group.id;
+      });
+      return {
+        id: group.id,
+        title: group.title,
+        rows: list.map(function (article) {
+          position += 1;
+          return { article: article, number: position };
+        })
+      };
+    }).filter(function (group) {
+      return group.rows.length > 0;
+    });
+  }
+
+  function sectionIndex(section) {
+    return SECTIONS.indexOf(section) + 1;
+  }
+
+  function toneOf(section) {
+    return String(sectionIndex(section));
+  }
+
+  function sectionMinutes(section) {
+    return section.articles.reduce(function (sum, article) {
+      return sum + writingTime(article);
+    }, 0);
+  }
+
+  function sectionExamples(section) {
+    return section.articles.reduce(function (sum, article) {
+      return sum + article.examples.length;
+    }, 0);
+  }
+
   function Home(props) {
     var query = props.query.trim().toLowerCase();
     var lastState = useState(lastArticleHash);
@@ -334,11 +374,16 @@
         <span className="continue-arrow" aria-hidden="true">→</span>
       </a>` : null}
       <section className="hero">
-        <p className="eyebrow">Infinit Lab · Mathematics</p>
+        <p className="masthead">
+          <span className="masthead-brand">Infinit Lab</span>
+          <span>Mathematics</span>
+          <span className="masthead-edition">${SECTIONS.length} sections · ${ARTICLES.length} articles</span>
+        </p>
         <h1>The mathematics <br /><em>behind the solver.</em></h1>
         <p className="hero-lede">
-          Twenty-five self-contained articles: the calculus toolkit, differential equations,
-          linear algebra and geometry, each with the reasoning, the formulas and fully worked examples.
+          Fifty-five self-contained articles: the calculus toolkit, differential equations,
+          linear algebra, geometry, discrete mathematics, and probability and statistics, each with
+          the reasoning, the formulas and fully worked examples.
         </p>
         <div className="hero-stats">
           <div><strong>${ARTICLES.length}</strong><span>articles</span></div>
@@ -347,31 +392,45 @@
         </div>
       </section>
 
-      <div className="shelf-grid">
+      <div className="atlas-intro">
+        <p className="eyebrow">Contents</p>
+        <p className="atlas-note">Seven shelves, from first-order equations to Markov chains. Open a shelf to read its articles, or search the whole library from the sidebar.</p>
+      </div>
+
+      <div className="atlas">
         ${SECTIONS.map(function (section) {
-          return html`<section className="shelf" key=${section.id}>
-            <div className="shelf-head">
-              <p className="eyebrow">${section.articles.length} ${section.articles.length === 1 ? 'article' : 'articles'}</p>
-              <h2><a href=${'#/section/' + section.id}>${section.title}</a></h2>
-              <p>${section.subtitle}</p>
+          var groups = section.groups.map(function (group) {
+            return {
+              group: group,
+              list: section.articles.filter(function (article) {
+                return article.group === group.id;
+              }),
+            };
+          }).filter(function (entry) { return entry.list.length > 0; });
+          return html`<section className="atlas-row" data-tone=${toneOf(section)} key=${section.id}>
+            <div className="atlas-marker">
+              <span className="atlas-number">${String(sectionIndex(section)).padStart(2, '0')}</span>
+              <span className="atlas-rule" aria-hidden="true"></span>
             </div>
-            <div className="shelf-groups">
-              ${section.groups.map(function (group) {
-                var list = section.articles.filter(function (article) {
-                  return article.group === group.id;
-                });
-                if (!list.length) return null;
-                return html`<div className="shelf-group" key=${group.id}>
-                  <h3>${group.title}</h3>
-                  <ul>
-                    ${list.map(function (article) {
-                      return html`<li key=${article.id}>
-                        <a href=${'#/article/' + article.id}>${article.title}</a>
-                      </li>`;
-                    })}
-                  </ul>
-                </div>`;
-              })}
+            <div className="atlas-body">
+              <header className="atlas-head">
+                <h2><a href=${'#/section/' + section.id}>${section.title}</a></h2>
+                <p className="atlas-sub">${section.subtitle}</p>
+              </header>
+              <div className="atlas-groups">
+                ${groups.map(function (entry) {
+                  return html`<a className="atlas-group" href=${'#/section/' + section.id} key=${entry.group.id}>
+                    <span className="atlas-group-title">${entry.group.title}</span>
+                    <span className="atlas-group-count">${entry.list.length}</span>
+                  </a>`;
+                })}
+              </div>
+              <div className="atlas-foot">
+                <span>${section.articles.length} ${section.articles.length === 1 ? 'article' : 'articles'}</span>
+                <span>${sectionExamples(section)} worked ${sectionExamples(section) === 1 ? 'example' : 'examples'}</span>
+                <span>${sectionMinutes(section)} min</span>
+                <a className="atlas-open" href=${'#/section/' + section.id}>Open section <span aria-hidden="true">→</span></a>
+              </div>
             </div>
           </section>`;
         })}
@@ -381,29 +440,35 @@
 
   function SectionPage(props) {
     var section = props.section;
-    return html`<div className="page section-page">
+    return html`<div className="page section-page" data-tone=${toneOf(section)}>
       <nav className="crumbs" aria-label="Breadcrumb">
         <a href="#/">Study library</a><span aria-hidden="true">/</span><span>${section.title}</span>
       </nav>
-      <${PageHead} eyebrow="Section" title=${section.title} lede=${section.subtitle}>
-        <p className="head-meta">${section.articles.length} ${section.articles.length === 1 ? 'article' : 'articles'}</p>
-      <//>
+      <header className="section-hero">
+        <p className="section-hero-number" aria-hidden="true">${String(sectionIndex(section)).padStart(2, '0')}</p>
+        <div className="section-hero-body">
+          <p className="eyebrow">Shelf ${String(sectionIndex(section)).padStart(2, '0')} of ${String(SECTIONS.length).padStart(2, '0')}</p>
+          <h1>${section.title}</h1>
+          <p className="lede">${section.subtitle}</p>
+          <p className="head-meta">
+            <span>${section.articles.length} ${section.articles.length === 1 ? 'article' : 'articles'}</span>
+            <span>${sectionExamples(section)} worked ${sectionExamples(section) === 1 ? 'example' : 'examples'}</span>
+            <span>${sectionMinutes(section)} min</span>
+          </p>
+        </div>
+      </header>
       <div className="section-list">
-        ${section.groups.map(function (group) {
-          var list = section.articles.filter(function (article) {
-            return article.group === group.id;
-          });
-          if (!list.length) return null;
+        ${sectionRows(section).map(function (group, groupIndex) {
           return html`<section className="group-block" key=${group.id}>
-            <h2>${group.title}<span>${list.length}</span></h2>
-            ${list.map(function (article) {
-              return html`<a className="article-row" href=${'#/article/' + article.id} key=${article.id}>
-                <span className="article-row-index">${String(article.index + 1).padStart(2, '0')}</span>
+            <h2><span className="group-index">${String(groupIndex + 1).padStart(2, '0')}</span>${group.title}<span className="group-count">${group.rows.length}</span></h2>
+            ${group.rows.map(function (row) {
+              return html`<a className="article-row" href=${'#/article/' + row.article.id} key=${row.article.id}>
+                <span className="article-row-index">${String(row.number).padStart(2, '0')}</span>
                 <span className="article-row-main">
-                  <span className="article-row-title">${article.title}</span>
-                  <span className="article-row-sub">${article.subtitle}</span>
+                  <span className="article-row-title">${row.article.title}</span>
+                  <span className="article-row-sub">${row.article.subtitle}</span>
                 </span>
-                <span className="article-row-meta">${writingTime(article)} min</span>
+                <span className="article-row-meta">${writingTime(row.article)} min</span>
               </a>`;
             })}
           </section>`;
@@ -553,7 +618,7 @@
     var previous = ARTICLES[article.index - 1];
     var next = ARTICLES[article.index + 1];
 
-    return html`<article className="page article-page">
+    return html`<article className="page article-page" data-tone=${toneOf(section)}>
       <nav className="crumbs" aria-label="Breadcrumb">
         <a href="#/">Study library</a><span aria-hidden="true">/</span>
         <a href=${'#/section/' + section.id}>${section.title}</a><span aria-hidden="true">/</span>
@@ -567,120 +632,131 @@
         <div className="meta-row">
           <span className="meta-chip">${writingTime(article)} min read</span>
           <span className="meta-chip">${article.examples.length} worked ${article.examples.length === 1 ? 'example' : 'examples'}</span>
+          <span className="meta-chip">${section.title}</span>
         </div>
       </header>
 
-      <nav className="article-toc" aria-label="On this page">
-        <span className="toc-label">On this page</span>
-        ${ARTICLE_SECTIONS.map(function (entry, index) {
-          return html`<button
-            type="button"
-            className="toc-link"
-            key=${entry.id}
-            onClick=${function () { jumpToSection(entry.id); }}
-          >${String(index + 1).padStart(2, '0')} ${entry.label}</button>`;
-        })}
-      </nav>
+      <div className="article-layout">
+        <aside className="article-rail">
+          <span className="toc-label">On this page</span>
+          <nav className="article-toc" aria-label="On this page">
+            ${ARTICLE_SECTIONS.map(function (entry, index) {
+              return html`<button
+                type="button"
+                className="toc-link"
+                key=${entry.id}
+                onClick=${function () { jumpToSection(entry.id); }}
+              ><span className="toc-number">${String(index + 1).padStart(2, '0')}</span> ${entry.label}</button>`;
+            })}
+          </nav>
+          <a className="rail-section" href=${'#/section/' + section.id}>
+            <span>More in ${section.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </aside>
 
-      <section className="short-answer" id="short-answer">
-        <h2><span className="section-index" aria-hidden="true">01</span>Short answer</h2>
-        <p><${Rich} value=${article.shortAnswer} /></p>
-      </section>
+        <div className="article-body">
+          <section className="short-answer" id="short-answer">
+            <h2><span className="section-index" aria-hidden="true">01</span>Short answer</h2>
+            <p><${Rich} value=${article.shortAnswer} /></p>
+          </section>
 
-      <${Formula} math=${article.shortMath} tone="lead" />
+          <${Formula} math=${article.shortMath} tone="lead" />
 
-      ${article.demo && article.demo.placement === 'after-theory'
-        ? html`<${DemoFigure} demo=${article.demo} />`
-        : null}
+          ${article.demo && article.demo.placement === 'after-theory'
+            ? html`<${DemoFigure} demo=${article.demo} />`
+            : null}
 
-      <section className="prose-block" id="big-picture">
-        <${SectionHead} index="02" title="The big picture" />
-        <div className="prose">
-          ${article.theory.map(function (paragraph, index) {
-            return html`<p key=${index} className=${index === 0 ? 'prose-lead' : ''}><${Rich} value=${paragraph} /></p>`;
-          })}
-        </div>
-      </section>
-
-      <section className="prose-block ideas-block" id="key-ideas">
-        <${SectionHead} index="03" title="Key ideas" />
-        <ol className="ideas">
-          ${article.keyIdeas.map(function (idea, index) {
-            return html`<li key=${index}><span className="idea-number">${index + 1}</span>
-              <span><${Rich} value=${idea} /></span>
-            </li>`;
-          })}
-        </ol>
-      </section>
-
-      <section className="pitfalls" id="pitfalls">
-        <${SectionHead} index="04" title="Where it goes wrong" />
-        <p><${Rich} value=${article.pitfalls} /></p>
-      </section>
-
-      <section className="examples" id="examples">
-        <${SectionHead} index="05" title="Worked examples" />
-        ${article.examples.map(function (example, index) {
-          var after = article.demo && article.demo.placement === 'after-example:' + index;
-          return html`<${React.Fragment} key=${index}>
-            <div className="example">
-              <div className="example-head">
-                <span className="example-number">${String(index + 1).padStart(2, '0')}</span>
-                <h3>Example ${index + 1}</h3>
-              </div>
-              <div className="example-part">
-                <span className="part-label">Problem</span>
-                <p className="example-problem"><${Rich} value=${example.problem} /></p>
-              </div>
-              <div className="example-answer">
-                <span className="label">Answer</span>
-                <p><${Rich} value=${example.answer} /></p>
-                <${Formula} math=${example.answerMath} />
-                ${example.tryExpr ? html`<${TryInInfinit} expr=${example.tryExpr} />` : null}
-              </div>
-              <div className="example-solution">
-                <span className="part-label">Solution</span>
-                <ol className="steps">
-                  ${example.steps.map(function (step, stepIndex) {
-                    return html`<li key=${stepIndex}>
-                      <div className="step-title"><${Rich} value=${step.title} /></div>
-                      <div className="step-detail"><${Rich} value=${step.detail} /></div>
-                      ${step.math ? html`<${Formula} math=${step.math} tone="step" />` : null}
-                    </li>`;
-                  })}
-                </ol>
-              </div>
-            </div>
-            ${after ? html`<${DemoFigure} demo=${article.demo} />` : null}
-          <//>`;
-        })}
-      </section>
-
-      ${article.links && article.links.length
-        ? html`<section className="related">
-            <h2>Related tools in Infinit Lab</h2>
-            <div className="tags">
-              ${article.links.map(function (link) {
-                return html`<span className="tag" key=${link.label}>${link.label}</span>`;
+          <section className="prose-block" id="big-picture">
+            <${SectionHead} index="02" title="The big picture" />
+            <div className="prose">
+              ${article.theory.map(function (paragraph, index) {
+                return html`<p key=${index} className=${index === 0 ? 'prose-lead' : ''}><${Rich} value=${paragraph} /></p>`;
               })}
             </div>
-          </section>`
-        : null}
+          </section>
 
-      <nav className="article-nav" aria-label="Article navigation">
-        ${previous
-          ? html`<a className="article-nav-link previous" href=${'#/article/' + previous.id}>
-              <span className="nav-label"><${IconArrowLeft} /> Previous</span>
-              <span className="nav-title">${previous.title}</span>
-            </a>`
-          : html`<span></span>`}
-        ${next
-          ? html`<a className="article-nav-link next" href=${'#/article/' + next.id}>
-              <span className="nav-label">Next <${IconArrowRight} /></span>
-              <span className="nav-title">${next.title}</span>
-            </a>`
-          : html`<span></span>`}
-      </nav>
+          <section className="prose-block ideas-block" id="key-ideas">
+            <${SectionHead} index="03" title="Key ideas" />
+            <ol className="ideas">
+              ${article.keyIdeas.map(function (idea, index) {
+                return html`<li key=${index}><span className="idea-number">${index + 1}</span>
+                  <span><${Rich} value=${idea} /></span>
+                </li>`;
+              })}
+            </ol>
+          </section>
+
+          <section className="pitfalls" id="pitfalls">
+            <${SectionHead} index="04" title="Where it goes wrong" />
+            <p><${Rich} value=${article.pitfalls} /></p>
+          </section>
+
+          <section className="examples" id="examples">
+            <${SectionHead} index="05" title="Worked examples" />
+            ${article.examples.map(function (example, index) {
+              var after = article.demo && article.demo.placement === 'after-example:' + index;
+              return html`<${React.Fragment} key=${index}>
+                <div className="example">
+                  <div className="example-head">
+                    <span className="example-number">${String(index + 1).padStart(2, '0')}</span>
+                    <h3>Example ${index + 1}</h3>
+                  </div>
+                  <div className="example-part">
+                    <span className="part-label">Problem</span>
+                    <p className="example-problem"><${Rich} value=${example.problem} /></p>
+                  </div>
+                  <div className="example-answer">
+                    <span className="label">Answer</span>
+                    <p><${Rich} value=${example.answer} /></p>
+                    <${Formula} math=${example.answerMath} />
+                    ${example.tryExpr ? html`<${TryInInfinit} expr=${example.tryExpr} />` : null}
+                  </div>
+                  <div className="example-solution">
+                    <span className="part-label">Solution</span>
+                    <ol className="steps">
+                      ${example.steps.map(function (step, stepIndex) {
+                        return html`<li key=${stepIndex}>
+                          <div className="step-title"><${Rich} value=${step.title} /></div>
+                          <div className="step-detail"><${Rich} value=${step.detail} /></div>
+                          ${step.math ? html`<${Formula} math=${step.math} tone="step" />` : null}
+                        </li>`;
+                      })}
+                    </ol>
+                  </div>
+                </div>
+                ${after ? html`<${DemoFigure} demo=${article.demo} />` : null}
+              <//>`;
+            })}
+          </section>
+
+          ${article.links && article.links.length
+            ? html`<section className="related">
+                <h2>Related tools in Infinit Lab</h2>
+                <div className="tags">
+                  ${article.links.map(function (link) {
+                    return html`<span className="tag" key=${link.label}>${link.label}</span>`;
+                  })}
+                </div>
+              </section>`
+            : null}
+
+          <nav className="article-nav" aria-label="Article navigation">
+            ${previous
+              ? html`<a className="article-nav-link previous" href=${'#/article/' + previous.id}>
+                  <span className="nav-label"><${IconArrowLeft} /> Previous</span>
+                  <span className="nav-title">${previous.title}</span>
+                </a>`
+              : html`<span></span>`}
+            ${next
+              ? html`<a className="article-nav-link next" href=${'#/article/' + next.id}>
+                  <span className="nav-label">Next <${IconArrowRight} /></span>
+                  <span className="nav-title">${next.title}</span>
+                </a>`
+              : html`<span></span>`}
+          </nav>
+        </div>
+      </div>
     </article>`;
   }
 
@@ -817,7 +893,7 @@
 
     useEffect(function () {
       if (route.kind !== 'article') {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'auto' });
         return undefined;
       }
       var id = route.id;

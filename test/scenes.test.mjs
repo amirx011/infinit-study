@@ -40,7 +40,7 @@ function walk(value, visit) {
 
 test('scene registry matches the article catalogue', () => {
   const demos = data.articles.filter((article) => article.demo);
-  assert.equal(data.articles.length, 25, 'the study library keeps 25 articles');
+  assert.equal(data.articles.length, 55, 'the study library keeps 55 articles');
   assert.equal(demos.length, 12, 'twelve articles carry a demo');
   assert.equal(new Set(IDS).size, IDS.length, 'scene ids are unique');
 
@@ -130,5 +130,5 @@ test('the built document has no runtime network references', () => {
   assert.match(html, /window\.STUDY_DATA=/);
   assert.match(html, /window\.__INFINIT_SCENES__/);
   assert.doesNotMatch(html, /<(script|img|link|iframe)[^>]+(src|href)="https?:\/\//i);
-  assert.ok(Buffer.byteLength(html) <= 2.2 * 1024 * 1024, 'HTML stays under 2.2 MiB');
+  assert.ok(Buffer.byteLength(html) <= 4 * 1024 * 1024, 'HTML stays under 4 MiB');
 });

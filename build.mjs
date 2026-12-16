@@ -12,9 +12,9 @@ import { renderSvg } from './src/scenes/svg.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 
-const MAX_HTML_BYTES = 2.2 * 1024 * 1024;
+const MAX_HTML_BYTES = 4 * 1024 * 1024;
 const MAX_SCENE_BUNDLE_BYTES = 700 * 1024;
-const EXPECTED_ARTICLES = 25;
+const EXPECTED_ARTICLES = 55;
 
 const read = (relative) => fs.readFileSync(path.join(here, relative), 'utf8');
 const moduleFile = (relative) => fs.readFileSync(path.join(here, 'node_modules', relative), 'utf8');
@@ -231,7 +231,7 @@ const document = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Study library · Infinit Lab</title>
-<meta name="description" content="Twenty-five self-contained mathematics articles from Infinit Lab: calculus, differential equations, linear algebra and geometry, with worked examples.">
+<meta name="description" content="Fifty-five self-contained mathematics articles from Infinit Lab: calculus, differential equations, linear algebra, geometry, discrete mathematics, and probability and statistics, with worked examples.">
 <link rel="icon" type="image/png" href="data:image/png;base64,${favicon}">
 <script>
 ${bootstrap}

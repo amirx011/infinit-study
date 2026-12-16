@@ -14,13 +14,13 @@ node build.mjs     # writes index.html
 scene bundle, and renders every LaTeX formula to MathML with KaTeX. The output
 makes no runtime requests. Open `index.html` directly (`file://`) to review it.
 
-The build enforces two caps and fails over them: 2.2 MiB for the whole document
+The build enforces two caps and fails over them: 4 MiB for the whole document
 and 700 KiB for the three.js scene bundle. It also validates that every
-`demo.scene` exists and that each article keeps its 25-article count.
+`demo.scene` exists and that the catalogue keeps its 55 articles.
 
 ## What is here
 
-- `articles.json` — content source of truth: 25 articles, their sections,
+- `articles.json` — content source of truth: 55 articles, their sections,
   examples, links and optional `demo` block.
 - `src/app.js` — hash-routed React app: home, sections, articles, search,
   collapsible sidebar, theme switch, read markers, progress and the mobile
