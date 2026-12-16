@@ -1,7 +1,7 @@
 {
   "name": "infinit-study-library",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Builds the standalone, single-file English study library bundled with Infinit Lab.",
   "type": "module",
   "scripts": {

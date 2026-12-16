@@ -32,9 +32,9 @@ jobs:
           bytes="$(stat -c%s index.html)"
           echo "index.html: $bytes bytes"
           test "$bytes" -gt 900000
-          test "$bytes" -lt 2306867
+          test "$bytes" -lt 4194304
           grep -q 'id="root"' index.html
-          grep -q 'Twenty-five self-contained' index.html
+          grep -q 'Fifty-five self-contained' index.html
           test "$(grep -o '"demo":{"scene"' index.html | wc -l)" -eq 12
           cp index.html study_site.html
           sha256sum study_site.html > study_site.html.sha256
