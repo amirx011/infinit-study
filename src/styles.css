@@ -134,6 +134,7 @@ html[data-theme="dark"] [data-tone="7"] {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -1716,8 +1717,23 @@ math {
   font-size: 1.02em;
 }
 
+/* MathML paints outside its own box, and that overflow escapes the scroll box
+ * of the wrapper: on a phone it widens the layout viewport past the screen and
+ * the sticky header stops painting. Clamp every formula, and let the long ones
+ * scroll sideways inside their own line. */
 .formula-math math[display="block"] {
   margin: 0 auto;
+}
+
+math[display="block"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+math:not([display="block"]) {
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .formula-math.step math[display="block"],
