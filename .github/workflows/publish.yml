@@ -34,7 +34,7 @@ jobs:
           test "$bytes" -gt 900000
           test "$bytes" -lt 4194304
           grep -q 'id="root"' index.html
-          grep -q 'Fifty-five self-contained' index.html
+          grep -q 'Sixty-five self-contained' index.html
           test "$(grep -o '"demo":{"scene"' index.html | wc -l)" -eq 12
           cp index.html study_site.html
           sha256sum study_site.html > study_site.html.sha256

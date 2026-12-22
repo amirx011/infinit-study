@@ -40,7 +40,7 @@ function walk(value, visit) {
 
 test('scene registry matches the article catalogue', () => {
   const demos = data.articles.filter((article) => article.demo);
-  assert.equal(data.articles.length, 55, 'the study library keeps 55 articles');
+  assert.equal(data.articles.length, 65, 'the study library keeps 65 articles');
   assert.equal(demos.length, 12, 'twelve articles carry a demo');
   assert.equal(new Set(IDS).size, IDS.length, 'scene ids are unique');
 

@@ -82,6 +82,10 @@
         {
           "id": "laApplications",
           "title": "Applications"
+        },
+        {
+          "id": "laAdvanced",
+          "title": "Advanced linear algebra"
         }
       ]
     },
@@ -6498,6 +6502,921 @@
         {
           "label": "Laplace equation",
           "page": 160
+        }
+      ]
+    },
+    {
+      "id": "linalg_complex_hermitian",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Complex inner products and Hermitian operators",
+      "subtitle": "Conjugation changes the transpose, reality returns on the diagonal, and unitarity is complex isometry.",
+      "shortAnswer": "On $\\mathbb{C}^n$ the inner product is conjugate-linear in one slot, so the adjoint is the conjugate transpose. Hermitian operators have real eigenvalues and an orthonormal eigenbasis, while unitary operators are exactly the complex isometries.",
+      "shortMath": {
+        "plain": "A = A^H, U^H U = I, lambda real",
+        "pretty": "A = Aᴴ, UᴴU = I, λ ∈ ℝ",
+        "latex": "A=A^H,\\qquad U^HU=I,\\qquad \\lambda\\in\\mathbb{R}"
+      },
+      "keyIdeas": [
+        "The complex inner product is linear in the first slot and conjugate-linear in the second: $\\langle x,y\\rangle=\\sum_j x_j\\overline{y_j}$.",
+        "The adjoint is the conjugate transpose $A^H=\\overline{A}^{T}$; $A$ is Hermitian when $A=A^H$ and unitary when $A^HA=AA^H=I$.",
+        "A Hermitian matrix has real eigenvalues and an orthonormal eigenbasis, so $A=Q\\Lambda Q^H$ with $Q$ unitary and $\\Lambda$ real diagonal.",
+        "A matrix is normal when $AA^H=A^HA$; normal matrices are exactly the unitarily diagonalizable ones.",
+        "Unitary matrices preserve the complex inner product and norm, and every eigenvalue of a unitary matrix has modulus $1$."
+      ],
+      "theory": [
+        "On $\\mathbb{C}^n$ a complex inner product is linear in its first argument and conjugate-linear in its second, $\\langle x,y\\rangle=\\sum_j x_j\\overline{y_j}$. In particular $\\langle y,x\\rangle=\\overline{\\langle x,y\\rangle}$ and $\\langle x,x\\rangle=\\sum_j |x_j|^2>0$ for $x\\ne 0$. This convention fixes the geometry and prevents the bilinear real inner product from being used by mistake.",
+        "The adjoint $A^H$ is defined by $\\langle Ax,y\\rangle=\\langle x,A^Hy\\rangle$ and in coordinates it is the conjugate transpose. A matrix is Hermitian when $A=A^H$ and skew-Hermitian when $A=-A^H$. Every complex matrix splits uniquely as $A=\\tfrac12(A+A^H)+\\tfrac12(A-A^H)$ into a Hermitian part and a skew-Hermitian part.",
+        "The complex spectral theorem says that a Hermitian matrix has real eigenvalues and an orthonormal eigenbasis. Thus $A=Q\\Lambda Q^H$ with $Q$ unitary and $\\Lambda=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$ real. The Rayleigh quotient $\\lambda_{\\min}\\le x^HAx/x^Hx\\le\\lambda_{\\max}$ still holds, and $A$ is positive definite exactly when every eigenvalue is positive.",
+        "The normal matrices are precisely the matrices that commute with their own adjoint, $AA^H=A^HA$. They are exactly the matrices unitarily similar to a diagonal matrix. Hermitian and unitary matrices are normal, and so are their real analogues symmetric and orthogonal. A general complex matrix is only unitarily similar to an upper triangular Schur form, not necessarily diagonal.",
+        "A unitary matrix satisfies $U^HU=UU^H=I$, so it preserves $\\langle Ux,Uy\\rangle$ and $\\|Ux\\|_2=\\|x\\|_2$. In finite dimensions its eigenvalues lie on the unit circle. Hermitian and unitary matrices are the complex replacements for symmetric and orthogonal matrices, and their factorizations are the stable building blocks for complex numerical linear algebra."
+      ],
+      "pitfalls": "The transpose is not the adjoint: forgetting to conjugate turns a Hermitian matrix into a symmetric-looking but generally non-Hermitian one. Also, a complex matrix with real eigenvalues need not be Hermitian or even diagonalizable, and a matrix with orthonormal columns is not necessarily unitary unless it is square.",
+      "examples": [
+        {
+          "problem": "Show that $A=\\begin{pmatrix}1&i\\\\-i&2\\end{pmatrix}$ is Hermitian and find its eigenvalues.",
+          "answer": "$A=A^H$ and the eigenvalues are $\\lambda=\\frac{3\\pm\\sqrt5}{2}$, approximately $0.381966$ and $2.618034$.",
+          "answerMath": {
+            "plain": "lambda = (3 - sqrt(5))/2, (3 + sqrt(5))/2",
+            "pretty": "λ = (3 − √5)/2, (3 + √5)/2",
+            "latex": "\\lambda=\\frac{3\\mp\\sqrt5}{2}\\approx 0.381966,\\ 2.618034"
+          },
+          "steps": [
+            {
+              "title": "Take the conjugate transpose",
+              "detail": "$A^H=\\begin{pmatrix}1&i\\\\-i&2\\end{pmatrix}=A$, because the off-diagonal entries are complex conjugates of each other."
+            },
+            {
+              "title": "Read the characteristic polynomial",
+              "detail": "$\\det(A-\\lambda I)=(1-\\lambda)(2-\\lambda)-1=\\lambda^2-3\\lambda+1$."
+            },
+            {
+              "title": "Solve",
+              "detail": "The quadratic formula gives $\\lambda=(3\\pm\\sqrt5)/2$, both real as Hermitian eigenvalues must be, and $\\det(A)=1>0$ shows $A$ is also positive definite."
+            }
+          ],
+          "tryExpr": "hermitian_eigen([[1, i], [-i, 2]])"
+        },
+        {
+          "problem": "Check that $U=\\begin{pmatrix}0&i\\\\i&0\\end{pmatrix}$ is unitary and describe its action on $\\mathbb{C}^2$.",
+          "answer": "$U^HU=I$, so $U$ is unitary; it swaps the coordinates and multiplies each by $i$, and its eigenvalues are $i$ and $-i$.",
+          "answerMath": {
+            "plain": "U^H U = I, eigenvalues i and -i",
+            "pretty": "UᴴU = I, eigenvalues i and −i",
+            "latex": "U^HU=I,\\qquad \\lambda=\\pm i"
+          },
+          "steps": [
+            {
+              "title": "Form the adjoint",
+              "detail": "$U^H=\\begin{pmatrix}0&-i\\\\-i&0\\end{pmatrix}$."
+            },
+            {
+              "title": "Multiply",
+              "detail": "$U^HU=\\begin{pmatrix}(-i)(i)&0\\\\0&(-i)(i)\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$."
+            },
+            {
+              "title": "Interpret",
+              "detail": "$U(z_1,z_2)^T=(iz_2,iz_1)^T$ preserves norms, and $\\det(U-\\lambda I)=\\lambda^2+1=0$ gives $\\lambda=\\pm i$, both on the unit circle."
+            }
+          ],
+          "tryExpr": "is_unitary([[0, i], [i, 0]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Hermitian matrices",
+          "page": 201
+        },
+        {
+          "label": "Unitary matrices",
+          "page": 202
+        },
+        {
+          "label": "Spectral theorem over C",
+          "page": 203
+        }
+      ]
+    },
+    {
+      "id": "linalg_schur_polar",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Schur and polar decompositions",
+      "subtitle": "Every complex matrix is unitarily triangular, and every matrix factors into rotation and stretch.",
+      "shortAnswer": "Schur's theorem puts every complex matrix into upper triangular form by a unitary similarity, $A=QTQ^H$. The polar decomposition separates a matrix into a unitary part and a positive semidefinite part, $A=UP$, using the same singular values as the SVD.",
+      "shortMath": {
+        "plain": "A = Q T Q^H, A = U P",
+        "pretty": "A = Q T Qᴴ, A = U P",
+        "latex": "A=QTQ^H,\\qquad A=UP"
+      },
+      "keyIdeas": [
+        "Schur's theorem: every complex square matrix is unitarily similar to an upper triangular matrix, $A=QTQ^H$.",
+        "The diagonal of $T$ contains the eigenvalues in some order, so Schur form proves that every complex matrix is triangularizable even when it is defective.",
+        "For a real matrix, the real Schur form is block upper triangular with $2\\times2$ blocks for complex conjugate eigenvalue pairs.",
+        "The polar decomposition writes $A=UP$ with $U$ unitary (or orthogonal for real $A$) and $P=(A^HA)^{1/2}$ positive semidefinite.",
+        "The polar factors come from the SVD $A=W\\Sigma V^H$: take $U=WV^H$ and $P=V\\Sigma V^H$; if $A$ is invertible, $U$ and $P$ are unique."
+      ],
+      "theory": [
+        "Schur's theorem states that for every $A\\in\\mathbb{C}^{n\\times n}$ there is a unitary $Q$ and an upper triangular $T$ with $A=QTQ^H$. The diagonal entries of $T$ are the eigenvalues of $A$. The proof is an induction on dimension: choose a unit eigenvector for the first column of $Q$, restrict $A$ to its orthogonal complement, and repeat.",
+        "The Schur form is the numerically appropriate replacement for Jordan form. It uses only unitary similarity, so it does not amplify rounding errors by an ill-conditioned eigenvector matrix. For real matrices, real Schur form is block upper triangular, with $1\\times1$ blocks for real eigenvalues and $2\\times2$ blocks representing complex conjugate pairs.",
+        "The polar decomposition writes a matrix as a unitary or orthogonal factor times a positive semidefinite factor. Start from the SVD $A=W\\Sigma V^H$. Set $U=WV^H$ and $P=V\\Sigma V^H$. Then $U^HU=I$, $P=P^H\\succeq0$, and $UP=WV^HV\\Sigma V^H=A$. The singular values of $A$ are the eigenvalues of $P$.",
+        "There is also a left polar decomposition $A=PU$. For the same unitary factor $U$, the left factor is $P'=UPU^H$. When $A$ is invertible the unitary factor is unique and equals $A(A^HA)^{-1/2}$, while positive definite $P$ is unique; when $A$ is singular, the unitary factor is not unique on the kernel of $A$.",
+        "Geometrically, the polar decomposition says that every linear map is a stretch by $P$ followed by a rigid motion $U$. The stretch directions are the right singular vectors and the stretch factors are the singular values; the rotation records how those directions land in the target space. This is why polar factors appear in continua, image registration and matrix nearness problems."
+      ],
+      "pitfalls": "Complex Schur form is upper triangular, not diagonal; only normal matrices become diagonal. In the polar decomposition, the positive factor is $P=(A^HA)^{1/2}$, not $A^HA$, and the decomposition is unique only for invertible matrices. Do not compute $P$ by forming $A^HA$ and taking an entrywise square root.",
+      "examples": [
+        {
+          "problem": "Find a complex Schur decomposition of the rotation matrix $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$.",
+          "answer": "$A=QTQ^H$ with $T=\\operatorname{diag}(-i,i)$ and $Q=\\frac1{\\sqrt2}\\begin{pmatrix}-1&i\\\\-i&1\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "Q = [[-1, i], [-i, 1]]/sqrt(2), T = diag(-i, i)",
+            "pretty": "Q = [[−1, i], [−i, 1]]/√2, T = diag(−i, i)",
+            "latex": "Q=\\frac1{\\sqrt2}\\begin{pmatrix}-1&i\\\\-i&1\\end{pmatrix},\\quad T=\\operatorname{diag}(-i,i)"
+          },
+          "steps": [
+            {
+              "title": "Find the eigenvalues",
+              "detail": "$\\det(A-\\lambda I)=\\lambda^2+1=0$, so $\\lambda=\\pm i$ with eigenvectors proportional to $(1,-i)^T$ and $(1,i)^T$."
+            },
+            {
+              "title": "Normalise and conjugate",
+              "detail": "These eigenvectors are orthogonal under the complex inner product; placing them in a unitary $Q$ diagonalises $A$ because $A$ is normal."
+            },
+            {
+              "title": "Check the factors",
+              "detail": "$Q^HQ=I$ and $QTQ^H=A$; numerically the off-diagonal entries of $T$ are $0$ because the two eigenvalues are distinct."
+            }
+          ],
+          "tryExpr": "schur([[0, -1], [1, 0]])"
+        },
+        {
+          "problem": "Compute the polar decomposition of $A=\\begin{pmatrix}0&-1\\\\2&0\\end{pmatrix}$.",
+          "answer": "$A=UP$ with $U=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ and $P=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "U = [[0, -1], [1, 0]], P = [[2, 0], [0, 1]]",
+            "pretty": "U = [[0, −1], [1, 0]], P = [[2, 0], [0, 1]]",
+            "latex": "U=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix},\\quad P=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Form the Gram matrix",
+              "detail": "$A^TA=\\begin{pmatrix}4&0\\\\0&1\\end{pmatrix}$, so $P=(A^TA)^{1/2}=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$."
+            },
+            {
+              "title": "Solve for the orthogonal factor",
+              "detail": "$U=AP^{-1}=\\begin{pmatrix}0&-1\\\\2&0\\end{pmatrix}\\begin{pmatrix}1/2&0\\\\0&1\\end{pmatrix}=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$."
+            },
+            {
+              "title": "Check",
+              "detail": "$U^TU=I$ and $UP=A$; geometrically $P$ stretches the first axis by $2$ and $U$ rotates by $90^\\circ$."
+            }
+          ],
+          "tryExpr": "polar([[0, -1], [2, 0]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Schur decomposition",
+          "page": 204
+        },
+        {
+          "label": "Polar decomposition",
+          "page": 205
+        },
+        {
+          "label": "Real Schur form",
+          "page": 206
+        }
+      ]
+    },
+    {
+      "id": "linalg_generalized_eigen",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Generalized eigenproblems and QZ",
+      "subtitle": "When two matrices define the geometry, eigenvalues solve det(A - lambda B) = 0.",
+      "shortAnswer": "A generalized eigenproblem looks for nonzero $x$ with $Ax=\\lambda Bx$. When $B$ is positive definite it becomes a symmetric definite eigenproblem after a change of variables; in general the QZ algorithm reduces both $A$ and $B$ to triangular form without inverting $B$.",
+      "shortMath": {
+        "plain": "A x = lambda B x, det(A - lambda B) = 0",
+        "pretty": "Ax = λBx, det(A − λB) = 0",
+        "latex": "Ax=\\lambda Bx,\\qquad \\det(A-\\lambda B)=0"
+      },
+      "keyIdeas": [
+        "The generalized eigenvalues are the roots of $\\det(A-\\lambda B)=0$; the eigenvectors satisfy $Ax=\\lambda Bx$.",
+        "If $B$ is positive definite, the Cholesky factor $B=LL^T$ turns the problem into the symmetric eigenproblem $L^{-1}AL^{-T}y=\\lambda y$.",
+        "Equivalently $B^{-1}A$ has the same eigenvalues, but it is not symmetric; the symmetric formulation is numerically preferable.",
+        "A Hermitian pair with $A$ Hermitian and $B$ positive definite can be simultaneously diagonalized: $Q^HAQ=\\Lambda$ and $Q^HBQ=I$.",
+        "The QZ algorithm computes unitary $Q,Z$ with $Q^HAZ=S$ and $Q^HBZ=T$ upper triangular, giving generalized eigenvalues as the ratios $S_{ii}/T_{ii}$ without inverting $B$."
+      ],
+      "theory": [
+        "A generalized eigenproblem asks for scalars $\\lambda$ and nonzero vectors $x$ satisfying $Ax=\\lambda Bx$ with square matrices $A$ and $B$. Equivalently $\\det(A-\\lambda B)=0$ is a polynomial equation of degree at most $n$. If $B=I$ this is the ordinary eigenproblem; if $B$ is singular the polynomial can have degree below $n$ and some generalized eigenvalues are infinite.",
+        "When $B$ is Hermitian positive definite, factor $B=LL^H$. Writing $x=L^{-H}y$ gives $L^{-1}AL^{-H}y=\\lambda y$. The matrix $C=L^{-1}AL^{-H}$ is Hermitian, so its eigenvalues are real and it has an orthonormal eigenbasis. This is the generalized symmetric definite eigenproblem and it is the form used for mass-and-stiffness vibration problems and constrained quadratic forms.",
+        "The naive reduction $B^{-1}A$ is not symmetric and can be badly conditioned when $B$ is ill-conditioned. The Cholesky formulation keeps symmetry and allows a symmetric tridiagonal reduction. If $B$ is only positive semidefinite or indefinite, the Cholesky route is unavailable and the eigenvalues may be complex or infinite.",
+        "The QZ algorithm is the generalized analogue of the QR algorithm. It computes unitary $Q$ and $Z$ such that $Q^HAZ=S$ and $Q^HBZ=T$ are both upper triangular. The matrices $S$ and $T$ are the generalized Schur form, and the generalized eigenvalues appear as ratios $\\alpha_i/\\beta_i=S_{ii}/T_{ii}$, with $\\beta_i=0$ signalling an infinite eigenvalue. Only unitary transformations are used, so neither matrix is inverted.",
+        "Generalized eigenvectors are usually normalised by $x^HBx=1$ when $B$ is positive definite; for a Hermitian pair this makes the eigenvectors $B$-orthogonal. Applications include structural dynamics $Kx=\\omega^2Mx$, principal angles, linear discriminant analysis, descriptor systems $E\\dot x=Ax$, and quadratic forms restricted to ellipsoids."
+      ],
+      "pitfalls": "Do not treat $B^{-1}A$ as symmetric even when $A$ and $B$ are symmetric; symmetry is lost unless $A$ and $B$ commute. Do not invert an ill-conditioned or singular $B$ to find eigenvalues, and remember that a singular $B$ can produce infinite generalized eigenvalues. A generalized eigenvector is not normalised in the ordinary Euclidean norm.",
+      "examples": [
+        {
+          "problem": "Solve $Ax=\\lambda Bx$ for $A=\\operatorname{diag}(1,2)$ and $B=\\operatorname{diag}(2,1)$.",
+          "answer": "The generalized eigenvalues are $\\lambda=\\frac12$ and $\\lambda=2$.",
+          "answerMath": {
+            "plain": "lambda = 1/2, 2",
+            "pretty": "λ = 1/2, 2",
+            "latex": "\\lambda=\\tfrac12,\\ 2"
+          },
+          "steps": [
+            {
+              "title": "Write the determinant",
+              "detail": "$\\det(A-\\lambda B)=(1-2\\lambda)(2-\\lambda)$, since both matrices are diagonal."
+            },
+            {
+              "title": "Set each factor to zero",
+              "detail": "$1-2\\lambda=0$ gives $\\lambda=\\frac12$, and $2-\\lambda=0$ gives $\\lambda=2$."
+            },
+            {
+              "title": "Check the vectors",
+              "detail": "The standard basis vectors are eigenvectors: $Ae_1=1e_1=\\frac12(2e_1)$ and $Ae_2=2e_2=2(e_2)$."
+            }
+          ],
+          "tryExpr": "generalized_eigen([[1, 0], [0, 2]], [[2, 0], [0, 1]])"
+        },
+        {
+          "problem": "Find the generalized eigenvalues of $A=\\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$ and $B=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$.",
+          "answer": "The eigenvalues are $\\lambda=1$ and $\\lambda=6$.",
+          "answerMath": {
+            "plain": "lambda = 1, 6",
+            "pretty": "λ = 1, 6",
+            "latex": "\\lambda=1,\\ 6"
+          },
+          "steps": [
+            {
+              "title": "Compute the determinant",
+              "detail": "$\\det(A-\\lambda B)=(2-\\lambda)(3-2\\lambda)-\\lambda^2=\\lambda^2-7\\lambda+6$."
+            },
+            {
+              "title": "Factor",
+              "detail": "$\\lambda^2-7\\lambda+6=(\\lambda-1)(\\lambda-6)$."
+            },
+            {
+              "title": "Check positive definiteness",
+              "detail": "$B$ has determinant $1$ and trace $3$, so $B$ is positive definite and the two generalized eigenvalues are real and positive."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Generalized eigenvalues",
+          "page": 207
+        },
+        {
+          "label": "QZ algorithm",
+          "page": 208
+        },
+        {
+          "label": "Definite eigenproblems",
+          "page": 209
+        }
+      ]
+    },
+    {
+      "id": "linalg_jordan",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Jordan canonical form",
+      "subtitle": "Defective matrices need generalized eigenvectors, and each chain produces a Jordan block.",
+      "shortAnswer": "Over $\\mathbb{C}$ every matrix is similar to a Jordan form: a direct sum of blocks with one eigenvalue on the diagonal and $1$ on the superdiagonal. Block sizes are determined by the dimensions of the spaces $\\ker(A-\\lambda I)^k$, and the largest block for each eigenvalue gives its exponent in the minimal polynomial.",
+      "shortMath": {
+        "plain": "A = P J P^-1, J = direct sum of J_k(lambda)",
+        "pretty": "A = PJP⁻¹, J = ⊕ Jₖ(λ)",
+        "latex": "A=PJP^{-1},\\qquad J=\\bigoplus_k J_k(\\lambda)"
+      },
+      "keyIdeas": [
+        "A Jordan block $J_k(\\lambda)$ has $\\lambda$ on the diagonal and $1$ on the superdiagonal, so $(J_k(\\lambda)-\\lambda I)^k=0$ but the $(k-1)$-st power is nonzero.",
+        "Generalized eigenvectors form chains $v_1,\\dots,v_k$ with $(A-\\lambda I)v_1=0$ and $(A-\\lambda I)v_j=v_{j-1}$ for $j>1$.",
+        "The number of Jordan blocks for $\\lambda$ equals the geometric multiplicity $\\dim\\ker(A-\\lambda I)$; the largest block size is the exponent of $(x-\\lambda)$ in the minimal polynomial, while the sum of the block sizes is the algebraic multiplicity.",
+        "A matrix is diagonalizable exactly when every Jordan block has size $1$, equivalently when the minimal polynomial has distinct linear factors.",
+        "Matrix functions act on a Jordan block through derivatives: for example $e^{tJ_k(\\lambda)}=e^{\\lambda t}$ times a finite Taylor polynomial in $t(J_k(\\lambda)-\\lambda I)$."
+      ],
+      "theory": [
+        "A Jordan block $J_k(\\lambda)$ is the $k\\times k$ matrix with $\\lambda$ on the diagonal and $1$ immediately above it. It represents the simplest operator that is not diagonal: $J_k(\\lambda)=\\lambda I+N$ where $N$ is nilpotent of index $k$. Its characteristic polynomial is $(x-\\lambda)^k$, its eigenspace is one-dimensional, and it cannot be diagonalized when $k>1$.",
+        "Jordan's theorem says that every complex matrix is similar to a direct sum of Jordan blocks. If the distinct eigenvalues are $\\lambda_1,\\dots,\\lambda_r$, then $A=PJP^{-1}$ with $J=\\bigoplus_{\\ell}J_{k_\\ell}(\\lambda_\\ell)$. Over a non-algebraically closed field such as $\\mathbb{R}$ the diagonal blocks can be real Jordan blocks built from complex conjugate pairs, or one works over $\\mathbb{C}$.",
+        "The sizes are computable from ranks. For a fixed eigenvalue $\\lambda$, the number of blocks of size at least $j$ is $\\dim\\ker(A-\\lambda I)^j-\\dim\\ker(A-\\lambda I)^{j-1}$. The total number of blocks is the geometric multiplicity, while the sum of their sizes is the algebraic multiplicity. The largest block size is the exponent of $(x-\\lambda)$ in the minimal polynomial.",
+        "Chains of generalized eigenvectors produce the columns of $P$. A chain of length $k$ for $\\lambda$ consists of $v_1,\\dots,v_k$ with $(A-\\lambda I)v_1=0$ and $(A-\\lambda I)v_j=v_{j-1}$ for $j=2,\\dots,k$. Then $A$ maps the chain exactly as the corresponding Jordan block does, and the chains together form a basis of $\\mathbb C^n$.",
+        "Jordan form is theoretically decisive for matrix functions and linear ODEs. For a block $J_k(\\lambda)=\\lambda I+N$, $f(J_k(\\lambda))$ has entries involving derivatives $f^{(j)}(\\lambda)/j!$ along the superdiagonals. In particular $e^{tJ_k(\\lambda)}=e^{\\lambda t}\\sum_{j=0}^{k-1}\\frac{t^j}{j!}N^j$, which produces the polynomial-times-exponential terms seen in repeated-root ODE solutions. Numerically, however, Jordan form is discontinuous in the matrix entries, so computations use Schur or Hessenberg forms instead."
+      ],
+      "pitfalls": "Jordan form is not continuous in the entries: tiny perturbations can split a large block into several small blocks, so it is unsuitable for numerical computation. A repeated eigenvalue does not automatically mean a nontrivial Jordan block, and a defective matrix can still be invertible. Over $\\mathbb R$, complex eigenvalues require real blocks or a passage to $\\mathbb C$.",
+      "examples": [
+        {
+          "problem": "Find the Jordan form and exponential of $A=\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$.",
+          "answer": "$A=J_2(2)$ and $e^{At}=e^{2t}\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "J = [[2, 1], [0, 2]], exp(tA) = e^(2t) [[1, t], [0, 1]]",
+            "pretty": "J = [[2, 1], [0, 2]], exp(tA) = e²ᵗ [[1, t], [0, 1]]",
+            "latex": "J=\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix},\\quad e^{tA}=e^{2t}\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Identify the eigenvalue",
+              "detail": "$\\det(A-\\lambda I)=(2-\\lambda)^2$, so the only eigenvalue is $\\lambda=2$."
+            },
+            {
+              "title": "Compute the eigenspace",
+              "detail": "$(A-2I)v=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}v=0$ forces $v_2=0$, so $\\dim\\ker(A-2I)=1$: there is one block of size $2$."
+            },
+            {
+              "title": "Exponentiate the nilpotent part",
+              "detail": "Write $A=2I+N$ with $N^2=0$; then $e^{tA}=e^{2t}(I+tN)$."
+            }
+          ],
+          "tryExpr": "jordan([[2, 1], [0, 2]])"
+        },
+        {
+          "problem": "Describe the Jordan form and a Jordan chain for $A=\\begin{pmatrix}3&1&0\\\\0&3&1\\\\0&0&3\\end{pmatrix}$.",
+          "answer": "$A$ is a single block $J_3(3)$; the standard basis $e_1,e_2,e_3$ is a Jordan chain.",
+          "answerMath": {
+            "plain": "J = J3(3), minimal polynomial (x - 3)^3",
+            "pretty": "J = J₃(3), minimal polynomial (x − 3)³",
+            "latex": "J=J_3(3),\\qquad m_A(x)=(x-3)^3"
+          },
+          "steps": [
+            {
+              "title": "Subtract the eigenvalue",
+              "detail": "$A-3I=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ is nilpotent with $(A-3I)^3=0$ and $(A-3I)^2\\ne0$."
+            },
+            {
+              "title": "Find the eigenvector",
+              "detail": "$(A-3I)e_1=0$, so $v_1=e_1$ spans the one-dimensional eigenspace."
+            },
+            {
+              "title": "Solve the chain equations",
+              "detail": "$(A-3I)e_2=e_1=v_1$ and $(A-3I)e_3=e_2=v_2$, so $e_1,e_2,e_3$ is one chain of length $3$."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Jordan blocks",
+          "page": 210
+        },
+        {
+          "label": "Generalized eigenvectors",
+          "page": 211
+        },
+        {
+          "label": "Matrix powers",
+          "page": 212
+        }
+      ]
+    },
+    {
+      "id": "linalg_preconditioning",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Preconditioning and condition-number geometry",
+      "subtitle": "A good preconditioner bends ill-conditioned level sets into nearly round ones.",
+      "shortAnswer": "A preconditioner $M$ replaces $Ax=b$ by an equivalent system whose matrix is closer to the identity. For symmetric positive definite systems, the preconditioned conjugate gradient method sees the eigenvalues of $M^{-1}A$, and reducing their spread from $\\kappa(A)$ toward $1$ cuts the iteration count from $O(\\sqrt{\\kappa})$ to $O(\\sqrt{\\kappa(M^{-1}A)})$.",
+      "shortMath": {
+        "plain": "M^-1 A x = M^-1 b, kappa(M^-1 A) << kappa(A)",
+        "pretty": "M⁻¹Ax = M⁻¹b, κ(M⁻¹A) ≪ κ(A)",
+        "latex": "M^{-1}Ax=M^{-1}b,\\qquad \\kappa(M^{-1}A)\\ll\\kappa(A)"
+      },
+      "keyIdeas": [
+        "Left preconditioning solves $M^{-1}Ax=M^{-1}b$; right preconditioning writes $Ay=b$ with $x=M^{-1}y$; split preconditioning uses $M=LL^T$ and solves $L^{-1}AL^{-T}y=L^{-1}b$.",
+        "The ideal preconditioner is $M=A$, which makes the preconditioned matrix the identity; practical choices trade approximation quality against cheap application.",
+        "Jacobi uses the diagonal of $A$, SSOR uses a symmetric Gauss-Seidel sweep, incomplete LU or Cholesky keeps a sparse triangular pattern, and multigrid approximates the inverse on several scales.",
+        "For conjugate gradients, $M$ must be symmetric positive definite and the relevant condition number comes from the symmetric form $M^{-1/2}AM^{-1/2}$, whose eigenvalues equal those of $M^{-1}A$.",
+        "Preconditioning also changes norm and geometry: contours of $x^TAx$ are elongated ellipses whose aspect ratio is controlled by the condition number, and a good $M$ makes them nearly circular in the $M$-inner product."
+      ],
+      "theory": [
+        "An iterative solver for $Ax=b$ converges faster when the extremal eigenvalues of $A$ are well separated from zero and from each other. Preconditioning chooses an easily invertible matrix $M$ that approximates $A$ and solves the equivalent system $M^{-1}Ax=M^{-1}b$. The solution $x$ is unchanged, but the spectrum and the geometry of the iterations can be much better.",
+        "For symmetric positive definite $A$ and preconditioner $M$, the preconditioned conjugate gradient method applies to the symmetric pair $(A,M)$ and works with the $M$-inner product. Its convergence is governed by the condition number of $M^{-1/2}AM^{-1/2}$ in the Euclidean norm. Because $M^{-1}A$ is similar to this symmetric matrix, it has the same real positive eigenvalues, and $\\sqrt{\\kappa}$ appears in the classical error bound.",
+        "Geometrically, $\\kappa_2(A)=\\lambda_{\\max}/\\lambda_{\\min}$ is the squared eccentricity of the ellipsoid $x^TAx=1$. Iterative methods spend effort resolving the thin directions. Replacing $A$ by $M^{-1}A$ shears and scales those contours; the right preconditioner turns a long thin ellipse into one whose axes are comparable, so directions converge at similar rates.",
+        "Common preconditioners are built from pieces of $A$ that are cheap to invert. Jacobi uses $M=\\operatorname{diag}(A)$. SSOR uses a symmetric sweep of the lower and upper triangular parts. Incomplete LU or Cholesky drops fill outside a sparsity pattern. Algebraic multigrid constructs coarse-grid corrections for elliptic operators. The best choice depends on memory, parallelism and how accurately the small systems can be solved.",
+        "Preconditioning affects left and right residuals differently. With left preconditioning, the algorithm monitors $\\|M^{-1}(b-Ax)\\|$ rather than the true residual $\\|b-Ax\\|$; with right preconditioning the true residual of $Ay=b$ is preserved. In flexible methods, the preconditioner may even change between iterations, but standard conjugate gradients requires a fixed symmetric positive definite $M$."
+      ],
+      "pitfalls": "A preconditioner must not change the solution, so $M$ has to be nonsingular and its application must actually be cheap. Using a nonsymmetric or indefinite $M$ breaks standard conjugate gradients. A small condition number alone does not guarantee fast convergence if the spectrum is clustered badly around zero or if only a few outlier eigenvalues remain, and preconditioning an eigenproblem by $M^{-1}$ is not the same as shift-and-invert.",
+      "examples": [
+        {
+          "problem": "For $A=\\begin{pmatrix}100&1\\\\1&1\\end{pmatrix}$, compare the condition number of $A$ with the effect of the Jacobi preconditioner $M=\\operatorname{diag}(100,1)$.",
+          "answer": "$\\kappa_2(A)\\approx101.03$; the preconditioned matrix $M^{-1}A$ has eigenvalues $1.1$ and $0.9$, a ratio of $11/9\\approx1.222$.",
+          "answerMath": {
+            "plain": "kappa_2(A) = 101.03, eigenvalues of M^-1 A: 1.1, 0.9",
+            "pretty": "κ₂(A) ≈ 101.03, eigenvalues of M⁻¹A: 1.1, 0.9",
+            "latex": "\\kappa_2(A)\\approx101.03,\\quad \\operatorname{spec}(M^{-1}A)=\\{1.1,0.9\\}"
+          },
+          "steps": [
+            {
+              "title": "Read the diagonal scaling",
+              "detail": "$M^{-1}A=\\begin{pmatrix}1&0.01\\\\1&1\\end{pmatrix}$, which has trace $2$ and determinant $1-0.01=0.99$."
+            },
+            {
+              "title": "Compute the eigenvalues",
+              "detail": "$\\lambda^2-2\\lambda+0.99=(\\lambda-1.1)(\\lambda-0.9)$, so the eigenvalues are $1.1$ and $0.9$."
+            },
+            {
+              "title": "Interpret",
+              "detail": "The diagonal preconditioner removes almost all of the scale disparity; the symmetric preconditioned condition number drops from about $101$ to $11/9\\approx1.22$."
+            }
+          ]
+        },
+        {
+          "problem": "Solve $Ax=b$ for $A=\\begin{pmatrix}4&1\\\\1&3\\end{pmatrix}$ and $b=(5,4)^T$ using the Jacobi preconditioner $M=\\operatorname{diag}(4,3)$.",
+          "answer": "The solution is $x=(1,1)^T$; the preconditioned system is $\\begin{pmatrix}1&1/4\\\\1/3&1\\end{pmatrix}x=(5/4,4/3)^T$.",
+          "answerMath": {
+            "plain": "x = [1, 1]",
+            "pretty": "x = [1, 1]",
+            "latex": "x=\\begin{pmatrix}1\\\\1\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Precondition both sides",
+              "detail": "$M^{-1}A=\\begin{pmatrix}1&1/4\\\\1/3&1\\end{pmatrix}$ and $M^{-1}b=\\begin{pmatrix}5/4\\\\4/3\\end{pmatrix}$."
+            },
+            {
+              "title": "Solve the preconditioned system",
+              "detail": "Try $x=(1,1)^T$: the first row gives $1+\\frac14=\\frac54$ and the second gives $\\frac13+1=\\frac43$."
+            },
+            {
+              "title": "Check the original residual",
+              "detail": "$A(1,1)^T=(5,4)^T=b$, so preconditioning changed the system and the algorithm's path, not the answer."
+            }
+          ],
+          "tryExpr": "sparse_preconditioned_solve([[4, 1], [1, 3]], [5, 4])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Preconditioned CG",
+          "page": 213
+        },
+        {
+          "label": "Jacobi and SSOR",
+          "page": 214
+        },
+        {
+          "label": "Incomplete factorizations",
+          "page": 215
+        }
+      ]
+    },
+    {
+      "id": "linalg_krylov",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Krylov subspaces: Arnoldi and Lanczos",
+      "subtitle": "Krylov methods build a small subspace from repeated matrix-vector products and solve the eigenproblem there.",
+      "shortAnswer": "For a matrix $A$ and start vector $v$, the Krylov subspace $\\mathcal K_m(A,v)=\\operatorname{span}\\{v,Av,\\dots,A^{m-1}v\\}$ captures the directions generated by the matrix without ever forming powers explicitly. Arnoldi builds an orthonormal basis for a general matrix and produces an upper Hessenberg projection; for Hermitian or symmetric matrices it collapses to the short three-term Lanczos recurrence and a tridiagonal projection.",
+      "shortMath": {
+        "plain": "K_m(A, v) = span{v, Av, ..., A^(m-1) v}",
+        "pretty": "𝒦ₘ(A, v) = span{v, Av, …, Aᵐ⁻¹v}",
+        "latex": "\\mathcal K_m(A,v)=\\operatorname{span}\\{v,Av,\\dots,A^{m-1}v\\}"
+      },
+      "keyIdeas": [
+        "Krylov subspaces use only matrix-vector products, so they are practical for large sparse matrices where $A$ cannot be factorised.",
+        "Arnoldi computes orthonormal $v_1,\\dots,v_m$ with $AV_m=V_mH_m+h_{m+1,m}v_{m+1}e_m^T$, where $H_m=V_m^HAV_m$ is upper Hessenberg.",
+        "Lanczos is Arnoldi for Hermitian or symmetric matrices: $H_m=T_m$ is tridiagonal and needs only three-term recurrences.",
+        "Ritz pairs $(\\theta_i,y_i)$ from $T_m y_i=\\theta_i y_i$ give approximations $(\\theta_i,V_m y_i)$ to extreme eigenpairs of $A$.",
+        "Krylov methods also solve linear systems and approximate functions of $A$: GMRES minimises the residual over $b+\\mathcal K_m(A,Ab)$, and conjugate gradients does the same in the $A$-norm for symmetric positive definite $A$."
+      ],
+      "theory": [
+        "Starting from a nonzero vector $v$, repeatedly applying $A$ generates the Krylov sequence $v,Av,A^2v,\\dots$. The span of the first $m$ vectors is the Krylov subspace $\\mathcal K_m(A,v)$. It grows until it reaches an invariant subspace of $A$; its dimension is the degree of the minimal polynomial of $A$ relative to $v$. A Krylov solver never stores the powers separately, only the subspace basis and a few vectors.",
+        "The Arnoldi process orthonormalises each new vector $Av_j$ against all previous basis vectors. It produces an orthonormal matrix $V_m=[v_1,\\dots,v_m]$ and an $(m+1)\\times m$ upper Hessenberg matrix $\\tilde H_m$ satisfying $AV_m=V_mH_m+h_{m+1,m}v_{m+1}e_m^T$. The projected matrix $H_m=V_m^HAV_m$ is the compression of $A$ to the Krylov subspace. If $h_{m+1,m}=0$, the subspace is invariant and the process terminates exactly.",
+        "For Hermitian or symmetric $A$, the Hessenberg matrix is tridiagonal and the orthonormalisation simplifies to a three-term recurrence, the Lanczos algorithm. It stores only the previous two basis vectors and diagonal/off-diagonal entries of $T_m$. The price is that in floating point the global orthogonality is lost after several steps unless the vectors are explicitly reorthogonalised, which can produce duplicate or ghost Ritz values.",
+        "Ritz pairs are the Galerkin approximations from the subspace. Solve the small eigenproblem $H_my=\\theta y$; then $\\theta$ is a Ritz value and $x=V_my$ is the corresponding Ritz vector. Extremal eigenvalues typically converge first, and the residual norm is $h_{m+1,m}|e_m^Ty|$ for Arnoldi. This is the basis of ARPACK-style eigenvalue solvers, often combined with shift-and-invert to target interior eigenvalues.",
+        "The same subspaces drive linear solvers and model reduction. GMRES chooses the combination of Krylov vectors that minimises $\\|b-Ax\\|_2$, using the Arnoldi relation to reduce the least-squares problem to size $m$. For symmetric positive definite systems, conjugate gradients is the Lanczos-based minimiser in the $A$-norm. Krylov projections also yield reduced-order models via Lanczos tridiagonalisation and rational Krylov methods."
+      ],
+      "pitfalls": "Krylov methods are not matrix-free magic: they need a good start vector, an effective preconditioner or shift, and enough memory to store the basis when the iteration count is large. In non-normal problems, Ritz values can be misleading until residuals are small. Standard Lanczos loses orthogonality in finite precision, so ghost eigenvalues may appear unless reorthogonalisation is used.",
+      "examples": [
+        {
+          "problem": "Run two steps of Arnoldi on $A=\\begin{pmatrix}4&1\\\\1&3\\end{pmatrix}$ from $v_1=(1,0)^T$.",
+          "answer": "The basis is $v_1=(1,0)^T$, $v_2=(0,1)^T$ and $H_2=A$; its Ritz values are $4.618034$ and $2.381966$.",
+          "answerMath": {
+            "plain": "H = [[4, 1], [1, 3]], Ritz values 4.618034, 2.381966",
+            "pretty": "H = [[4, 1], [1, 3]], Ritz values 4.618034, 2.381966",
+            "latex": "H_2=\\begin{pmatrix}4&1\\\\1&3\\end{pmatrix},\\quad \\theta\\approx4.618034,\\ 2.381966"
+          },
+          "steps": [
+            {
+              "title": "First Arnoldi step",
+              "detail": "$Av_1=(4,1)^T$, so $h_{11}=v_1^TAv_1=4$ and the orthogonal remainder is $(0,1)^T$ with norm $h_{21}=1$. Thus $v_2=(0,1)^T$."
+            },
+            {
+              "title": "Second Arnoldi step",
+              "detail": "$Av_2=(1,3)^T$ gives $h_{12}=v_1^TAv_2=1$ and $h_{22}=v_2^TAv_2=3$, with zero remainder because the subspace is already all of $\\mathbb R^2$."
+            },
+            {
+              "title": "Solve the projected problem",
+              "detail": "$H_2=A$ in this basis, so its eigenvalues are the exact eigenvalues $\\theta=\\frac{7\\pm\\sqrt5}{2}$."
+            }
+          ],
+          "tryExpr": "arnoldi([[4, 1], [1, 3]])"
+        },
+        {
+          "problem": "Describe the Krylov spaces $\\mathcal K_m(A,v)$ for $A=\\operatorname{diag}(1,2,3)$ and $v=(1,1,1)^T$.",
+          "answer": "$\\dim\\mathcal K_1=1$, $\\dim\\mathcal K_2=2$, and $\\mathcal K_3=\\mathbb R^3$; the Krylov sequence terminates at dimension $3$.",
+          "answerMath": {
+            "plain": "dim K_1 = 1, dim K_2 = 2, K_3 = R^3",
+            "pretty": "dim 𝒦₁ = 1, dim 𝒦₂ = 2, 𝒦₃ = ℝ³",
+            "latex": "\\dim\\mathcal K_1=1,\\quad \\dim\\mathcal K_2=2,\\quad \\mathcal K_3=\\mathbb R^3"
+          },
+          "steps": [
+            {
+              "title": "Compute the first vectors",
+              "detail": "$v=(1,1,1)^T$ and $Av=(1,2,3)^T$ are not multiples, so $\\mathcal K_2$ has dimension $2$."
+            },
+            {
+              "title": "Add the second power",
+              "detail": "$A^2v=(1,4,9)^T$. The matrix with columns $v,Av,A^2v$ is $\\begin{pmatrix}1&1&1\\\\1&2&4\\\\1&3&9\\end{pmatrix}$, a Vandermonde matrix with determinant $2\\ne0$."
+            },
+            {
+              "title": "Conclude",
+              "detail": "Therefore the three vectors span $\\mathbb R^3$ and the Krylov sequence terminates at $m=3$, matching the three distinct eigenvalues."
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Arnoldi iteration",
+          "page": 216
+        },
+        {
+          "label": "Lanczos algorithm",
+          "page": 217
+        },
+        {
+          "label": "GMRES and CG",
+          "page": 218
+        }
+      ]
+    },
+    {
+      "id": "linalg_low_rank",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Low-rank approximation and randomized SVD",
+      "subtitle": "Keep the largest singular directions; randomized sketches find them without a full decomposition.",
+      "shortAnswer": "The SVD gives the best rank-$k$ approximation in both spectral and Frobenius norm by truncating the singular value expansion. For very large matrices, randomized range finders multiply by a small random matrix, orthonormalise the result, and perform an SVD only on the projected matrix, with oversampling and a few power iterations controlling accuracy.",
+      "shortMath": {
+        "plain": "A_k = U_k Sigma_k V_k^H, ||A - A_k||_2 = sigma_(k+1)",
+        "pretty": "Aₖ = UₖΣₖVₖᴴ, ‖A − Aₖ‖₂ = σₖ₊₁",
+        "latex": "A_k=\\sum_{i=1}^k\\sigma_i u_i v_i^H,\\qquad \\|A-A_k\\|_2=\\sigma_{k+1}"
+      },
+      "keyIdeas": [
+        "Truncating the SVD after $k$ terms gives $A_k=\\sum_{i=1}^k\\sigma_i u_i v_i^H$, the best rank-$k$ approximation in both spectral and Frobenius norm.",
+        "Eckart–Young: $\\|A-A_k\\|_2=\\sigma_{k+1}$ and $\\|A-A_k\\|_F=(\\sum_{i>k}\\sigma_i^2)^{1/2}$.",
+        "A randomized range finder forms $Y=A\\Omega$ for a random sketch $\\Omega$ with $k+p$ columns; with power iterations use $Y=(AA^H)^qA\\Omega$.",
+        "Orthonormalise $Y=QR$, project $B=Q^HA$, compute the small SVD $B=\\hat U\\Sigma V^H$, and approximate $A\\approx Q\\hat U\\Sigma V^H$.",
+        "Oversampling $p$ and $q$ power iterations improve the range when singular values decay slowly, at the cost of extra matrix-vector products."
+      ],
+      "theory": [
+        "The singular value decomposition $A=U\\Sigma V^H$ orders the singular values $\\sigma_1\\ge\\sigma_2\\ge\\dots\\ge0$ and pairs each with a left singular vector $u_i$ and right singular vector $v_i$. Keeping the first $k$ terms gives $A_k=\\sum_{i=1}^k\\sigma_i u_i v_i^H$ of rank at most $k$. Its column space is the span of the leading left singular vectors and its row space is the span of the leading right singular vectors.",
+        "The Eckart–Young–Mirsky theorem says that no rank-$k$ matrix can beat $A_k$ in unitarily invariant norms. In particular the spectral error is exactly $\\sigma_{k+1}$ and the Frobenius error is the square root of the sum of squared discarded singular values. This explains why a rapid decay of the singular value spectrum makes low-rank representation effective for compression, data analysis and model reduction.",
+        "Randomized SVD avoids computing the full decomposition when $A$ is large. Draw a random matrix $\\Omega$ of size $n\\times(k+p)$ with independent Gaussian entries, form $Y=A\\Omega$, and compute a thin QR factorisation $Y=QR$. With high probability the columns of $Q$ capture the dominant range of $A$. Form the small matrix $B=Q^HA$ of size $(k+p)\\times n$, compute its SVD $B=\\hat U\\Sigma V^H$, and return $Q\\hat U\\Sigma V^H$ truncated to rank $k$.",
+        "Oversampling $p$ is important because a sketch with exactly $k$ columns can miss directions when the singular values are close. A few power iterations replace $Y=A\\Omega$ by $Y=(AA^H)^qA\\Omega$, which damps the tail of the spectrum and improves the approximation for slowly decaying singular values. The classical Frobenius bound for a Gaussian sketch with oversampling $p\\ge2$ has the form $\\mathbb E\\|A-QQ^HA\\|_F\\le\\sqrt{1+k/(p-1)}(\\sum_{j>k}\\sigma_j^2)^{1/2}$.",
+        "The cost is roughly $O(mnk)$ or $O(mn(k+p))$ for dense matrices plus the small SVD, compared with $O(mn\\min(m,n))$ for a full SVD. Randomized methods also include randomized range finders for streaming matrices, CUR and interpolative decompositions that select actual rows and columns, and Nyström approximations for symmetric positive semidefinite kernels. They are most effective when the numerical rank is small and a fast matrix-vector product or data access pattern is available."
+      ],
+      "pitfalls": "Randomized SVD is approximate, not magic: if the singular values do not decay and oversampling is small, the error can be large. Power iterations amplify noise in the tail along with the signal, so they should be used with a sensible $q$ and a stable matrix-vector product. Never form $A^HA$ to get small singular values if accuracy matters, and remember that orthonormalising $Y$ is essential because $A\\Omega$ is often very ill-conditioned.",
+      "examples": [
+        {
+          "problem": "Find the best rank-$1$ approximation of $A=\\operatorname{diag}(3,2)$ and its error.",
+          "answer": "$A_1=\\operatorname{diag}(3,0)$; the spectral and Frobenius errors are both $2$.",
+          "answerMath": {
+            "plain": "A_1 = diag(3, 0), error = 2",
+            "pretty": "A₁ = diag(3, 0), error = 2",
+            "latex": "A_1=\\operatorname{diag}(3,0),\\qquad \\|A-A_1\\|_2=\\|A-A_1\\|_F=2"
+          },
+          "steps": [
+            {
+              "title": "Read the singular values",
+              "detail": "$A$ is diagonal positive, so $\\sigma_1=3$, $\\sigma_2=2$ and the singular vectors are the coordinate axes."
+            },
+            {
+              "title": "Truncate",
+              "detail": "$A_1=\\sigma_1u_1v_1^H=\\operatorname{diag}(3,0)$."
+            },
+            {
+              "title": "Compute the error",
+              "detail": "$A-A_1=\\operatorname{diag}(0,2)$; its spectral norm and Frobenius norm are both $\\sigma_2=2$."
+            }
+          ]
+        },
+        {
+          "problem": "For $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ and sketch $\\Omega=(1,1)^T$, find the randomized rank-$1$ approximation.",
+          "answer": "$A\\Omega=(3,6)^T$ spans the range, so $Q=(1,2)^T/\\sqrt5$, the projected singular value is $5$, and the reconstruction is exactly $A$.",
+          "answerMath": {
+            "plain": "Q = [1, 2]/sqrt(5), sigma = 5",
+            "pretty": "Q = [1, 2]/√5, σ = 5",
+            "latex": "Q=\\frac1{\\sqrt5}\\begin{pmatrix}1\\\\2\\end{pmatrix},\\qquad \\Sigma_1=5"
+          },
+          "steps": [
+            {
+              "title": "Sketch the range",
+              "detail": "$Y=A\\Omega=\\begin{pmatrix}3\\\\6\\end{pmatrix}=3\\begin{pmatrix}1\\\\2\\end{pmatrix}$."
+            },
+            {
+              "title": "Orthonormalise",
+              "detail": "$\\|(1,2)\\|=\\sqrt5$, so $Q=(1,2)^T/\\sqrt5$."
+            },
+            {
+              "title": "Project and reconstruct",
+              "detail": "$Q^TAQ=5$ and $A=Q(5)Q^T$, since $A=\\begin{pmatrix}1\\\\2\\end{pmatrix}\\begin{pmatrix}1&2\\end{pmatrix}$ has rank $1$ and singular value $5$."
+            }
+          ],
+          "tryExpr": "randomized_svd([[1, 2], [2, 4]], 1, 2, 1)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Low-rank approximation",
+          "page": 219
+        },
+        {
+          "label": "Randomized SVD",
+          "page": 220
+        },
+        {
+          "label": "Sketching",
+          "page": 221
+        }
+      ]
+    },
+    {
+      "id": "linalg_regularization",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Ill-posed problems and the L-curve",
+      "subtitle": "Small singular values explain large solution norms, and a filter parameter restores stability.",
+      "shortAnswer": "An ill-conditioned least-squares problem amplifies noise through small singular values. Tikhonov regularization adds $\\lambda^2\\|x\\|^2$ to the residual objective, which multiplies the $i$-th singular component by the filter factor $\\sigma_i^2/(\\sigma_i^2+\\lambda^2)$. Truncated SVD is a hard filter, and the L-curve plots residual norm against solution norm to locate a reasonable compromise.",
+      "shortMath": {
+        "plain": "min ||Ax-b||^2 + lambda^2 ||x||^2, filter sigma^2/(sigma^2 + lambda^2)",
+        "pretty": "min ‖Ax − b‖² + λ²‖x‖², filter σ²/(σ² + λ²)",
+        "latex": "\\min_x\\|Ax-b\\|^2+\\lambda^2\\|x\\|^2,\\qquad f_i=\\frac{\\sigma_i^2}{\\sigma_i^2+\\lambda^2}"
+      },
+      "keyIdeas": [
+        "The pseudoinverse solution $x^\\dagger=\\sum_i(\\sigma_i^{-1}u_i^Hb)v_i$ divides by small singular values, so tiny measurement errors in directions with small $\\sigma_i$ become huge errors in $x$.",
+        "Tikhonov regularization minimises $\\|Ax-b\\|^2+\\lambda^2\\|x\\|^2$ and gives $x_\\lambda=\\sum_i\\frac{\\sigma_i}{\\sigma_i^2+\\lambda^2}(u_i^Hb)v_i$, damping each SVD component by $\\sigma_i^2/(\\sigma_i^2+\\lambda^2)$.",
+        "Truncated SVD (TSVD) replaces the filter factor by $1$ for singular values above a threshold and $0$ below it.",
+        "The augmented least-squares system $\\min_x\\|\\begin{pmatrix}A\\\\ \\lambda I\\end{pmatrix}x-\\begin{pmatrix}b\\\\0\\end{pmatrix}\\|_2$ avoids forming the normal equations $A^HA+\\lambda^2I$, which square the condition number.",
+        "The L-curve plots $(\\log\\|Ax_\\lambda-b\\|,\\log\\|x_\\lambda\\|)$ over $\\lambda$; its corner balances residual reduction against solution norm, while the discrepancy principle chooses $\\lambda$ so the residual matches a known noise level."
+      ],
+      "theory": [
+        "A linear least-squares problem $\\min_x\\|Ax-b\\|_2$ is ill-posed in practice when the singular values of $A$ decay rapidly toward zero. The minimum-norm solution uses $x^\\dagger=\\sum_i\\sigma_i^{-1}(u_i^Hb)v_i$. If $b$ contains noise, a small noise component in a direction with tiny $\\sigma_i$ is divided by $\\sigma_i$ and produces an enormous contribution to $x$. The exact residual can look small while the solution is meaningless, especially for discretizations of integral equations and inverse problems.",
+        "Tikhonov regularization adds a penalty on the norm of $x$: minimise $\\|Ax-b\\|_2^2+\\lambda^2\\|x\\|_2^2$. The normal equations $(A^HA+\\lambda^2I)x=A^Hb$ give $x_\\lambda=\\sum_i\\frac{\\sigma_i}{\\sigma_i^2+\\lambda^2}(u_i^Hb)v_i$. Equivalently each singular component of the pseudoinverse is multiplied by the filter factor $f_i=\\sigma_i^2/(\\sigma_i^2+\\lambda^2)$. For large $\\sigma_i$ the factor is close to $1$, while for small $\\sigma_i$ it is close to $0$; $\\lambda\\to\\infty$ gives $x\\to0$ and $\\lambda=0$ recovers the unstable pseudoinverse.",
+        "Truncated SVD is the hard-threshold alternative: keep only singular values $\\sigma_i>\\tau$ and set the rest to zero, so $x_{\\mathrm{TSVD}}=\\sum_{\\sigma_i>\\tau}\\sigma_i^{-1}(u_i^Hb)v_i$. It is simple when the SVD is already available, but the filter is discontinuous in the threshold. More general regularization uses a penalty $\\|Lx\\|^2$ with a smoothing or derivative matrix $L$, leading to $(A^HA+\\lambda^2L^TL)x=A^Hb$, and iterative methods such as LSQR or CGLS with early stopping can play a similar role for large sparse problems.",
+        "Choosing $\\lambda$ controls the tradeoff between fitting the data and controlling the solution norm. When the noise level is known, the discrepancy principle selects $\\lambda$ so that $\\|Ax_\\lambda-b\\|$ is comparable to the noise. The L-curve is a heuristic plot of $\\log\\|x_\\lambda\\|$ against $\\log\\|Ax_\\lambda-b\\|$: as $\\lambda$ decreases, the solution norm grows rapidly while the residual eventually stops improving, and the corner of the curve marks a balanced choice. The plot is not a proof of optimality, but it is a useful diagnostic when little noise information is available.",
+        "Numerically, it is important to solve the augmented least-squares problem with QR or SVD rather than forming $A^HA+\\lambda^2I$, because squaring the condition number worsens accuracy. Scaling rows and columns to comparable units is also essential: otherwise the penalty treats variables with different physical units unequally. For large problems, matrix-free Tikhonov methods apply conjugate gradients to the normal equations and need only matrix-vector products."
+      ],
+      "pitfalls": "Setting $\\lambda=0$ is not regularization; it simply reproduces the unstable least-squares solution. Choosing $\\lambda$ too large makes the residual huge and the solution nearly zero, while choosing it too small lets noise dominate $x$. The smallest residual is not the best solution when data are noisy, and the L-curve corner is a heuristic rather than a guarantee.",
+      "examples": [
+        {
+          "problem": "Regularize $A=\\begin{pmatrix}1&0\\\\0&0.01\\\\0&0\\end{pmatrix}$, $b=(1,1,0)^T$ with Tikhonov parameter $\\lambda=0.1$.",
+          "answer": "$x\\approx(0.990099,0.990099)^T$; the solution norm is about $1.4002$ and the residual norm about $0.9901$.",
+          "answerMath": {
+            "plain": "x = [0.990099, 0.990099], ||x|| = 1.4002, ||Ax-b|| = 0.9901",
+            "pretty": "x = [0.990099, 0.990099], ‖x‖ ≈ 1.4002, ‖Ax − b‖ ≈ 0.9901",
+            "latex": "x_\\lambda\\approx\\begin{pmatrix}0.990099\\\\0.990099\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Read the singular values",
+              "detail": "The columns are already orthogonal with singular values $\\sigma_1=1$ and $\\sigma_2=0.01$, and $u_1^Tb=1$, $u_2^Tb=1$."
+            },
+            {
+              "title": "Apply the filter factors",
+              "detail": "$f_1=\\frac{1}{1+0.01}\\approx0.990099$ and $f_2=\\frac{10^{-4}}{10^{-4}+0.01}\\approx0.009901$; multiplying the pseudoinverse components $(1,100)$ gives $(0.990099,0.990099)$."
+            },
+            {
+              "title": "Evaluate residual and norm",
+              "detail": "$\\|x_\\lambda\\|_2\\approx1.4002$ and $\\|Ax_\\lambda-b\\|_2\\approx0.9901$: the huge unregularized norm $100.005$ has been cut drastically at the cost of a larger residual."
+            }
+          ],
+          "tryExpr": "tikhonov([[1, 0], [0, 0.01], [0, 0]], [1, 1, 0], 0.1)"
+        },
+        {
+          "problem": "For the same $A$ and $b$, apply TSVD with threshold $0.05$ and compare the L-curve behavior.",
+          "answer": "TSVD keeps $\\sigma_1=1$ and drops $\\sigma_2=0.01$, giving $x=(1,0)^T$ with residual norm $1$. The points $(\\|Ax_\\lambda-b\\|,\\|x_\\lambda\\|)$ for $\\lambda=0,0.1,1$ are approximately $(0,100.005)$, $(0.9901,1.4002)$ and $(1.1179,0.5001)$.",
+          "answerMath": {
+            "plain": "x_TSVD = [1, 0], residual = 1; L-curve points (0, 100.005), (0.9901, 1.4002), (1.1179, 0.5001)",
+            "pretty": "x_TSVD = [1, 0], residual = 1; L-points (0, 100.005), (0.9901, 1.4002), (1.1179, 0.5001)",
+            "latex": "x_{\\mathrm{TSVD}}=\\begin{pmatrix}1\\\\0\\end{pmatrix},\\qquad (\\|r\\|,\\|x\\|)\\approx(0,100.005),\\ (0.9901,1.4002),\\ (1.1179,0.5001)"
+          },
+          "steps": [
+            {
+              "title": "Apply the hard threshold",
+              "detail": "$\\sigma_1=1>0.05$ is retained and $\\sigma_2=0.01<0.05$ is discarded, so $x_{\\mathrm{TSVD}}=(1,0)^T$."
+            },
+            {
+              "title": "Check the tradeoff",
+              "detail": "$Ax_{\\mathrm{TSVD}}=(1,0,0)^T$ misses the second unit component of $b$, so the residual norm is $1$; the solution norm is only $1$."
+            },
+            {
+              "title": "Read the L-curve",
+              "detail": "As $\\lambda$ increases from $0$ to $1$, the solution norm falls from about $100$ to $0.5$ while the residual stays between $0$ and $1.12$; the corner near $\\lambda=0.1$ marks the balance."
+            }
+          ],
+          "tryExpr": "tsvd([[1, 0], [0, 0.01], [0, 0]], [1, 1, 0], 0.05)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Tikhonov regularization",
+          "page": 222
+        },
+        {
+          "label": "Truncated SVD",
+          "page": 223
+        },
+        {
+          "label": "L-curve",
+          "page": 224
+        }
+      ]
+    },
+    {
+      "id": "linalg_matrix_equations",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Matrix equations: Sylvester and Riccati",
+      "subtitle": "Schur triangularization solves linear matrix equations, and a Hamiltonian invariant subspace solves the quadratic control equation.",
+      "shortAnswer": "The Sylvester equation $AX+XB=C$ is a linear system for the entries of $X$; after Schur reductions of $A$ and $B$ it becomes triangular and solves in $O(n^3)$. The algebraic Riccati equation $A^HX+XA-XBR^{-1}B^HX+Q=0$ is quadratic in $X$; its stabilizing solution is computed from the stable invariant subspace of a $2n\\times2n$ Hamiltonian matrix and gives the optimal LQR feedback.",
+      "shortMath": {
+        "plain": "A X + X B = C, A^H X + X A - X B R^-1 B^H X + Q = 0",
+        "pretty": "AX + XB = C, AᴴX + XA − XBR⁻¹BᴴX + Q = 0",
+        "latex": "AX+XB=C,\\qquad A^HX+XA-XBR^{-1}B^HX+Q=0"
+      },
+      "keyIdeas": [
+        "The Sylvester equation here uses the plus sign, $AX+XB=C$; the minus-sign form $AX-XB=C$ works the same way after replacing $B$ by $-B$.",
+        "Vectorising gives $(I\\otimes A+B^T\\otimes I)\\operatorname{vec}(X)=\\operatorname{vec}(C)$, so the equation has a unique solution exactly when $\\lambda_i(A)+\\mu_j(B)\\ne0$ for all eigenvalue pairs.",
+        "Bartels–Stewart reduces $A$ and $B$ to Schur form, solves the resulting triangular system by back substitution, and transforms back, avoiding the dense $n^2\\times n^2$ Kronecker system.",
+        "The continuous algebraic Riccati equation $A^HX+XA-XBR^{-1}B^HX+Q=0$ has several solutions in general; the stabilizing one makes $A-BR^{-1}B^HX$ Hurwitz and is the one relevant to optimal control.",
+        "The Hamiltonian matrix $H=\\begin{pmatrix}A&-BR^{-1}B^H\\\\-Q&-A^H\\end{pmatrix}$ supplies the stabilizing solution: take the stable invariant subspace $\\begin{pmatrix}Z_{11}\\\\Z_{21}\\end{pmatrix}$ and set $X=Z_{21}Z_{11}^{-1}$."
+      ],
+      "theory": [
+        "The Sylvester equation is a linear equation in an unknown matrix $X$, written here as $AX+XB=C$ with square matrices of compatible sizes. Applying the identity $\\operatorname{vec}(AX+XB)=(I\\otimes A+B^T\\otimes I)\\operatorname{vec}(X)$ turns it into an ordinary linear system of size $n^2$. That proves a unique solution exists exactly when $\\lambda_i(A)+\\mu_j(B)\\ne0$ for every eigenvalue $\\lambda_i$ of $A$ and $\\mu_j$ of $B$; intersecting spectra make the equation singular or non-unique.",
+        "The Bartels–Stewart algorithm makes the linear solve practical without ever forming the Kronecker matrix. Compute complex Schur decompositions $A=Q_AT_AQ_A^H$ and $B=Q_BT_BQ_B^H$, set $C'=Q_A^HCQ_B$, and solve $T_AY+YT_B=C'$ for upper triangular $T_A,T_B$. The entries of $Y$ are obtained by back substitution because $T_A$ and $T_B$ are triangular, after which $X=Q_AYQ_B^H$. The cost is $O(n^3)$, the same order as one matrix multiplication, and the method is backward stable.",
+        "The continuous algebraic Riccati equation (CARE) $A^HX+XA-XBR^{-1}B^HX+Q=0$ arises in the linear-quadratic regulator problem, where one minimises $\\int_0^\\infty(x^HQx+u^HRu)\\,dt$ subject to $\\dot x=Ax+Bu$. The optimal feedback is $u=-R^{-1}B^HXx$ and the optimal cost from $x_0$ is $x_0^HXx_0$. Here $Q=Q^H\\succeq0$ and $R=R^H\\succ0$, and one usually seeks the unique stabilizing solution for which the closed-loop matrix $A-BR^{-1}B^HX$ has eigenvalues in the open left half-plane.",
+        "The Hamiltonian matrix $H=\\begin{pmatrix}A&-BR^{-1}B^H\\\\-Q&-A^H\\end{pmatrix}$ encodes the Riccati equation. Its eigenvalues are symmetric about the imaginary axis. When the pair $(A,B)$ is stabilizable and $(Q^{1/2},A)$ is detectable, $H$ has exactly $n$ eigenvalues in the open left half-plane. If the columns of $\\begin{pmatrix}Z_{11}\\\\Z_{21}\\end{pmatrix}$ span that stable invariant subspace and $Z_{11}$ is invertible, then $X=Z_{21}Z_{11}^{-1}$ is the stabilizing solution. A Schur decomposition of $H$, reordered with the stable eigenvalues first, computes $X$ stably.",
+        "Newton–Kleinman iteration is another route: linearise the Riccati equation around the current stabilizing $X_k$, solve a Lyapunov equation for the correction, and repeat; convergence is quadratic near the solution. Discrete-time Riccati equations replace the continuous equation with $X=A^HXA-A^HXB(R+B^HXB)^{-1}B^HXA+Q$ and use a symplectic instead of a Hamiltonian matrix. Both continuous and discrete equations are central to LQR, LQG, Kalman filtering and model predictive control."
+      ],
+      "pitfalls": "The Sylvester equation is singular when the spectra of $A$ and $-B$ intersect; checking only the diagonal entries or assuming a solution is unique can fail. For Riccati equations there may be several solutions, including non-stabilizing ones, so the choice of the stable Hamiltonian invariant subspace is essential. Do not form Kronecker products for large dense matrices, and verify that $R$ is Hermitian positive definite and that the computed residual is small.",
+      "examples": [
+        {
+          "problem": "Solve the Sylvester equation $AX+XB=I$ for $A=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}$ and $B=\\begin{pmatrix}-2&1\\\\0&-4\\end{pmatrix}$.",
+          "answer": "$X=\\begin{pmatrix}-1&-1\\\\0&-1\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "X = [[-1, -1], [0, -1]]",
+            "pretty": "X = [[−1, −1], [0, −1]]",
+            "latex": "X=\\begin{pmatrix}-1&-1\\\\0&-1\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Check the spectral condition",
+              "detail": "The eigenvalues of $A$ are $1,3$ and those of $B$ are $-2,-4$; no sum $\\lambda_i+\\mu_j$ is zero, so the solution is unique."
+            },
+            {
+              "title": "Use the triangular structure",
+              "detail": "Both matrices are upper triangular, so $X$ can be solved by back substitution from the $(2,2)$ entry upward."
+            },
+            {
+              "title": "Verify the residual",
+              "detail": "$AX+XB=I$; a direct multiplication gives $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$."
+            }
+          ],
+          "tryExpr": "sylvester([[1, 2], [0, 3]], [[-2, 1], [0, -4]], [[1, 0], [0, 1]])"
+        },
+        {
+          "problem": "Solve the stabilizing Riccati equation for $A=\\operatorname{diag}(-1,-2)$, $B=I$, $Q=I$, $R=I$.",
+          "answer": "$X=\\operatorname{diag}(-1+\\sqrt2,-2+\\sqrt5)\\approx\\operatorname{diag}(0.41421356,0.23606798)$, and the closed-loop eigenvalues are $-\\sqrt2$ and $-\\sqrt5$.",
+          "answerMath": {
+            "plain": "X = diag(0.41421356, 0.23606798), closed-loop eigenvalues -sqrt(2), -sqrt(5)",
+            "pretty": "X = diag(0.41421356, 0.23606798), closed-loop eigenvalues −√2, −√5",
+            "latex": "X=\\operatorname{diag}(-1+\\sqrt2,-2+\\sqrt5),\\qquad \\operatorname{eig}(A-BR^{-1}B^HX)=\\{-\\sqrt2,-\\sqrt5\\}"
+          },
+          "steps": [
+            {
+              "title": "Decouple the equation",
+              "detail": "All matrices are diagonal, so the $(1,1)$ and $(2,2)$ equations are $-2x_1-x_1^2+1=0$ and $-4x_2-x_2^2+1=0$."
+            },
+            {
+              "title": "Take the positive roots",
+              "detail": "$x_1=-1+\\sqrt2\\approx0.41421356$ and $x_2=-2+\\sqrt5\\approx0.23606798$; the negative roots give unstable closed-loop eigenvalues."
+            },
+            {
+              "title": "Check stability",
+              "detail": "$A-X=\\operatorname{diag}(-\\sqrt2,-\\sqrt5)$ has both eigenvalues in the left half-plane, confirming the stabilizing solution."
+            }
+          ],
+          "tryExpr": "riccati([[-1, 0], [0, -2]], [[1, 0], [0, 1]], [[1, 0], [0, 1]], [[1, 0], [0, 1]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Sylvester equation",
+          "page": 225
+        },
+        {
+          "label": "Riccati equation",
+          "page": 226
+        },
+        {
+          "label": "Hamiltonian invariant subspace",
+          "page": 227
+        }
+      ]
+    },
+    {
+      "id": "linalg_matrix_functions",
+      "section": "linearAlgebra",
+      "group": "laAdvanced",
+      "title": "Principal matrix square root and logarithm",
+      "subtitle": "Define functions on the spectrum of a matrix, not entry by entry.",
+      "shortAnswer": "For a matrix $A$, $f(A)$ is defined through a power series or the Jordan/Schur form, so eigenvectors and derivatives at repeated eigenvalues both matter. The principal square root solves $S^2=A$ with spectrum in the right half-plane when $A$ avoids the negative real axis, and the principal logarithm solves $e^L=A$ when $A$ has no eigenvalues on the nonpositive real axis. Stable evaluation uses Schur–Parlett methods rather than diagonalisation.",
+      "shortMath": {
+        "plain": "S^2 = A, e^L = A, f(A) = Q f(T) Q^H",
+        "pretty": "S² = A, eᴸ = A, f(A) = Q f(T) Qᴴ",
+        "latex": "S^2=A,\\qquad e^L=A,\\qquad f(A)=Qf(T)Q^H"
+      },
+      "keyIdeas": [
+        "$f(A)$ is a primary matrix function defined by the same power series as the scalar function whenever the series converges, or by the Cauchy integral and Hermite interpolation on the spectrum.",
+        "For $A=QTQ^H$ in Schur form, $f(A)=Qf(T)Q^H$; diagonal entries of $f(T)$ are $f(T_{ii})$, and off-diagonal entries are computed blockwise by Parlett recurrence or Sylvester solves.",
+        "The principal square root is the solution of $S^2=A$ whose eigenvalues lie in the open right half-plane (with the positive semidefinite root obtained by continuity for PSD matrices).",
+        "The principal logarithm is the unique $L$ with $e^L=A$ and imaginary parts of eigenvalues in $(-\\pi,\\pi)$; it exists exactly when $A$ has no eigenvalues on the nonpositive real axis.",
+        "A matrix function is not an entrywise operation, and for defective matrices derivatives at repeated eigenvalues enter through the Jordan blocks."
+      ],
+      "theory": [
+        "A matrix function extends a scalar function $f$ from the spectrum of $A$ to the matrix itself. If $f(z)=\\sum_{k=0}^\\infty c_kz^k$ has radius of convergence larger than the spectral radius of $A$, then $f(A)=\\sum_{k=0}^\\infty c_kA^k$. Equivalently, if $A$ has Jordan form $A=PJP^{-1}$, then $f(A)=Pf(J)P^{-1}$ where each Jordan block uses the derivatives of $f$ at the eigenvalue. This is called the primary matrix function; nonprimary functions can assign different values to repeated eigenvalues and are not determined by $f$ alone.",
+        "The Schur form is the numerical route. Factor $A=QTQ^H$ with $T$ upper triangular. Then $f(A)=Qf(T)Q^H$, and the diagonal entries of $f(T)$ are simply $f(T_{ii})$. The off-diagonal entries satisfy a block triangular recurrence derived from $Tf(T)=f(T)T$: for blocks $T_{ij}$ and $f(T)_{ij}$, one solves a Sylvester equation $T_{ii}F_{ij}-F_{ij}T_{jj}=R_{ij}$. Parlett's recurrence is efficient when eigenvalues in different blocks are well separated; clustering requires reordering and higher-precision or direct Taylor evaluation.",
+        "The principal square root solves $S^2=A$. On the scalar level the principal branch of $\\sqrt z$ has branch cut along the negative real axis and maps the right half-plane to itself. A matrix square root exists under weaker conditions, but the principal one is unique with spectrum in the open right half-plane when $A$ has no eigenvalues on the closed negative real axis. For Hermitian positive semidefinite $A$, the spectral decomposition $A=Q\\Lambda Q^H$ gives the unique positive semidefinite square root $Q\\Lambda^{1/2}Q^H$, with zero eigenvalues mapped to zero.",
+        "The principal logarithm solves $e^L=A$. It exists exactly when $A$ has no eigenvalues on the nonpositive real axis $(-\\infty,0]$, and then it is unique with eigenvalue imaginary parts in $(-\\pi,\\pi)$. The identity $\\log(e^A)=A$ does not hold for arbitrary $A$ because the exponential is not injective: for example $A=\\operatorname{diag}(0,2\\pi i)$ exponentiates to $I$, whose principal logarithm is $0$. Matrix logarithms are used to embed Markov generators, define fractional powers $A^\\alpha=e^{\\alpha\\log A}$, and solve matrix differential equations.",
+        "Matrix functions are stable building blocks in applications. The square root appears in optimal transport, covariance whitening, symmetric positive definite metrics and graph Laplacians. The logarithm converts multiplicative matrix processes into additive generators and appears in quantum information and control. The Fréchet derivative of a matrix function measures sensitivity to perturbations: for the square root at $S^2=A$, the derivative $L$ in direction $E$ solves $SL+LS=E$. Condition numbers can be large near branch cuts, defective eigenvalues or closely clustered eigenvalues, which is why algorithms rely on Schur form rather than eigenvectors."
+      ],
+      "pitfalls": "Matrix functions are not entrywise: the matrix square root of $\\begin{pmatrix}5&4\\\\4&5\\end{pmatrix}$ is not obtained by taking square roots of its entries. Negative real eigenvalues put the square root on a branch cut, and nonpositive real eigenvalues make the principal logarithm undefined; the real square root of a negative scalar requires complex entries unless a nonprincipal real block is used. Repeated eigenvalues do not automatically allow diagonalisation, and defective blocks require derivative terms.",
+      "examples": [
+        {
+          "problem": "Find the principal square root of $A=\\begin{pmatrix}5&4\\\\4&5\\end{pmatrix}$.",
+          "answer": "$S=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "S = [[2, 1], [1, 2]]",
+            "pretty": "S = [[2, 1], [1, 2]]",
+            "latex": "S=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Diagonalise the symmetric matrix",
+              "detail": "$A$ has eigenvalues $9$ and $1$ with orthonormal eigenvectors $(1,1)^T/\\sqrt2$ and $(1,-1)^T/\\sqrt2$."
+            },
+            {
+              "title": "Apply the function to the eigenvalues",
+              "detail": "$\\sqrt9=3$ and $\\sqrt1=1$, so $S=Q\\operatorname{diag}(3,1)Q^T$."
+            },
+            {
+              "title": "Compute the result",
+              "detail": "$S=\\frac12\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$, and $S^2=A$."
+            }
+          ],
+          "tryExpr": "matrix_sqrt([[5, 4], [4, 5]])"
+        },
+        {
+          "problem": "Find the principal logarithm of $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+          "answer": "$L=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$.",
+          "answerMath": {
+            "plain": "L = [[0, 1], [0, 0]]",
+            "pretty": "L = [[0, 1], [0, 0]]",
+            "latex": "L=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}"
+          },
+          "steps": [
+            {
+              "title": "Write the Jordan block",
+              "detail": "$A=I+N$ with $N=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ and $N^2=0$."
+            },
+            {
+              "title": "Use the series",
+              "detail": "$\\log(I+N)=N-\\frac12N^2+\\frac13N^3-\\cdots=N$ because all higher powers vanish."
+            },
+            {
+              "title": "Exponentiate to check",
+              "detail": "$e^L=I+L=I+N=A$, and the only eigenvalue of $L$ is $0$ with imaginary part in $(-\\pi,\\pi)$."
+            }
+          ],
+          "tryExpr": "matrix_log([[1, 1], [0, 1]])"
+        }
+      ],
+      "links": [
+        {
+          "label": "Matrix square root",
+          "page": 228
+        },
+        {
+          "label": "Matrix logarithm",
+          "page": 229
+        },
+        {
+          "label": "Schur–Parlett algorithm",
+          "page": 230
         }
       ]
     }

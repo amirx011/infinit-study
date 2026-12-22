@@ -402,7 +402,7 @@
         </p>
         <h1>The mathematics <br /><em>behind the solver.</em></h1>
         <p className="hero-lede">
-          Fifty-five self-contained articles: the calculus toolkit, differential equations,
+          Sixty-five self-contained articles: the calculus toolkit, differential equations,
           linear algebra, geometry, discrete mathematics, and probability and statistics, each with
           the reasoning, the formulas and fully worked examples.
         </p>
