@@ -266,17 +266,3 @@ fs.writeFileSync(outFile, document);
 console.log(`study site: ${(bytes / 1024).toFixed(1)} KiB, ${articles.length} articles, ${demoCount} demos`);
 console.log(`scene bundle: ${(sceneBytes / 1024).toFixed(1)} KiB (cap ${MAX_SCENE_BUNDLE_BYTES / 1024} KiB)`);
 console.log(`wrote ${path.relative(root, outFile)}`);
-
-const assetEnv = process.env.INFINIT_APP_ASSETS;
-const assetDir = assetEnv
-  ? path.resolve(assetEnv)
-  : fs.existsSync(path.join(root, 'app', 'assets', 'study'))
-    ? path.join(root, 'app', 'assets', 'study')
-    : null;
-if (assetDir) {
-  fs.mkdirSync(assetDir, { recursive: true });
-  fs.writeFileSync(path.join(assetDir, 'study_site.html'), document);
-  console.log(`wrote ${path.join(assetDir, 'study_site.html')}`);
-} else {
-  console.log('no app asset directory next to the site; skipped copying study_site.html');
-}

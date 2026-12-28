@@ -2,7 +2,7 @@
   "name": "infinit-study-library",
   "private": true,
   "version": "1.3.0",
-  "description": "Builds the standalone, single-file English study library bundled with Infinit Lab.",
+  "description": "Builds the standalone, single-file English study library hosted on GitHub Pages for Infinit Lab.",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",

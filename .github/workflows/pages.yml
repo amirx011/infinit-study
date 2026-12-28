@@ -1,0 +1,68 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install, test and build
+        run: |
+          npm ci
+          npm run check
+          node build.mjs
+
+      - name: Guard the artifact
+        run: |
+          set -euo pipefail
+          bytes="$(stat -c%s index.html)"
+          echo "index.html: $bytes bytes"
+          test "$bytes" -gt 900000
+          test "$bytes" -lt 4194304
+          grep -q 'id="root"' index.html
+          grep -q 'Sixty-five self-contained' index.html
+          test "$(grep -o '"demo":{"scene"' index.html | wc -l)" -eq 12
+
+      - name: Stage the Pages site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+          ls -l _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

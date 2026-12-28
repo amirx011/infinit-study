@@ -1,8 +1,9 @@
-# Infinit Lab — study library source
+# Infinit Lab — study library
 
-Private source for the English study library bundled with Infinit Lab. The
-build produces one self-contained HTML file that the app stages as
-`app/assets/study/study_site.html`.
+Public source for the English study library hosted on GitHub Pages at
+<https://amirx011.github.io/infinit-study/>. The build produces one
+self-contained HTML file; the app opens that published page directly instead
+of bundling the library.
 
 ```sh
 npm ci
@@ -38,10 +39,12 @@ and 700 KiB for the three.js scene bundle. It also validates that every
 
 ## Publishing
 
-Push a tag `site-v*`; `.github/workflows/publish.yml` builds the file and
-attaches `study_site.html` plus `study_site.html.sha256` to a GitHub release.
-The app pins one of those tags in the public repository variable
-`STUDY_SITE_REF` and downloads it with the read-only `STUDY_REPO_TOKEN`.
+Pushing to `main` (or running the workflow manually) triggers
+`.github/workflows/pages.yml`, which tests the project, builds `index.html`
+and deploys it to GitHub Pages at
+<https://amirx011.github.io/infinit-study/>. Pushing a tag `site-v*` still
+runs `.github/workflows/publish.yml` to keep an archived `study_site.html`
+release asset for older pinned builds.
 
 Do not commit `index.html` or `node_modules` (both are ignored).
 
@@ -55,8 +58,9 @@ requires updating the app links.
 ## App parameters
 
 - `?theme=dark|light` — initial theme, also written to `localStorage`.
-- `?embed=1` — set by the in-app WebView; worked examples then show the
-  `infinit://solve?expr=...` link the app intercepts.
+- `?embed=1` — set when the page is opened in the app's in-app WebView;
+  worked examples then show the `infinit://solve?expr=...` link the app
+  intercepts.
 - `?article=<id>` — fallback used by the Android chooser, which may drop a
   `content://` URI fragment.
 - `localStorage` keys `infinit.study.read`, `infinit.study.lastArticle` and
